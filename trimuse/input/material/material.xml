@@ -134,6 +134,8 @@
             <young_modulus model="pyc.bison_2021"/>
             <poisson_ratio model="kernel.bison_2021_uo2"/>
             <!-- 固定泊松比：buffer.bison_2021 / pyc.bison_2021 为 0.33，sic.bison_2021 为 0.13，均无构造参数 -->
+            <!-- UO2：kernel.ineri_2004_uo2 无构造参数，读取温度和力学参考温度，返回参考温度相关的平均系数 -->
+            <thermal_expansion_coef model="kernel.ineri_2004_uo2"/>
             <thermal_expansion_coef model="buffer.bison_2021"/>
             <thermal_expansion_coef model="pyc.bison_2021"/>
             <!-- sic.bison_2021 无构造参数，固定热膨胀系数 4.9e-6 K⁻¹ -->

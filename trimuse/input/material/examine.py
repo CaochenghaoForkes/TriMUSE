@@ -38,6 +38,7 @@ class MaterialCardExamine:
             "sic.bison_2021": (),
         },
         "material.mechanics.thermal_expansion_coef": {
+            "kernel.ineri_2004_uo2": ("temperature", "precomputed.thermal_expansion_reference_temperature"),
             "sic.bison_2021": (),
             "buffer.bison_2021": ("temperature",),
             "pyc.bison_2021": ("temperature", "material.general.bacon_anisotropy_factor"),

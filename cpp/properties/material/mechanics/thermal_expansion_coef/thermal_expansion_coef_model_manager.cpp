@@ -5,6 +5,8 @@
 #include "properties/material/mechanics/thermal_expansion_coef/pyc/bison_2021_pyc_thermal_expansion_coef.hpp"
 #include "properties/material/mechanics/thermal_expansion_coef/sic/bison_2021_sic_thermal_expansion_coef.hpp"
 
+#include "properties/material/mechanics/thermal_expansion_coef/kernel/ineri_2004_uo2_thermal_expansion_coef.hpp"
+
 namespace trimuse
 {
 
@@ -12,6 +14,7 @@ ThermalExpansionCoefModel::~ThermalExpansionCoefModel() = default;
 
 void ThermalExpansionCoefModelManager::register_models()
 {
+    registry_.register_model<Ineri2004Uo2ThermalExpansionCoef>("kernel.ineri_2004_uo2", {"temperature", "precomputed.thermal_expansion_reference_temperature"});
     registry_.register_model<Bison2021SicThermalExpansionCoef>("sic.bison_2021");
     registry_.register_model<IsotropyConstantThermalExpansionCoef>("common.isotropy_constant");
     registry_.register_model<AnisotropyConstantThermalExpansionCoef>("common.anisotropy_constant");
