@@ -4,6 +4,9 @@
 #include "properties/material/mechanics/poisson_ratio/common/isotropy_time_series_poisson_ratio.hpp"
 #include "properties/material/mechanics/poisson_ratio/common/anisotropy_time_series_poisson_ratio.hpp"
 #include "properties/material/mechanics/poisson_ratio/kernel/bison_2021_uo2_poisson_ratio.hpp"
+#include "properties/material/mechanics/poisson_ratio/buffer/bison_2021_buffer_poisson_ratio.hpp"
+#include "properties/material/mechanics/poisson_ratio/pyc/bison_2021_pyc_poisson_ratio.hpp"
+#include "properties/material/mechanics/poisson_ratio/sic/bison_2021_sic_poisson_ratio.hpp"
 
 namespace trimuse
 {
@@ -12,6 +15,9 @@ PoissonRatioModel::~PoissonRatioModel() = default;
 
 void PoissonRatioModelManager::register_models()
 {
+    registry_.register_model<Bison2021SicPoissonRatio>("sic.bison_2021");
+    registry_.register_model<Bison2021PycPoissonRatio>("pyc.bison_2021");
+    registry_.register_model<Bison2021BufferPoissonRatio>("buffer.bison_2021");
     registry_.register_model<IsotropyConstantPoissonRatio>("common.isotropy_constant");
     registry_.register_model<AnisotropyConstantPoissonRatio>("common.anisotropy_constant");
     registry_.register_model<IsotropyTimeSeriesPoissonRatio>("common.isotropy_time_series", {"external.time"});

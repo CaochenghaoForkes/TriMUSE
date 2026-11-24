@@ -1,5 +1,6 @@
 #include "properties/material/general/crystallite_diameter/crystallite_diameter_model_manager.hpp"
 #include "properties/material/general/crystallite_diameter/common/constant_crystallite_diameter.hpp"
+#include "properties/material/general/crystallite_diameter/pyc/bison_2021_pyc_crystallite_diameter.hpp"
 
 namespace trimuse
 {
@@ -8,6 +9,7 @@ CrystalliteDiameterModel::~CrystalliteDiameterModel() = default;
 
 void CrystalliteDiameterModelManager::register_models()
 {
+    registry_.register_model<Bison2021PycCrystalliteDiameter>("pyc.bison_2021");
     registry_.register_model<ConstantCrystalliteDiameter>("common.constant");
 }
 

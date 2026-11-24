@@ -7,7 +7,7 @@
             <!-- model 填写注册的模型名称, 无参数时删除 parameter 子节点 -->
             <!-- 参数统一使用子节点, 参数名不可重复 -->
             <!-- common.constant 的参数名为 constant_value -->
-            <conductivity model="[common.constant][common.time_series][kernel.bison_2021_uco][kernel.ineri_2004_uo2][buffer.bison_2021][buffer.uk_2004][sic.miller][sic.cea_2004]">
+            <conductivity model="[common.constant][common.time_series][kernel.bison_2021_uco][kernel.ineri_2004_uo2][buffer.bison_2021][buffer.uk_2004][sic.miller][sic.cea_2004][pyc.bison_2021]">
                 <!-- parameter 可重复, unit 为输入单位, si_unit 必须符合模型要求的内部单位 -->
                 <!-- common.constant 可只保留一个名为 constant_value 的 parameter -->
                 <!-- 无量纲参数的 unit 和 si_unit 均填写 [1] -->
@@ -31,12 +31,14 @@
             <conductivity model="sic.cea_2004"/>
             除 common.constant、common.time_series 和 buffer.bison_2021 外均无构造参数。
             common.time_series 依赖 external.time, 导热系数样本必须为正。
+            pyc.bison_2021 固定为 4 W/(m·K)，无构造参数；
             kernel.bison_2021_uco / sic.miller 依赖 temperature；
             kernel.ineri_2004_uo2 依赖 temperature、burnup_fima_fraction、general.porosity；
             buffer.bison_2021 依赖 general.mass_density；buffer.uk_2004 依赖 general.porosity；
             sic.cea_2004 依赖 temperature、general.porosity。
             -->
-            <!-- specific_heat 可选 common.constant、common.time_series、kernel.fink_2000_uo2、sic.bison_2021 -->
+            <!-- specific_heat 可选 common.constant、common.time_series、kernel.fink_2000_uo2、sic.bison_2021、buffer.bison_2021、pyc.bison_2021 -->
+            <!-- buffer.bison_2021 / pyc.bison_2021 无构造参数，采用 720 J/(kg·K) 常数近似 -->
             <specific_heat model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[J]/[kg][K]" si_unit="[J]/[kg][K]"/>
             </specific_heat>
@@ -131,8 +133,10 @@
             <young_modulus model="buffer.bison_2021"/>
             <young_modulus model="pyc.bison_2021"/>
             <poisson_ratio model="kernel.bison_2021_uo2"/>
+            <!-- 固定泊松比：buffer.bison_2021 / pyc.bison_2021 为 0.33，sic.bison_2021 为 0.13，均无构造参数 -->
             <thermal_expansion_coef model="buffer.bison_2021"/>
             <thermal_expansion_coef model="pyc.bison_2021"/>
+            <!-- sic.bison_2021 无构造参数，固定热膨胀系数 4.9e-6 K⁻¹ -->
             -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
@@ -156,6 +160,7 @@
             </mass_density>
             -->
             <!-- 微晶直径按 Region 存储，各区域内均匀，只支持 common.constant 正标量；30 Å = 3e-9 m，不需要时可删除 -->
+            <!-- 也可用无构造参数的 pyc.bison_2021，固定为 3e-9 m（30 Å） -->
             <crystallite_diameter model="common.constant">
                 <parameter name="constant_value" value="3e-9" unit="[m]" si_unit="[m]"/>
             </crystallite_diameter>

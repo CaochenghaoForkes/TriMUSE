@@ -33,8 +33,12 @@ class MaterialCardExamine:
         },
         "material.mechanics.poisson_ratio": {
             "kernel.bison_2021_uo2": ("material.general.mass_density",),
+            "buffer.bison_2021": (),
+            "pyc.bison_2021": (),
+            "sic.bison_2021": (),
         },
         "material.mechanics.thermal_expansion_coef": {
+            "sic.bison_2021": (),
             "buffer.bison_2021": ("temperature",),
             "pyc.bison_2021": ("temperature", "material.general.bacon_anisotropy_factor"),
         },
@@ -42,14 +46,14 @@ class MaterialCardExamine:
     MODELS = {
         "material.general.porosity": COMMON_MODELS,
         "material.general.mass_density": COMMON_MODELS,
-        "material.general.crystallite_diameter": {"common.constant"},
+        "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
         "material.thermal.conductivity": {
             "common.constant", "common.time_series", "kernel.bison_2021_uco", "kernel.ineri_2004_uo2",
-            "buffer.bison_2021", "buffer.uk_2004", "sic.miller", "sic.cea_2004",
+            "buffer.bison_2021", "buffer.uk_2004", "sic.miller", "sic.cea_2004", "pyc.bison_2021",
         },
-        "material.thermal.specific_heat": COMMON_MODELS | {"kernel.fink_2000_uo2", "sic.bison_2021"},
+        "material.thermal.specific_heat": COMMON_MODELS | {"kernel.fink_2000_uo2", "sic.bison_2021", "buffer.bison_2021", "pyc.bison_2021"},
         "material.mechanics.young_modulus": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.young_modulus"]),
         "material.mechanics.poisson_ratio": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.poisson_ratio"]),
         "material.mechanics.shear_modulus": COMMON_MODELS | {"common.isotropy"},
@@ -110,7 +114,7 @@ class MaterialCardExamine:
             numbers = value if isinstance(value, list) else [value]
             if not all(math.isfinite(number) for number in numbers):
                 raise ValueError(f"{location}: 参数值必须有限")
-        if property_config.property_name == "material.general.crystallite_diameter":
+        if property_config.property_name == "material.general.crystallite_diameter" and property_config.model == "common.constant":
             value = property_config.parameters.get("constant_value")
             if not isinstance(value, float) or value <= 0:
                 raise ValueError(f"{location}: constant_value 必须为正标量，单位为 m")
@@ -186,9 +190,9 @@ class MaterialCardExamine:
                 enrichment = property_config.parameters.get("u235_enrichment")
                 if not isinstance(enrichment, float) or not 0 <= enrichment <= 1:
                     raise ValueError(f"{location}: u235_enrichment 必须为 [0,1] 内的标量")
-            elif property_config.property_name == "material.thermal.specific_heat" and property_config.model == "sic.bison_2021":
+            elif property_config.property_name == "material.thermal.specific_heat" and property_config.model in ("sic.bison_2021", "buffer.bison_2021", "pyc.bison_2021"):
                 if property_config.parameters:
-                    raise ValueError(f"{location}: sic.bison_2021 不需要构造参数")
+                    raise ValueError(f"{location}: {property_config.model} 不需要构造参数")
             else:
                 raise ValueError(f"{location}: 不支持的物性模型 {property_config.model}")
 

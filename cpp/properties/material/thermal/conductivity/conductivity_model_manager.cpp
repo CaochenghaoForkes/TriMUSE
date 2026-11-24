@@ -8,6 +8,7 @@
 #include "properties/material/thermal/conductivity/buffer/uk_2004_buffer_conductivity.hpp"
 #include "properties/material/thermal/conductivity/sic/miller_sic_conductivity.hpp"
 #include "properties/material/thermal/conductivity/sic/cea_2004_sic_conductivity.hpp"
+#include "properties/material/thermal/conductivity/pyc/bison_2021_pyc_conductivity.hpp"
 
 namespace trimuse
 {
@@ -25,6 +26,7 @@ ConductivityModel::~ConductivityModel() = default;
 
 void ConductivityModelManager::register_models()
 {
+    registry_.register_model<Bison2021PycConductivity>("pyc.bison_2021");
     registry_.register_model<ConstantConductivity>("common.constant");
     registry_.register_model<TimeSeriesConductivity>("common.time_series", {"external.time"});
     registry_.register_model<Bison2021UcoKernelConductivity>("kernel.bison_2021_uco", {"temperature"});
