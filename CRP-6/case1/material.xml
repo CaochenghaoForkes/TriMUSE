@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<material>
+    <!-- 核芯与 Buffer 保留几何和密度，不参与位移求解 -->
+    <mat name="kernel">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="10800" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+        </general>
+    </mat>
+    <mat name="buffer">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="950" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+        </general>
+    </mat>
+    <mat name="sic">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="3200" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+        </general>
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="370000" unit="[MPa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.13" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+        </mechanics>
+    </mat>
+    <assign>
+        <region name="kernel" mat="kernel" />
+        <region name="buffer" mat="buffer" />
+        <region name="sic" mat="sic" />
+    </assign>
+</material>

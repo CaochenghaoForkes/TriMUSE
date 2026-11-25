@@ -14,6 +14,7 @@ __pycache__/
 
 # Simulation results and local ParaView sessions
 /cases/**/output*/
+/CRP-6/**/output*/
 *.pvsm
 
 # Local COMSOL models, auxiliary files and exported comparison data

@@ -67,7 +67,10 @@ class InputCardsExamine:
                     raise ValueError("热膨胀模型需要有限且不低于 0 K 的 thermal_expansion_reference_temperature")
             materials = {item.name: item for item in material.mat}
             elastic = {"material.mechanics." + name for name in ("young_modulus", "poisson_ratio", "shear_modulus")}
+            active_regions = next(item.fem_space.regions.split() for item in simulation.solver.field if item.name == "displacement")
             for assignment in material.assign.region:
+                if active_regions and assignment.name not in active_regions:
+                    continue
                 required = elastic
                 mat = materials[assignment.mat]
                 missing = required - {item.property_name for item in mat.properties}

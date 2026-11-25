@@ -46,7 +46,7 @@ void DomainStatisticsOutput::save(int cycle, double time, double time_step)
     const auto& samples = data.at(name_);
     const auto& point_weights = data.at("precomputed.initial_domain_quadrature_weight");
     std::vector<double> values, weights;
-    std::vector<std::pair<std::string, double>> region_averages;
+    std::map<std::string, std::vector<std::pair<std::string, double>>> region_statistics; // 区域统计操作 -> 各区域的名称与统计值
     for (const auto& [region, region_name] : region_names_)
     {
         std::vector<double> region_values, region_weights;
@@ -60,9 +60,13 @@ void DomainStatisticsOutput::save(int cycle, double time, double time_step)
         }
         if (!region_values.empty())
         {
-            if (files_.count("region_average"))
+            for (const auto& [process, file] : files_)
             {
-                region_averages.emplace_back(region_name, weighted_average(region_values, region_weights));
+                if (process.compare(0, 7, "region_") == 0)
+                {
+                    const double value = process == "region_maximum" ? maximum(region_values) : process == "region_minimum" ? minimum(region_values) : weighted_average(region_values, region_weights);
+                    region_statistics[process].emplace_back(region_name, value);
+                }
             }
             values.insert(values.end(), region_values.begin(), region_values.end());
             weights.insert(weights.end(), region_weights.begin(), region_weights.end());
@@ -70,12 +74,13 @@ void DomainStatisticsOutput::save(int cycle, double time, double time_step)
     }
     for (auto& [process, file] : files_)
     {
+        const bool regional = process.compare(0, 7, "region_") == 0;
         if (file.tellp() == 0) // 首次取到已计算结果后确定有效区域列
         {
             file << "cycle,time,time_step";
-            if (process == "region_average")
+            if (regional)
             {
-                for (const auto& [region_name, value] : region_averages)
+                for (const auto& [region_name, value] : region_statistics[process])
                 {
                     file << ',' << region_name;
                 }
@@ -87,9 +92,9 @@ void DomainStatisticsOutput::save(int cycle, double time, double time_step)
             file << '\n';
         }
         file << cycle << ',' << time << ',' << time_step;
-        if (process == "region_average")
+        if (regional)
         {
-            for (const auto& [region_name, value] : region_averages)
+            for (const auto& [region_name, value] : region_statistics[process])
             {
                 file << ',' << value;
             }
@@ -99,7 +104,7 @@ void DomainStatisticsOutput::save(int cycle, double time, double time_step)
             file << ',';
             if (!values.empty())
             {
-                file << (process == "maximum" ? maximum(values) : process == "minimum" ? minimum(values) : weighted_average(values, weights));
+                file << (process == "global_maximum" ? maximum(values) : process == "global_minimum" ? minimum(values) : weighted_average(values, weights));
             }
         }
         file << std::endl;

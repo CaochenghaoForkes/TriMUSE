@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+    <external_property name="surface_pressure">
+        <zone name="environment" model="common.constant">
+            <parameter name="constant_value" value="0.1" unit="[MPa]" si_unit="[Pa]" />
+        </zone>
+    </external_property>
+    <!-- 规定内压，不调用裂变气体、CO 或气体状态方程 -->
+    <assembly_property name="internal_gas_pressure">
+        <region name="buffer" model="common.constant">
+            <parameter name="constant_value" value="25" unit="[MPa]" si_unit="[Pa]" />
+        </region>
+    </assembly_property>
+</properties>

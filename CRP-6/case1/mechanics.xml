@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mechanics>
+    <!-- 1273 K 等温无热应力，仅求解 SiC 弹性承压 -->
+    <regions>
+        <region name="sic">
+            <model name="stiffness" model_name="linear_elastic" />
+        </region>
+    </regions>
+    <boundaries>
+        <boundary name="environment">
+            <model name="mechanics_boundary" model_name="from_surface_pressure" />
+        </boundary>
+    </boundaries>
+    <interfaces>
+        <interface name="kernel_buffer">
+            <model name="interface_contact" model_name="disconnect" />
+        </interface>
+        <interface name="buffer_sic">
+            <model name="interface_contact" model_name="disconnect" />
+            <model name="interface_pressure" model_name="from_internal_gas_pressure">
+                <parameter name="gas_region" value="buffer" unit="[1]" si_unit="[1]" />
+            </model>
+        </interface>
+    </interfaces>
+</mechanics>
