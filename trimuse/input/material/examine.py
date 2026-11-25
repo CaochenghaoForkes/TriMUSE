@@ -25,6 +25,11 @@ class MaterialCardExamine:
         "sic.tecdoc978_russian",
     }
     BISON_MODELS = {
+        "material.mechanics.creep_poisson_ratio": {"buffer.bison_2021": (), "pyc.bison_2021": ()},
+        "material.mechanics.irradiation_creep_rate": {
+            "buffer.bison_2021": ("temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"),
+            "pyc.bison_2021": ("temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"),
+        },
         "material.mechanics.young_modulus": {
             "kernel.bison_2021_uo2": ("temperature", "material.general.mass_density"),
             "buffer.bison_2021": ("temperature", "material.general.mass_density", "derived.fast_neutron_fluence"),
@@ -64,6 +69,8 @@ class MaterialCardExamine:
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
         "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021"},
+        "material.mechanics.creep_poisson_ratio": COMMON_MODELS | set(BISON_MODELS["material.mechanics.creep_poisson_ratio"]),
+        "material.mechanics.irradiation_creep_rate": set(BISON_MODELS["material.mechanics.irradiation_creep_rate"]),
 
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
         "material.radioactivity.fission_gas_diffusion_coef": COMMON_MODELS | {"common.arrhenius", "kernel.bison_2021"},
@@ -295,6 +302,9 @@ class MaterialCardExamine:
         if name in ("young_modulus", "shear_modulus"):
             if any(value <= 0 for samples in series for value in samples):
                 raise ValueError(f"{location}: 模量必须为正数")
+        elif name == "creep_poisson_ratio":
+            if any(not -1 < value <= 0.5 for samples in series for value in samples):
+                raise ValueError(f"{location}: 蠕变泊松比必须在 (-1,0.5] 内")
         elif name == "poisson_ratio":
             if anisotropic:
                 # nu_rt 的范围还取决于 Er/Et，不能套用各向同性的 (-1,0.5)

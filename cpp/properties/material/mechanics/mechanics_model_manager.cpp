@@ -15,6 +15,8 @@ void MechanicsModelManager::register_models()
     gaseous_fission_swelling_model_manager_.register_models();
     solid_fission_swelling_model_manager_.register_models();
     fission_swelling_model_manager_.register_models();
+    creep_poisson_ratio_model_manager_.register_models();
+    irradiation_creep_rate_model_manager_.register_models();
     irradiation_induced_strain_model_manager_.register_models();
 }
 
@@ -60,6 +62,16 @@ void MechanicsModelManager::assign(int region_attribute, const std::string& prop
         fission_swelling_model_manager_.assign(region_attribute, model_name, parameters);
         return;
     }
+    if (property_name == "material.mechanics.creep_poisson_ratio")
+    {
+        creep_poisson_ratio_model_manager_.assign(region_attribute, model_name, parameters);
+        return;
+    }
+    if (property_name == "material.mechanics.irradiation_creep_rate")
+    {
+        irradiation_creep_rate_model_manager_.assign(region_attribute, model_name, parameters);
+        return;
+    }
     if (property_name == "material.mechanics.irradiation_induced_strain")
     {
         irradiation_induced_strain_model_manager_.assign(region_attribute, model_name, parameters);
@@ -102,6 +114,14 @@ StateValue MechanicsModelManager::evaluate(const std::string& property_name, con
     {
         return fission_swelling_model_manager_.evaluate(state_point);
     }
+    if (property_name == "material.mechanics.creep_poisson_ratio")
+    {
+        return creep_poisson_ratio_model_manager_.evaluate(state_point);
+    }
+    if (property_name == "material.mechanics.irradiation_creep_rate")
+    {
+        return irradiation_creep_rate_model_manager_.evaluate(state_point);
+    }
     if (property_name == "material.mechanics.irradiation_induced_strain")
     {
         return irradiation_induced_strain_model_manager_.evaluate(state_point);
@@ -142,6 +162,14 @@ const std::vector<RequiredState>& MechanicsModelManager::required_states(const s
     if (property_name == "material.mechanics.fission_swelling")
     {
         return fission_swelling_model_manager_.required_states(model_name);
+    }
+    if (property_name == "material.mechanics.creep_poisson_ratio")
+    {
+        return creep_poisson_ratio_model_manager_.required_states(model_name);
+    }
+    if (property_name == "material.mechanics.irradiation_creep_rate")
+    {
+        return irradiation_creep_rate_model_manager_.required_states(model_name);
     }
     if (property_name == "material.mechanics.irradiation_induced_strain")
     {

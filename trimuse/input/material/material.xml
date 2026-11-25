@@ -165,6 +165,14 @@
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
+            <!-- 辐照蠕变率：Buffer 和 PyC 使用相同关联式，均无构造参数
+                 creep_poisson_ratio 可选 buffer.bison_2021 / pyc.bison_2021（0.5）、common.constant、common.time_series
+                 irradiation_creep_rate 可选 buffer.bison_2021 / pyc.bison_2021
+                 依赖 temperature、stress、general.mass_density、creep_poisson_ratio、external.fast_neutron_flux
+                 输出 [11,22,33,23,13,12] 六分量张量应变率，单位 1/s；当前仅提供属性计算
+            <creep_poisson_ratio model="buffer.bison_2021"/>
+            <irradiation_creep_rate model="buffer.bison_2021"/>
+            -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
         <general>

@@ -110,6 +110,10 @@ class InputCardsExamine:
             item.name == "derived.fast_neutron_fluence" and item.global_ is not None for item in properties.derived_property
         ):
             raise ValueError("BISON 力学物性模型需要全局 derived.fast_neutron_fluence")
+        if "external.fast_neutron_flux" in required and not any(
+            item.name == "external.fast_neutron_flux" and item.global_ is not None for item in properties.external_property
+        ):
+            raise ValueError("BISON 辐照蠕变率模型需要全局 external.fast_neutron_flux")
 
     @staticmethod
     def check_internal_gas_pressure_dependencies(material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None) -> None:
