@@ -6,7 +6,7 @@ class MechanicsCardExamine:
 
     @classmethod
     def examine(cls, card: MechanicsCard) -> None:
-        cls.check_models(card.regions.region, {'stiffness': {'linear_elastic'}, 'thermal_expansion': {'linear'}, 'fission_swelling': {'linear'}, 'irradiation_induced_strain': {'linear'}, 'source': {'gravity'}}, "mechanics.regions")
+        cls.check_models(card.regions.region, {'stiffness': {'linear_elastic'}, 'thermal_expansion': {'linear'}, 'fission_swelling': {'linear'}, 'irradiation_induced_strain': {'linear'}, 'irradiation_creep': {'linear'}, 'source': {'gravity'}}, "mechanics.regions")
         cls.check_models(card.boundaries.boundary, {'mechanics_boundary': {'from_surface_traction', 'from_surface_displacement', 'from_surface_pressure'}}, "mechanics.boundaries")
         cls.check_models(card.interfaces.interface, {'interface_contact': {'perfect_contact'}, 'interface_pressure': {'from_internal_gas_pressure'}}, "mechanics.interfaces")
 
