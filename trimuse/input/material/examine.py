@@ -59,7 +59,7 @@ class MaterialCardExamine:
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
         "material.thermal.conductivity": {
-            "common.constant", "common.time_series", "kernel.bison_2021_uco", "kernel.ineri_2004_uo2",
+            "common.constant", "common.time_series", "kernel.bison_2021_uo2", "kernel.ineri_2004_uo2",
             "buffer.bison_2021", "buffer.uk_2004", "sic.miller", "sic.cea_2004", "pyc.bison_2021",
         },
         "material.thermal.specific_heat": COMMON_MODELS | {"kernel.fink_2000_uo2", "sic.bison_2021", "buffer.bison_2021", "pyc.bison_2021"},

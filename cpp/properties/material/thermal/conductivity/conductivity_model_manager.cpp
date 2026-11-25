@@ -1,8 +1,7 @@
 #include "properties/material/thermal/conductivity/conductivity_model_manager.hpp"
 #include "properties/material/thermal/conductivity/common/constant_conductivity.hpp"
 #include "properties/material/thermal/conductivity/common/time_series_conductivity.hpp"
-
-#include "properties/material/thermal/conductivity/kernel/bison_2021_uco_kernel_conductivity.hpp"
+#include "properties/material/thermal/conductivity/kernel/bison_2021_uo2_kernel_conductivity.hpp"
 #include "properties/material/thermal/conductivity/kernel/ineri_2004_uo2_kernel_conductivity.hpp"
 #include "properties/material/thermal/conductivity/buffer/bison_2021_buffer_conductivity.hpp"
 #include "properties/material/thermal/conductivity/buffer/uk_2004_buffer_conductivity.hpp"
@@ -29,7 +28,7 @@ void ConductivityModelManager::register_models()
     registry_.register_model<Bison2021PycConductivity>("pyc.bison_2021");
     registry_.register_model<ConstantConductivity>("common.constant");
     registry_.register_model<TimeSeriesConductivity>("common.time_series", {"external.time"});
-    registry_.register_model<Bison2021UcoKernelConductivity>("kernel.bison_2021_uco", {"temperature"});
+    registry_.register_model<Bison2021Uo2KernelConductivity>("kernel.bison_2021_uo2", {"temperature"});
     registry_.register_model<Ineri2004Uo2KernelConductivity>("kernel.ineri_2004_uo2", {"temperature", "derived.burnup_fima_fraction", "material.general.porosity"});
     registry_.register_model<Bison2021BufferConductivity>("buffer.bison_2021", {"material.general.mass_density"});
     registry_.register_model<Uk2004BufferConductivity>("buffer.uk_2004", {"material.general.porosity"});

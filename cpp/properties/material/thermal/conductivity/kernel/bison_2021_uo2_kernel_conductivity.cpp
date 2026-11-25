@@ -1,13 +1,13 @@
-#include "properties/material/thermal/conductivity/kernel/bison_2021_uco_kernel_conductivity.hpp"
+#include "properties/material/thermal/conductivity/kernel/bison_2021_uo2_kernel_conductivity.hpp"
 
 namespace trimuse
 {
 
-Bison2021UcoKernelConductivity::Bison2021UcoKernelConductivity(const ModelParameterMap&)
+Bison2021Uo2KernelConductivity::Bison2021Uo2KernelConductivity(const ModelParameterMap&)
 {
 }
 
-double Bison2021UcoKernelConductivity::evaluate(const PropertiesStatePoint& state_point) const
+double Bison2021Uo2KernelConductivity::evaluate(const PropertiesStatePoint& state_point) const
 {
     const double temperature_celsius = state_point.scalar("temperature") - 273.15;
     const double exponential_term = 0.0132 * std::exp(0.00188 * temperature_celsius);
