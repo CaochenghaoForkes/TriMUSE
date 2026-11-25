@@ -28,6 +28,7 @@
             <model name="mechanics_boundary" model_name="from_surface_displacement"/>
         </boundary>
     </boundaries>
+    <!-- disconnect 不建立两侧位移约束，屏蔽区域相邻界面需显式指定 -->
     <interfaces>
         <!-- 省略的内部界面默认完美粘结 -->
         <interface name="residual">

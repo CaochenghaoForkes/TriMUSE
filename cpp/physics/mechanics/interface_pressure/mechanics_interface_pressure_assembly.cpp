@@ -22,6 +22,10 @@ void MechanicsInterfacePressureAssembly::add_pressure(const InterfaceContext& co
     const auto& interface = context.interface(); // 当前面片的信息，包括面片编号，以及两侧各自的区域和相邻单元编号
     const std::size_t offset = fem_.face_quadrature_offset(interface.face);
     const int region_attribute = interface.sides[side].region_attribute; // 取得受压侧的区域编号和原网格单元编号
+    if (!trial_field_.region_active(region_attribute))
+    {
+        return; // 不向屏蔽侧组装压力载荷
+    }
     const int element = interface.sides[side].element; // 这一侧紧邻界面的域单元编号 (原网格编号)
     const int dimension = fem_.mesh_data().dimension(); // 求解维数
     const auto* fe = trial_field_.space(region_attribute).GetFE(trial_field_.local_element(element)); // 受压侧有限元对象

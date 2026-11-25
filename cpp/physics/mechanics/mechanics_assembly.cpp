@@ -37,7 +37,7 @@ MechanicsAssembly::MechanicsAssembly(FemSystem& fem, TrialField& trial_field, co
         }
         int first, second;
         mesh.GetFaceElements(mesh.GetBdrElementFaceIndex(boundary), &first, &second); // 取得该面两侧的域单元编号
-        if (second < 0) // 内部材料界面不作为外部载荷或位移边界
+        if (second < 0 && trial_field_.region_active(mesh.GetAttribute(first))) // 仅登记参与求解区域的外边界
         {
             zone->second.push_back(boundary); // 将外表面单元编号加入对应外边界区域列表
         }

@@ -1,5 +1,7 @@
 #include "fem/region_field_data.hpp"
 
+#include <algorithm>
+
 namespace trimuse
 {
 
@@ -12,9 +14,10 @@ RegionFieldData::RegionObjects::RegionObjects(RegionMeshData& mesh, int order, i
 {
 }
 
-RegionFieldData::RegionFieldData(MeshData& mesh_data, int order, int vector_dimension) // 为每个区域建立独立的空间和场数据，并计算各区域自由度在整体向量中的起始位置
+RegionFieldData::RegionFieldData(MeshData& mesh_data, int order, int vector_dimension, const std::vector<int>& active_regions) // 为每个区域建立独立的空间和场数据，并计算各区域自由度在整体向量中的起始位置
     :
-    mesh_data_(mesh_data)
+    mesh_data_(mesh_data),
+    active_regions_(active_regions.empty() ? mesh_data.region_attributes() : active_regions) // 若 active_regions 为空则补齐全部区域为待求解场
 {
     const auto attributes = mesh_data.region_attributes(); // 获取全部区域编号
     // 分配自由度偏移表 长度加 1，是为了让最后一项存放总自由度数
@@ -27,8 +30,20 @@ RegionFieldData::RegionFieldData(MeshData& mesh_data, int order, int vector_dime
         auto region = std::make_unique<RegionObjects>(mesh_data.region_mesh(attribute), order, vector_dimension, block); // 创建当前区域的对象组合：1. region_mesh(attribute)：取得区域子网格，没创建过则先创建 2. 在这个子网格上建立指定阶次、分量数的 H1 空间 3. 用该空间初始化 FieldData 4. 记录该区域的分块编号
         dof_offsets_[block + 1] = dof_offsets_[block] + region->finite_element_space.dof_count(); // 下一个区域块的起始位置，等于当前块的起始位置加当前块的自由度数
         true_dof_offsets_[block + 1] = true_dof_offsets_[block] + region->finite_element_space.true_dof_count(); // 真实自由度同理
+        if (region_active(attribute)) // 遍历所有参与求解的区域
+        {
+            for (int dof = dof_offsets_[block]; dof < dof_offsets_[block + 1]; ++dof)
+            {
+                active_dofs_.Append(dof); // 将其中的自由度加入参与求解的自由度
+            }
+        }
         regions_.emplace(attribute, std::move(region)); // 将区域对象按区域属性编号保存到映射表中
     }
+}
+
+bool RegionFieldData::region_active(int region) const // 当前区域是否被激活为待求解位置
+{
+    return std::find(active_regions_.begin(), active_regions_.end(), region) != active_regions_.end();
 }
 
 mfem::Mesh& RegionFieldData::region_mesh(int region_attribute) // 该区域子网格

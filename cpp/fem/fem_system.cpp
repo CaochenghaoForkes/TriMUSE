@@ -55,9 +55,9 @@ FemSystem::QuadratureRules FemSystem::make_quadrature_rules(const MeshData& mesh
     return rules;
 }
 
-void FemSystem::add_region_field(const std::string& name, int order, int vector_dimension) // 将名为 name 的场, 创建并初始化一个分域场对象，然后返回拥有它的 unique_ptr 智能指针存入哈希表
+void FemSystem::add_region_field(const std::string& name, int order, int vector_dimension, const std::vector<int>& active_regions) // 创建分域场并记录参与求解的自由度 activate_regions 是参与求解的区域编号列表
 {
-    region_field_map_.emplace(name, std::make_unique<RegionFieldData>(mesh_data_, order, vector_dimension));
+    region_field_map_.emplace(name, std::make_unique<RegionFieldData>(mesh_data_, order, vector_dimension, active_regions));
 }
 
 RegionFieldData& FemSystem::region_field(const std::string& name) // 返回名为 name 的场的子域场数据

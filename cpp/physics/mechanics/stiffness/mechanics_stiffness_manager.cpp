@@ -20,6 +20,10 @@ MechanicsStiffnessManager::MechanicsStiffnessManager(const FemSystem& fem, const
     }
     for (const auto& config : assignments)
     {
+        if (!fem_.region_field("displacement").region_active(config.region_attribute))
+        {
+            continue;
+        }
         const auto& entry = registry_.registration(config.model_name);
         models_.emplace(config.region_attribute, Assignment{entry.factory(config.parameters), entry.required_states});
     }

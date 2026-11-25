@@ -140,7 +140,7 @@ void PropertiesSystem::assign_field_properties()
         {
             const PropertyInfo& property = property_info(name);
             const std::string model = name + "." + property.fixed_model;
-            const auto regions = property.scope == PropertyScope::Global ? std::vector<int>{0} : fem_system_.mesh_data().region_attributes();
+            const auto regions = property.scope == PropertyScope::Global ? std::vector<int>{0} : fem_system_.region_field(field).active_regions(); // 只对激活了待求解的区域安排模型
             for (int region : regions)
             {
                 assign(region, model, {});

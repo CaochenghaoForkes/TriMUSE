@@ -12,6 +12,10 @@ MechanicsSourceManager::MechanicsSourceManager(const FemSystem& fem, const std::
     registry_.register_model<GravitySource>("gravity", {"material.general.mass_density", "precomputed.gravity_acceleration"}); // 注册
     for (const auto& config : configs)
     {
+        if (!fem_.region_field("displacement").region_active(config.region_attribute))
+        {
+            continue;
+        }
         const auto& entry = registry_.registration(config.model_name);
         models_.emplace(config.region_attribute, Assignment{entry.factory(config.parameters), entry.required_states}); // 安排
     }

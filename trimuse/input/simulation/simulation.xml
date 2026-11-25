@@ -17,6 +17,7 @@
         <field name="[str]">
             <!-- 默认 H1 一阶, 几何网格阶次与场阶次分别设置 -->
             <!-- 各场统一采用分域 H1 空间，区域间的连续关系由界面模型确定 -->
+            <!-- 位移场可用 regions="ipyc sic opyc" 指定参与求解的区域，省略时全部参与；屏蔽侧不组装力学项，交界面使用 disconnect -->
             <fem_space family="H1" order="[int]"/>
             <!-- 初版默认 cg, none, 1e-8, 1000, 可省略相应属性或整个节点 -->
             <!-- preconditioner: none 不使用预条件, jacobi 对角缩放, symmetric_gauss_seidel 对称 Gauss-Seidel -->

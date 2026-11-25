@@ -1,5 +1,6 @@
 #include "physics/mechanics/interface_contact/mechanics_interface_contact_manager.hpp"
 #include "physics/mechanics/interface_contact/perfect_contact.hpp"
+#include "physics/mechanics/interface_contact/disconnect.hpp"
 #include "physics/common/interface/interface_context.hpp"
 
 namespace trimuse
@@ -7,6 +8,7 @@ namespace trimuse
 
 MechanicsInterfaceContactManager::MechanicsInterfaceContactManager(FemSystem& fem, DofConstraints& constraints, const std::vector<MechanicsInterfaceConfig>& contact_configs)
 {
+    registry_.register_model<MechanicsDisconnect>("disconnect");
     registry_.register_model<MechanicsPerfectContact>("perfect_contact"); // 注册界面模型
     for (const auto& config : contact_configs) // 安排界面模型
     {

@@ -9,7 +9,7 @@ TrialField::TrialField(FemSystem& fem, RegionFieldData& accepted_field)
 {
     const auto attributes = fem.mesh_data().region_attributes();
     const auto& first_space = accepted_field.finite_element_space(attributes.front());
-    trial_region_field_ = std::make_unique<RegionFieldData>(fem.mesh_data(), first_space.order(), first_space.vector_dimension());
+    trial_region_field_ = std::make_unique<RegionFieldData>(fem.mesh_data(), first_space.order(), first_space.vector_dimension(), accepted_field.active_regions());
     for (std::size_t i = 0; i < attributes.size(); ++i)
     {
         offsets_[attributes[i]] = accepted_field.dof_offsets()[i]; // 区域编号 -> 整体拼接向量中的自由度偏移

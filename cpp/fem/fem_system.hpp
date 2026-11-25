@@ -26,7 +26,7 @@ public:
     FemSystem(const std::string& mesh_path, int domain_quadrature_order, int boundary_quadrature_order, const std::string& geometry_method, const std::array<double, 3>& center, const RegionLayerGeometryMap& region_layers); // 初始化公共网格、求积规则，并按实际几何计算材料坐标系
     FemSystem(FemSystem&&) = delete; // 内部空间引用公共网格, 管理对象保持固定地址
     FemSystem& operator=(FemSystem&&) = delete; // 内部空间引用公共网格, 管理对象保持固定地址
-    void add_region_field(const std::string& name, int order, int vector_dimension = 1); // 将名为 name 的场, 创建并初始化一个分域场对象，然后返回拥有它的 unique_ptr 智能指针存入哈希表
+    void add_region_field(const std::string& name, int order, int vector_dimension = 1, const std::vector<int>& active_regions = {}); // 创建分域场，保留全部空间并记录参与求解区域的自由度，空列表表示全部区域
     bool has_field(const std::string& name) const { return region_field_map_.count(name) != 0; } // 判断该名称是否对应实际有限元场
     RegionFieldData& region_field(const std::string& name); // 返回名为 name 的场的子域场数据
     const RegionFieldData& region_field(const std::string& name) const; // 返回名为 name 的场的子域场数据

@@ -31,6 +31,10 @@ std::map<int, NodalDof> independent_nodal_dofs(const FemSystem& fem, const Trial
     for (int element = 0; element < mesh.GetNE(); ++element) // 遍历域内单元编号
     {
         const int region = mesh.GetAttribute(element);
+        if (!trial_field.region_active(region)) // P矩阵是完整自由度与待求解的独立自由度间的转换矩阵，跳过被屏蔽自由度避免错误访问约束矩阵、避免选错定位节点
+        {
+            continue;
+        }
         const auto* fe = trial_field.space(region).GetFE(trial_field.local_element(element)); // 取得有限元对象
         const auto& nodes = fe->GetNodes(); // 取得当前有限元在参考单元上的全部插值节点位置
         mesh.GetElementTransformation(element, &transformation); // 取得几何映射

@@ -72,7 +72,7 @@ std::unique_ptr<mfem::SparseMatrix> DofConstraints::make_prolongation() // 根�
 {
     // 分域场：给每个自由度分组安排独立编号
     std::unordered_map<int, int> columns; // 创建映射表: 分组的最终代表编号 -> 独立未知量编号，也就是 P 的列号
-    for (int i = 0; i < trial_field_.size(); ++i) // 遍历全部完整自由度
+    for (int i : trial_field_.active_dofs()) // 仅为参与求解的自由度分组分配独立编号 P矩阵的行数仍为完整自由度数，单被屏蔽的自由度对应的行全为0
     {
         const int representative = root(i); // 通过 root(i) 找到它所属组的最终代表
         if (!columns.count(representative)) // 如果这个组还没有独立编号，就给它安排一个新的编号
@@ -87,7 +87,7 @@ std::unique_ptr<mfem::SparseMatrix> DofConstraints::make_prolongation() // 根�
         }
     }
     auto prolongation = std::make_unique<mfem::SparseMatrix>(trial_field_.size(), columns.size()); // 建立“独立向量 -> 完整向量”的矩阵 行数=完整自由度数 列数=独立未知量数
-    for (int i = 0; i < trial_field_.size(); ++i)
+    for (int i : trial_field_.active_dofs())
     {
         prolongation->Add(i, columns.at(root(i)), 1.0); // root(i) 找到所属组 columns.at(...) 找到该组的独立编号 在对应行列写上 1
         // 例如：完整自由度 0、2 属于同一组，1、4 属于同一组，3 单独成组

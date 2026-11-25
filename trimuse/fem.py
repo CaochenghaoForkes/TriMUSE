@@ -24,5 +24,8 @@ class FemManager:
         )
         for field in solver_config.field:
             dimension = mesh_info.dimension if field.name == "displacement" else 1
-            self.fem_system.add_region_field(field.name, order=field.fem_space.order, vector_dimension=dimension)
+            active_regions = []
+            for name in field.fem_space.regions.split():
+                active_regions.append(mesh_info.region_attributes[name])
+            self.fem_system.add_region_field(field.name, order=field.fem_space.order, vector_dimension=dimension, active_regions=active_regions) # // 创建分域场并记录参与求解的自由度 activate_regions 是参与求解的区域编号列表 若为空则底层会补上全部区域
             print(f"有限元场已创建: {field.name}, 阶次: {field.fem_space.order}, 分域 H1")

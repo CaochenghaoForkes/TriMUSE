@@ -12,6 +12,8 @@ class TrialField // 物理求解使用的独立试探场; 全部矩阵索引采�
 public:
     TrialField(FemSystem& fem, RegionFieldData& accepted_field); // 使用分域场时的构造函数：保存正式场，创建同样布局的试探场，记录各区域的自由度偏移，最后复制场值
     TrialField(TrialField&&) = default; // TrialField 的移动构造函数，让编译器生成默认实现
+    const mfem::Array<int>& active_dofs() const { return trial_region_field_->active_dofs(); } // 保存参与求解的完整自由度编号，尚未合并界面约束
+    bool region_active(int region) const { return trial_region_field_->region_active(region); } // 当前区域是否参与求解
     int size() const; // 返回当前试探场的全部自由度数量，也就是整体场向量的长度
     mfem::FiniteElementSpace& space(int region) const; // 取得指定区域的试探场有限元空间
     int local_element(int parent_element) const; // 将原网格的域单元编号转换为当前试探场所属网格中的单元编号

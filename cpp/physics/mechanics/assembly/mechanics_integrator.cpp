@@ -185,6 +185,10 @@ void MechanicsIntegrator::recover_state(const std::vector<ElasticityTensorValue>
     mfem::Vector local_displacement; // 按这些编号提取出的单元位移向量 d^e
     for (int element = 0; element < fem_.mesh_data().element_count(); ++element) // 遍历原网格域单元，提取单元位移
     {
+        if (!trial_field_.region_active(fem_.mesh_data().mfem_mesh().GetAttribute(element)))
+        {
+            continue; // 屏蔽区域的应变和应力保留初始零状态
+        }
         trial_field_.element_dofs(element, dofs); // 取得当前单元的完整自由度编号
         displacement.GetSubVector(dofs, local_displacement); // 按 dofs 从完整位移向量中提取当前单元的位移 如 d^e=[u_{r,1},u_{r,2},u_{r,3},u_{z,1},u_{z,2},u_{z,3}]^T
         for (std::size_t point = fem_.domain_quadrature_offset(element); point < fem_.domain_quadrature_offset(element + 1); ++point) // 遍历当前求积点

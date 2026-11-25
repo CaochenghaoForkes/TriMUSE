@@ -52,7 +52,7 @@ PYBIND11_MODULE(_core, module)
             py::arg("region_layers")
         )
         .def("add_region_field", &trimuse::FemSystem::add_region_field,
-             py::arg("name"), py::arg("order"), py::arg("vector_dimension") = 1)
+             py::arg("name"), py::arg("order"), py::arg("vector_dimension") = 1, py::arg("active_regions") = std::vector<int>{})
         .def("domain_quadrature_positions", &trimuse::FemSystem::domain_quadrature_positions, py::arg("element"))
         .def("domain_quadrature_offset", &trimuse::FemSystem::domain_quadrature_offset, py::arg("element"))
         .def("domain_quadrature_point_count", &trimuse::FemSystem::domain_quadrature_point_count)
