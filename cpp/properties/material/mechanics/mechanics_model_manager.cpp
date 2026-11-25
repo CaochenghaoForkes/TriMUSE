@@ -12,6 +12,8 @@ void MechanicsModelManager::register_models()
     shear_modulus_model_manager_.register_models();
     elasticity_tensor_model_manager_.register_models();
     thermal_expansion_coef_model_manager_.register_models();
+    gaseous_fission_swelling_model_manager_.register_models();
+    solid_fission_swelling_model_manager_.register_models();
 }
 
 void MechanicsModelManager::assign(int region_attribute, const std::string& property_name, const std::string& model_name, const ModelParameterMap& parameters)
@@ -41,6 +43,16 @@ void MechanicsModelManager::assign(int region_attribute, const std::string& prop
         thermal_expansion_coef_model_manager_.assign(region_attribute, model_name, parameters);
         return;
     }
+    if (property_name == "material.mechanics.gaseous_fission_swelling")
+    {
+        gaseous_fission_swelling_model_manager_.assign(region_attribute, model_name, parameters);
+        return;
+    }
+    if (property_name == "material.mechanics.solid_fission_swelling")
+    {
+        solid_fission_swelling_model_manager_.assign(region_attribute, model_name, parameters);
+        return;
+    }
     throw std::out_of_range("尚未支持的力学物性: " + property_name);
 }
 
@@ -66,6 +78,14 @@ StateValue MechanicsModelManager::evaluate(const std::string& property_name, con
     {
         return thermal_expansion_coef_model_manager_.evaluate(state_point);
     }
+    if (property_name == "material.mechanics.gaseous_fission_swelling")
+    {
+        return gaseous_fission_swelling_model_manager_.evaluate(state_point);
+    }
+    if (property_name == "material.mechanics.solid_fission_swelling")
+    {
+        return solid_fission_swelling_model_manager_.evaluate(state_point);
+    }
     throw std::out_of_range("尚未支持的力学物性: " + property_name);
 }
 
@@ -90,6 +110,14 @@ const std::vector<RequiredState>& MechanicsModelManager::required_states(const s
     if (property_name == "material.mechanics.thermal_expansion_coef")
     {
         return thermal_expansion_coef_model_manager_.required_states(model_name);
+    }
+    if (property_name == "material.mechanics.gaseous_fission_swelling")
+    {
+        return gaseous_fission_swelling_model_manager_.required_states(model_name);
+    }
+    if (property_name == "material.mechanics.solid_fission_swelling")
+    {
+        return solid_fission_swelling_model_manager_.required_states(model_name);
     }
     throw std::out_of_range("尚未支持的力学物性: " + property_name);
 }

@@ -60,6 +60,9 @@ class MaterialCardExamine:
         "material.mechanics.young_modulus": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.young_modulus"]),
         "material.mechanics.poisson_ratio": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.poisson_ratio"]),
         "material.mechanics.shear_modulus": COMMON_MODELS | {"common.isotropy"},
+        "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
+        "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
+
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
         "material.radioactivity.fission_gas_diffusion_coef": COMMON_MODELS | {"common.arrhenius", "kernel.bison_2021"},
         "material.radioactivity.nuclide_diffusion_coef": COMMON_MODELS | {"common.arrhenius"} | TECDOC978_MODELS,
@@ -93,6 +96,8 @@ class MaterialCardExamine:
             required = cls.BISON_MODELS.get(property_config.property_name, {}).get(property_config.model, ())
             if property_config.property_name == "material.general.burnup" and property_config.model == "common.from_fima":
                 required = ("material.general.heavy_metal_molar_mass",)
+            if property_config.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling"):
+                required = ("material.general.burnup",)
             missing = [name for name in required if name.startswith("material.") and name not in property_names]
             if missing:
                 raise ValueError(f"{mat.name}.{property_config.property_name}: {property_config.model} 缺少物性 {', '.join(missing)}")
@@ -237,6 +242,11 @@ class MaterialCardExamine:
     @staticmethod
     def check_mechanics_property(property_config: MaterialCard.Property, location: str) -> None:
         """E、热膨胀系数返回径向和切向分量，nu 返回 [nu_rt,nu_tt]，G 返回标量"""
+        if property_config.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling"):
+            value = property_config.parameters.get("initial_value")
+            if not isinstance(value, float) or value < 0:
+                raise ValueError(f"{location}: initial_value 必须为非负标量体积应变")
+            return
         if property_config.model in MaterialCardExamine.BISON_MODELS.get(property_config.property_name, {}):
             if property_config.parameters:
                 raise ValueError(f"{location}: {property_config.model} 不需要构造参数")

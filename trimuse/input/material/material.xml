@@ -128,17 +128,27 @@
                  PyC 的 E 读取 mass_density、initial_bacon_anisotropy_factor、区域 crystallite_diameter、注量和温度
                  PyC 的 E 返回 [Er,Et]，必须另外指定 Grt；微晶直径输入单位为 m
                  Buffer 的热膨胀系数读取温度，PyC 的热膨胀系数读取温度和当前 bacon_anisotropy_factor
-                 除 UO2 泊松比外，这些模型都需要 thermal 输入卡提供温度场
+                 依赖温度的模型需要 thermal 输入卡提供温度场
             <young_modulus model="kernel.bison_2021_uo2"/>
             <young_modulus model="buffer.bison_2021"/>
             <young_modulus model="pyc.bison_2021"/>
             <poisson_ratio model="kernel.bison_2021_uo2"/>
-            <!-- 固定泊松比：buffer.bison_2021 / pyc.bison_2021 为 0.33，sic.bison_2021 为 0.13，均无构造参数 -->
-            <!-- UO2：kernel.ineri_2004_uo2 无构造参数，读取温度和力学参考温度，返回参考温度相关的平均系数 -->
+            固定泊松比：buffer.bison_2021 / pyc.bison_2021 为 0.33，sic.bison_2021 为 0.13，均无构造参数
+            UO2：kernel.ineri_2004_uo2 无构造参数，读取温度和力学参考温度，返回参考温度相关的平均系数
             <thermal_expansion_coef model="kernel.ineri_2004_uo2"/>
             <thermal_expansion_coef model="buffer.bison_2021"/>
             <thermal_expansion_coef model="pyc.bison_2021"/>
-            <!-- sic.bison_2021 无构造参数，固定热膨胀系数 4.9e-6 K⁻¹ -->
+            sic.bison_2021 无构造参数，固定热膨胀系数 4.9e-6 K⁻¹
+            -->
+            <!-- UO2 裂变产物肿胀：保存累计体积应变，不是单方向线应变；依赖 general.burnup
+                 气体模型还依赖局部温度，原关联式适用温区 1000–2000 K
+                 初始化保持 initial_value，此后按当前与上一已接受燃耗之差累积
+            <solid_fission_swelling model="kernel.ineri_2004_uo2">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </solid_fission_swelling>
+            <gaseous_fission_swelling model="kernel.ineri_2004_uo2">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </gaseous_fission_swelling>
             -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->

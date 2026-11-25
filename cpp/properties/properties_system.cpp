@@ -343,7 +343,7 @@ void PropertiesSystem::update_field_independent_properties(double time, double t
                 continue; // 当前属性在该位置依赖场，交给场依赖更新入口处理
             }
             const auto& required = model_required_states(property, model_name);
-            const bool uses_history = std::find(required.begin(), required.end(), name) != required.end();
+            const bool uses_history = std::any_of(required.begin(), required.end(), [&name](const RequiredState& dependency) { return dependency.name == name || dependency.previous; });
             if (!uses_history && computed_locations_[name].count(location) != 0 && !required_states_changed(property, location, required))
             {
                 continue;
@@ -374,6 +374,14 @@ void PropertiesSystem::load_required_states(PropertiesStatePoint& point, const s
     {
         const std::string& name = dependency.name;
         const PropertyScope scope = property_info(name).scope;
+        if (dependency.previous)
+        {
+            PropertiesStatePoint previous_point;
+            const int attribute = scope == PropertyScope::Zone ? point.zone_attribute : scope == PropertyScope::FaceIntegrationPoint ? point.face_attribute : point.region_attribute;
+            load_previous_value(previous_point, property_info(name), attribute, point_index);
+            point.previous_values[name] = std::move(previous_point.previous_value);
+            continue;
+        }
         if (dependency.reference)
         {
             if (scope == PropertyScope::Global)
@@ -544,6 +552,7 @@ void PropertiesSystem::evaluate_and_store_domain_points(const Manager& manager, 
             point.z = position[2];
             point.values = common_point.values;
             point.references = common_point.references;
+            point.previous_values = common_point.previous_values;
             if (uses_history)
             {
                 load_previous_value(point, property, region_attribute, index);
@@ -675,7 +684,7 @@ void PropertiesSystem::update_field_dependent_properties(const std::string& fiel
                 continue;
             }
             const auto& required = model_required_states(property, model_name);
-            const bool uses_history = std::find(required.begin(), required.end(), property.name) != required.end();
+            const bool uses_history = std::any_of(required.begin(), required.end(), [&property](const RequiredState& dependency) { return dependency.name == property.name || dependency.previous; });
             if (!uses_history && computed_locations_[property.name].count(location) != 0 && !required_states_changed(property, location, required))
             {
                 continue;

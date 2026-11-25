@@ -3,15 +3,16 @@
 namespace trimuse
 {
 
-RequiredState::RequiredState(const char* name, bool reference)
+RequiredState::RequiredState(const char* name, bool reference, bool previous)
     :
-    RequiredState(std::string(name), reference)
+    RequiredState(std::string(name), reference, previous)
 {
 }
 
-RequiredState::RequiredState(const std::string& name, bool reference)
+RequiredState::RequiredState(const std::string& name, bool reference, bool previous)
     :
     name(name),
+    previous(previous),
     reference(reference)
 {
 }

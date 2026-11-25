@@ -157,6 +157,8 @@ private:
         {"material.mechanics.shear_modulus", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa, 标量 Grt；由用户在材料卡中指定模型
         {"material.mechanics.elasticity_tensor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_engineering_constants"}, // Pa
         {"material.mechanics.thermal_expansion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]/[K]"}, // K^-1, [alpha_r, alpha_t]，径向、切向热膨胀系数
+        {"material.mechanics.solid_fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计固体裂变产物体积肿胀应变
+        {"material.mechanics.gaseous_fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计气体裂变产物体积肿胀应变
         {"material.radioactivity.fission_gas_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s，晶粒尺度裂变气体扩散系数
         {"material.radioactivity.nuclide_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s
         {"assembly.homogenized_panama_opf", PropertyType::Assembly, PropertyScope::Region, "[none]"}, // 向量：[OPF, H, J, 辐照时长, 上一步平均温度]，基于区域体积平均温度
