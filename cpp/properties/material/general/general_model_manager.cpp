@@ -11,6 +11,7 @@ void GeneralModelManager::register_models()
     mass_density_model_manager_.register_models();
     crystallite_diameter_model_manager_.register_models();
     heavy_metal_molar_mass_model_manager_.register_models();
+    burnup_model_manager_.register_models();
     bacon_anisotropy_factor_model_manager_.register_models();
     initial_bacon_anisotropy_factor_model_manager_.register_models();
 }
@@ -35,6 +36,11 @@ void GeneralModelManager::assign(int region_attribute, const std::string& proper
     if (property_name == "material.general.heavy_metal_molar_mass")
     {
         heavy_metal_molar_mass_model_manager_.assign(region_attribute, model_name, parameters);
+        return;
+    }
+    if (property_name == "material.general.burnup")
+    {
+        burnup_model_manager_.assign(region_attribute, model_name, parameters);
         return;
     }
     if (property_name == "material.general.bacon_anisotropy_factor")
@@ -68,6 +74,10 @@ StateValue GeneralModelManager::evaluate(const std::string& property_name, const
     {
         return heavy_metal_molar_mass_model_manager_.evaluate(state_point);
     }
+    if (property_name == "material.general.burnup")
+    {
+        return burnup_model_manager_.evaluate(state_point);
+    }
     if (property_name == "material.general.bacon_anisotropy_factor")
     {
         return bacon_anisotropy_factor_model_manager_.evaluate(state_point);
@@ -96,6 +106,10 @@ const std::vector<RequiredState>& GeneralModelManager::required_states(const std
     if (property_name == "material.general.heavy_metal_molar_mass")
     {
         return heavy_metal_molar_mass_model_manager_.required_states(model_name);
+    }
+    if (property_name == "material.general.burnup")
+    {
+        return burnup_model_manager_.required_states(model_name);
     }
     if (property_name == "material.general.bacon_anisotropy_factor")
     {

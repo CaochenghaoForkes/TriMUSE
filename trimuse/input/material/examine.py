@@ -48,6 +48,7 @@ class MaterialCardExamine:
         "material.general.porosity": COMMON_MODELS,
         "material.general.mass_density": COMMON_MODELS,
         "material.general.heavy_metal_molar_mass": {"common.constant"},
+        "material.general.burnup": COMMON_MODELS | {"common.from_fima"},
         "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
@@ -90,6 +91,8 @@ class MaterialCardExamine:
         for property_config in mat.properties:
             cls.check_property(property_config, mat.name)
             required = cls.BISON_MODELS.get(property_config.property_name, {}).get(property_config.model, ())
+            if property_config.property_name == "material.general.burnup" and property_config.model == "common.from_fima":
+                required = ("material.general.heavy_metal_molar_mass",)
             missing = [name for name in required if name.startswith("material.") and name not in property_names]
             if missing:
                 raise ValueError(f"{mat.name}.{property_config.property_name}: {property_config.model} 缺少物性 {', '.join(missing)}")
@@ -116,7 +119,22 @@ class MaterialCardExamine:
             numbers = value if isinstance(value, list) else [value]
             if not all(math.isfinite(number) for number in numbers):
                 raise ValueError(f"{location}: 参数值必须有限")
-        if property_config.property_name == "material.general.crystallite_diameter" and property_config.model == "common.constant":
+        if property_config.property_name == "material.general.burnup":
+            parameters = property_config.parameters
+            if property_config.model == "common.from_fima":
+                if parameters:
+                    raise ValueError(f"{location}: common.from_fima 不需要构造参数")
+            elif property_config.model == "common.constant":
+                value = parameters.get("constant_value")
+                if not isinstance(value, float) or value < 0:
+                    raise ValueError(f"{location}: constant_value 必须为非负标量，单位为 J/kgHM")
+            else:
+                times, samples = parameters.get("times"), parameters.get("values")
+                if not isinstance(times, list) or not isinstance(samples, list) or len(times) < 2 or len(times) != len(samples) or any(right <= left for left, right in zip(times, times[1:])):
+                    raise ValueError(f"{location}: times 和 values 必须为等长列表，times 至少有两个严格递增的值")
+                if any(value < 0 for value in samples):
+                    raise ValueError(f"{location}: 燃耗必须为非负值")
+        elif property_config.property_name == "material.general.crystallite_diameter" and property_config.model == "common.constant":
             value = property_config.parameters.get("constant_value")
             if not isinstance(value, float) or value <= 0:
                 raise ValueError(f"{location}: constant_value 必须为正标量，单位为 m")

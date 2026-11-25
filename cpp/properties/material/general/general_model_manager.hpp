@@ -6,6 +6,7 @@
 #include "properties/material/general/mass_density/mass_density_model_manager.hpp"
 #include "properties/material/general/crystallite_diameter/crystallite_diameter_model_manager.hpp"
 #include "properties/material/general/heavy_metal_molar_mass/heavy_metal_molar_mass_model_manager.hpp"
+#include "properties/material/general/burnup/burnup_model_manager.hpp"
 #include "properties/material/general/porosity/porosity_model_manager.hpp"
 #include "properties/material/general/initial_bacon_anisotropy_factor/initial_bacon_anisotropy_factor_model_manager.hpp"
 #include "properties/material/general/bacon_anisotropy_factor/bacon_anisotropy_factor_model_manager.hpp"
@@ -26,6 +27,7 @@ private:
     MassDensityModelManager mass_density_model_manager_;
     CrystalliteDiameterModelManager crystallite_diameter_model_manager_;
     HeavyMetalMolarMassModelManager heavy_metal_molar_mass_model_manager_;
+    BurnupModelManager burnup_model_manager_;
     InitialBaconAnisotropyFactorModelManager initial_bacon_anisotropy_factor_model_manager_;
     BaconAnisotropyFactorModelManager bacon_anisotropy_factor_model_manager_;
 };
