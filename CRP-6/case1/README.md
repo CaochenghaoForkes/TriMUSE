@@ -45,9 +45,3 @@ $$
 \sigma_t(a)=125.189879154\ \mathrm{MPa},\qquad
 \sigma_t(b)=112.739879154\ \mathrm{MPa}.
 $$
-
-## 局部应力输出
-
-模拟卡直接输出 `radial_stress`、`tangential_stress_1`、`tangential_stress_2`，并分别计算 `region_maximum`、`region_minimum`。三者均为材料局部正应力，单位 Pa，拉应力为正。理想球形颗粒的局部厚度方向即径向，另外两项为两个切向分量。
-
-`run.py` 的 `examine()` 从两个切向应力的 `region_maximum.csv` 读取最后一帧 `sic` 列，取较大者与内表面解析值比较。径向应力的区域最小值、最大值分别应随网格加密趋近 −25 MPa、−0.1 MPa。屏蔽区域输出为零占位，比较时只读取 `sic` 列。
