@@ -197,6 +197,12 @@
                 <parameter name="values" value="[float] [float]" unit="[J]/[kg]" si_unit="[J]/[kg]"/>
             </burnup>
             -->
+            <!-- 固定孔隙率默认值，无构造参数，以无孔隙 PyC 密度 2200 kg/m³ 计算总孔隙率份额
+                 buffer.default：1 - 1000/2200，约 54.5%；pyc.default：1 - 1900/2200，约 13.6%
+                 按材料选择一个节点替换下面的 porosity
+            <porosity model="buffer.default"/>
+            <porosity model="pyc.default"/>
+            -->
             <porosity model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[1]" si_unit="[1]"/>
             </porosity>
@@ -205,6 +211,14 @@
                 <parameter name="times" value="[float] [float]" unit="[s]" si_unit="[s]"/>
                 <parameter name="values" value="[float] [float]" unit="[1]" si_unit="[1]"/>
             </porosity>
+            -->
+            <!-- 固定制造密度默认值，单位 kg/m³，均无构造参数
+                 kernel.default_uo2：10800；buffer.default：1000；pyc.default：1900；sic.default：3200
+                 按材料选择一个节点替换下面的 mass_density
+            <mass_density model="kernel.default_uo2"/>
+            <mass_density model="buffer.default"/>
+            <mass_density model="pyc.default"/>
+            <mass_density model="sic.default"/>
             -->
             <mass_density model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3"/>

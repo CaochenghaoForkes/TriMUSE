@@ -51,8 +51,8 @@ class MaterialCardExamine:
         },
     }
     MODELS = {
-        "material.general.porosity": COMMON_MODELS,
-        "material.general.mass_density": COMMON_MODELS,
+        "material.general.porosity": COMMON_MODELS | {"buffer.default", "pyc.default"},
+        "material.general.mass_density": COMMON_MODELS | {"kernel.default_uo2", "buffer.default", "pyc.default", "sic.default"},
         "material.general.heavy_metal_molar_mass": {"common.constant"},
         "material.general.burnup": COMMON_MODELS | {"common.from_fima"},
         "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
@@ -143,6 +143,10 @@ class MaterialCardExamine:
             numbers = value if isinstance(value, list) else [value]
             if not all(math.isfinite(number) for number in numbers):
                 raise ValueError(f"{location}: 参数值必须有限")
+        if property_config.model in {"kernel.default_uo2", "buffer.default", "pyc.default", "sic.default"}:
+            if property_config.parameters:
+                raise ValueError(f"{location}: {property_config.model} 不需要构造参数")
+            return
         if property_config.property_name == "material.general.burnup":
             parameters = property_config.parameters
             if property_config.model == "common.from_fima":
