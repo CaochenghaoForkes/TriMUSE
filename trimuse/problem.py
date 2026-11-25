@@ -116,7 +116,7 @@ class Mechanics:
     def __init__(self, input_cards: InputCards, fem_manager: FemManager, properties_manager: PropertiesManager, solver_manager: SolverManager, output_manager: OutputManager) -> None:
         card = input_cards.mechanics
         mesh_info = fem_manager.mesh_info
-        regions, boundaries, interfaces = prepare_configs(card, input_cards, mesh_info, (('stiffness', 'thermal_expansion', 'fission_swelling', 'source'), ('mechanics_boundary',), ('interface_contact', 'interface_pressure')))
+        regions, boundaries, interfaces = prepare_configs(card, input_cards, mesh_info, (('stiffness', 'thermal_expansion', 'fission_swelling', 'irradiation_induced_strain', 'source'), ('mechanics_boundary',), ('interface_contact', 'interface_pressure')))
         self.fill_interface_pressure_parameters(interfaces["interface_pressure"], mesh_info.region_attributes)
         self.mechanics_problem = MechanicsProblem(fem_manager.fem_system, properties_manager.properties_system, solver_manager.solver_system, output_manager.field_output, regions, boundaries, interfaces)
 

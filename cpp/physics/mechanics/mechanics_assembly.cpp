@@ -15,6 +15,7 @@ MechanicsAssembly::MechanicsAssembly(FemSystem& fem, TrialField& trial_field, co
     stiffness_manager_(fem, regions.at("stiffness")),
     thermal_expansion_manager_(fem, regions.at("thermal_expansion")),
     fission_swelling_manager_(fem, regions.at("fission_swelling")),
+    irradiation_induced_strain_manager_(fem, regions.at("irradiation_induced_strain")),
     source_manager_(fem, regions.at("source")),
     boundary_manager_(boundaries.at("mechanics_boundary")),
     interface_pressure_manager_(fem, interfaces.at("interface_pressure")),
@@ -47,6 +48,7 @@ void MechanicsAssembly::mark_coupled(PropertiesSystem& properties) const // 标�
     stiffness_manager_.mark_coupled(properties, "displacement");
     thermal_expansion_manager_.mark_coupled(properties, "displacement");
     fission_swelling_manager_.mark_coupled(properties, "displacement");
+    irradiation_induced_strain_manager_.mark_coupled(properties, "displacement");
     source_manager_.mark_coupled(properties, "displacement");
     boundary_manager_.mark_coupled(properties, "displacement");
     interface_pressure_manager_.mark_coupled(properties, "displacement");
@@ -54,7 +56,7 @@ void MechanicsAssembly::mark_coupled(PropertiesSystem& properties) const // 标�
 
 bool MechanicsAssembly::coupled(const PropertiesSystem& properties) const // 判断: 是否有任何一个模型的依赖属性与指定求解场耦合
 {
-    return stiffness_manager_.coupled(properties, "displacement") || thermal_expansion_manager_.coupled(properties, "displacement") || fission_swelling_manager_.coupled(properties, "displacement") || source_manager_.coupled(properties, "displacement") || boundary_manager_.coupled(properties, "displacement") || interface_pressure_manager_.coupled(properties, "displacement");
+    return stiffness_manager_.coupled(properties, "displacement") || thermal_expansion_manager_.coupled(properties, "displacement") || fission_swelling_manager_.coupled(properties, "displacement") || irradiation_induced_strain_manager_.coupled(properties, "displacement") || source_manager_.coupled(properties, "displacement") || boundary_manager_.coupled(properties, "displacement") || interface_pressure_manager_.coupled(properties, "displacement");
 }
 
 void MechanicsAssembly::refresh_stiffness(const PropertiesFieldData::DomainIntegrationPointValues& weights) // 只重组需要更新的区域刚度矩阵，如果有更新，再把各区域贡献重新相加
@@ -114,6 +116,26 @@ void MechanicsAssembly::refresh_fission_swelling(const PropertiesFieldData::Doma
     if (changed)
     {
         fission_swelling_load_cache_.sum = sum_vectors(fission_swelling_load_cache_.parts, trial_field_.size());
+    }
+}
+
+void MechanicsAssembly::refresh_irradiation_induced_strain(const PropertiesFieldData::DomainIntegrationPointValues& weights)
+{
+    bool changed = !irradiation_induced_strain_load_cache_.sum;
+    for (int region : irradiation_induced_strain_manager_.regions())
+    {
+        if (irradiation_induced_strain_load_cache_.parts.count(region) && irradiation_induced_strain_manager_.required_no_change(region))
+        {
+            continue;
+        }
+        irradiation_induced_strain_load_cache_.parts[region] = integrator_.eigenstrain_load(region, irradiation_induced_strain_manager_.values(), weights);
+        irradiation_induced_strain_manager_.assembled(region);
+        ++counts_["irradiation_induced_strain"];
+        changed = true;
+    }
+    if (changed)
+    {
+        irradiation_induced_strain_load_cache_.sum = sum_vectors(irradiation_induced_strain_load_cache_.parts, trial_field_.size());
     }
 }
 
@@ -186,6 +208,7 @@ MechanicsAssembly::State MechanicsAssembly::update(const PropertiesFieldData& pr
     stiffness_manager_.update(properties); // 读取各求积点的弹性矩阵 C，更新管理器中的系数数组，并检查更新 dirty
     thermal_expansion_manager_.update(properties); // 读取当前正式温度场，以及属性中的弹性矩阵、热膨胀系数和参考温度，计算热膨胀系数，并检查更新 dirty
     fission_swelling_manager_.update(properties); // 读取累计体积肿胀与弹性矩阵，计算本征应变载荷系数并更新 dirty
+    irradiation_induced_strain_manager_.update(properties); // 读取累计径向、切向线应变，更新本征应变载荷系数与 dirty
     source_manager_.update(properties); // 更新各求积点点体积力向量，并检查更新 dirty
     boundary_manager_.update(properties); // 更新各边界分区的指定面力向量、压力标量或指定位移向量，并检查更新 dirty
     interface_pressure_manager_.update(properties);
@@ -195,19 +218,22 @@ MechanicsAssembly::State MechanicsAssembly::update(const PropertiesFieldData& pr
     refresh_stiffness(weights); // 根据 dirty 只重新组装发生变化或尚无缓存的区域刚度矩阵，必要时重新计算总刚度矩阵 并更换 cache_.sum 指针为新对象
     refresh_thermal_expansion(weights); // 根据 dirty 只重新组装发生变化或尚无缓存的区域热膨胀载荷，必要时重新计算总热膨胀载荷 并更换 cache_.sum 指针为新对象
     refresh_fission_swelling(weights); // 按区域变化刷新裂变肿胀载荷缓存
+    refresh_irradiation_induced_strain(weights); // 按区域变化刷新辐照致应变载荷缓存
     refresh_source(weights); // 根据 dirty 只重新组装发生变化或尚无缓存的区域体积力载荷，必要时重新计算总体积力载荷 并更换 cache_.sum 指针为新对象
     refresh_boundary(face_weights); // 根据 dirty 只重新组装发生变化或尚无缓存的表面边界表面力载荷，必要时重新计算表面边界表面力载荷 并更换 cache_.sum 指针为新对象
 
     state_.matrix = stiffness_matrix_cache_.sum; // 让 state_.matrix 与 stiffness_matrix_cache_.sum 共同持有同一张矩阵，不复制矩阵数值
-    if (last_fission_swelling_load_cache_sum_ != fission_swelling_load_cache_.sum || last_thermal_expansion_load_cache_sum_ != thermal_expansion_load_cache_.sum || last_source_load_cache_sum_ != source_load_cache_.sum || last_boundary_load_cache_sum_ != boundary_load_cache_.sum || last_interface_pressure_load_cache_sum_ != interface_pressure_load_cache_.sum) // 若总热膨胀载荷指针发生更换；或总体积力载荷指针发生更换；或总表面力载荷指针发生更换
+    if (last_irradiation_induced_strain_load_cache_sum_ != irradiation_induced_strain_load_cache_.sum || last_fission_swelling_load_cache_sum_ != fission_swelling_load_cache_.sum || last_thermal_expansion_load_cache_sum_ != thermal_expansion_load_cache_.sum || last_source_load_cache_sum_ != source_load_cache_.sum || last_boundary_load_cache_sum_ != boundary_load_cache_.sum || last_interface_pressure_load_cache_sum_ != interface_pressure_load_cache_.sum) // 若总热膨胀载荷指针发生更换；或总体积力载荷指针发生更换；或总表面力载荷指针发生更换
     {
-        auto load = std::make_shared<mfem::Vector>(*thermal_expansion_load_cache_.sum); // 重新创建总载荷，包含热膨胀、裂变肿胀、体积力、表面力和界面压力
+        auto load = std::make_shared<mfem::Vector>(*thermal_expansion_load_cache_.sum); // 重新创建总载荷，包含三类本征应变、体积力、表面力和界面压力
         *load += *fission_swelling_load_cache_.sum;
+        *load += *irradiation_induced_strain_load_cache_.sum;
         *load += *source_load_cache_.sum;
         *load += *boundary_load_cache_.sum;
         *load += *interface_pressure_load_cache_.sum;
         state_.load = std::move(load); // 把这个新向量的共享指针移交给 state_.load
         last_fission_swelling_load_cache_sum_ = fission_swelling_load_cache_.sum;
+        last_irradiation_induced_strain_load_cache_sum_ = irradiation_induced_strain_load_cache_.sum;
         last_interface_pressure_load_cache_sum_ = interface_pressure_load_cache_.sum;
         last_thermal_expansion_load_cache_sum_ = thermal_expansion_load_cache_.sum; // 记录本次使用的新缓存指针
         last_source_load_cache_sum_ = source_load_cache_.sum; // 记录本次使用的新缓存指针
@@ -264,11 +290,12 @@ void MechanicsAssembly::update_state(MechanicsState& mechanics_state) const // �
 {
     auto eigenstrain_coefficients = thermal_expansion_manager_.values();
     const auto& swelling = fission_swelling_manager_.values();
+    const auto& irradiation = irradiation_induced_strain_manager_.values();
     for (std::size_t point = 0; point < eigenstrain_coefficients.size(); ++point)
     {
         for (int component = 0; component < 6; ++component)
         {
-            eigenstrain_coefficients[point][component] += swelling[point][component]; // 应力恢复扣除与载荷组装相同的 beta_th + beta_sw
+            eigenstrain_coefficients[point][component] += swelling[point][component] + irradiation[point][component]; // 应力恢复扣除与载荷组装相同的 beta_th + beta_sw + beta_irr
         }
     }
     mechanics_state.update(integrator_, stiffness_manager_.values(), eigenstrain_coefficients);

@@ -8,7 +8,7 @@
 namespace trimuse
 {
 
-class MechanicsProblem // 调度线弹性、热膨胀与裂变肿胀模型的准静态平衡求解，每次求解一次线性方程
+class MechanicsProblem // 调度线弹性、热膨胀、裂变肿胀与辐照致应变模型的准静态平衡求解，每次求解一次线性方程
 {
 public:
     MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_displacement, PropertiesSystem& properties, SolverSystem& solver, OutputManager& output_manager, const MechanicsRegionConfigs& regions, const MechanicsBoundaryConfigs& boundaries, const MechanicsInterfaceConfigs& interfaces);
