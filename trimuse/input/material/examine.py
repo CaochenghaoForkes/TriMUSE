@@ -47,6 +47,7 @@ class MaterialCardExamine:
     MODELS = {
         "material.general.porosity": COMMON_MODELS,
         "material.general.mass_density": COMMON_MODELS,
+        "material.general.heavy_metal_molar_mass": {"common.constant"},
         "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
@@ -175,7 +176,7 @@ class MaterialCardExamine:
                     raise ValueError(f"{location}: values 必须在 [0,1] 内")
             else:
                 raise ValueError(f"{location}: 不支持的孔隙率模型 {property_config.model}")
-        elif property_config.property_name in ("material.general.mass_density", "material.thermal.specific_heat"):
+        elif property_config.property_name in ("material.general.mass_density", "material.general.heavy_metal_molar_mass", "material.thermal.specific_heat"):
             if property_config.model == "common.constant":
                 value = property_config.parameters.get("constant_value")
                 if not isinstance(value, float) or value <= 0:

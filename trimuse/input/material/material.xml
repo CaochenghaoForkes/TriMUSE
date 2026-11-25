@@ -143,6 +143,10 @@
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
         <general>
+            <!-- 初始重金属平均摩尔质量，仅 common.constant；不含氧和碳，按核芯同位素组成填写 -->
+            <heavy_metal_molar_mass model="common.constant">
+                <parameter name="constant_value" value="[float]" unit="[g]/[mol]" si_unit="[kg]/[mol]"/>
+            </heavy_metal_molar_mass>
             <porosity model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[1]" si_unit="[1]"/>
             </porosity>
