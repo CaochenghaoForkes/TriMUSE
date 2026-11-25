@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trimuse_chief name="crp6_case3_elastic_ipyc_sic">
+    <random seed="20261125" />
+    <output directory="./output" />
+    <input_files>
+        <geometry_mesh file="geometry_mesh.xml" />
+        <material file="material.xml" />
+        <properties file="properties.xml" />
+        <mechanics file="mechanics.xml" />
+        <simulation file="simulation.xml" />
+    </input_files>
+</trimuse_chief>
