@@ -1,0 +1,29 @@
+#include "properties/material/mechanics/irradiation_induced_strain/irradiation_induced_strain_model_manager.hpp"
+#include "properties/material/mechanics/irradiation_induced_strain/buffer/bison_2021.hpp"
+
+namespace trimuse
+{
+
+IrradiationInducedStrainModel::~IrradiationInducedStrainModel() = default;
+
+void IrradiationInducedStrainModelManager::register_models()
+{
+    registry_.register_model<Bison2021BufferIrradiationInducedStrain>("buffer.bison_2021", {"material.mechanics.irradiation_induced_strain", "temperature", RequiredState{"temperature", false, true}, "material.general.mass_density", RequiredState{"material.general.mass_density", false, true}, "derived.fast_neutron_fluence", RequiredState{"derived.fast_neutron_fluence", false, true}});
+}
+
+void IrradiationInducedStrainModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)
+{
+    region_model_map_[region_attribute] = registry_.registration(model_name).factory(parameters);
+}
+
+VectorValue IrradiationInducedStrainModelManager::evaluate(const PropertiesStatePoint& state_point) const
+{
+    return region_model_map_.at(state_point.region_attribute)->evaluate(state_point);
+}
+
+const std::vector<RequiredState>& IrradiationInducedStrainModelManager::required_states(const std::string& model_name) const
+{
+    return registry_.registration(model_name).required_states;
+}
+
+}

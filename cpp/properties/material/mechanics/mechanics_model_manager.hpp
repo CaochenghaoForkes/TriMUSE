@@ -10,6 +10,7 @@
 #include "properties/material/mechanics/thermal_expansion_coef/thermal_expansion_coef_model_manager.hpp"
 #include "properties/material/mechanics/solid_fission_swelling/solid_fission_swelling_model_manager.hpp"
 #include "properties/material/mechanics/fission_swelling/fission_swelling_model_manager.hpp"
+#include "properties/material/mechanics/irradiation_induced_strain/irradiation_induced_strain_model_manager.hpp"
 #include "properties/material/mechanics/gaseous_fission_swelling/gaseous_fission_swelling_model_manager.hpp"
 
 namespace trimuse
@@ -32,6 +33,7 @@ private:
     GaseousFissionSwellingModelManager gaseous_fission_swelling_model_manager_;
     SolidFissionSwellingModelManager solid_fission_swelling_model_manager_;
     FissionSwellingModelManager fission_swelling_model_manager_;
+    IrradiationInducedStrainModelManager irradiation_induced_strain_model_manager_;
 };
 
 }

@@ -151,6 +151,13 @@
             </gaseous_fission_swelling>
             <fission_swelling model="common.from_solid_gaseous_fp"/>
             -->
+            <!-- Buffer 辐照致应变：温度、密度采用当前与上一已接受值的算术平均，按注量差累积线应变
+                 依赖 temperature、general.mass_density、derived.fast_neutron_fluence（E > 0.18 MeV）
+                 温度、密度表内线性插值；表外沿用通用插值器的端点值，不采用高注量延拓
+            <irradiation_induced_strain model="buffer.bison_2021">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </irradiation_induced_strain>
+            -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
         <general>
