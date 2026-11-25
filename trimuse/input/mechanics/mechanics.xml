@@ -5,11 +5,14 @@
         <parameter name="gravity_acceleration" value="0 -9.81" unit="[m]/[s]^2" si_unit="[m]/[s]^2"/>
     </parameters>
     <regions>
-        <!-- 省略 source 或 thermal_expansion 时，不组装相应项 -->
+        <!-- 省略 source、thermal_expansion 或 fission_swelling 时，不组装相应项 -->
         <!-- 2D 重力向量为 [r,z] 且径向为 0；3D 为 [x,y,z]；1D 不支持固定方向重力 -->
         <region name="residual">
             <model name="stiffness" model_name="linear_elastic"/>
             <model name="thermal_expansion" model_name="linear"/>
+            <!-- 需要裂变肿胀时启用，读取材料的累计体积应变 fission_swelling
+            <model name="fission_swelling" model_name="linear"/>
+            -->
             <model name="source" model_name="gravity"/>
         </region>
     </regions>

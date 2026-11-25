@@ -196,7 +196,7 @@ void MechanicsIntegrator::recover_state(const std::vector<ElasticityTensorValue>
             elasticity_matrix.Mult(strain, stress); // sigma_V = C_V epsilon_V，本构计算不乘双点乘权重 W
             for (int component = 0; component < 6; ++component) // 逐分量扣除
             {
-                stress[component] -= eigenstrain_coefficients[point][component]; // 扣除 beta = C_V epsilon*_V，当前为热膨胀贡献
+                stress[component] -= eigenstrain_coefficients[point][component]; // 扣除 beta = C_V epsilon*_V，包含热膨胀与裂变肿胀贡献
             }
         }
     }
