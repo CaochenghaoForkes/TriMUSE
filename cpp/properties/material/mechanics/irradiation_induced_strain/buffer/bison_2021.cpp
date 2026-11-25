@@ -29,11 +29,11 @@ VectorValue Bison2021BufferIrradiationInducedStrain::evaluate(const PropertiesSt
     static const std::array<std::vector<double>, 4> coefficients{{{-1.24080, -1.52390, -1.42840}, {0.00175, 0.13048, -0.19563}, {0.08533, 0.06299, 0.18991}, {-0.01253, -0.01072, -0.02591}}}; // BISON 2021 表 3，百分应变多项式系数
     static const std::vector<double> densities{1.0, 1.2, 1.4, 1.5, 1.6, 1.8, 1.9, 1.96, 2.0};
     static const std::vector<double> density_strains{-16.15, -13.11, -9.98, -8.93, -6.97, -4.42, -3.41, -2.75, -2.33};
-    const double multiplier = LinearInterpolator::evaluate(densities, density_strains, density) / -2.75;
+    const double multiplier = LinearInterpolator::evaluate(densities, density_strains, density, true) / -2.75;
     double increment = 0.0;
     for (std::size_t i = 0; i < coefficients.size(); ++i)
     {
-        const double coefficient = LinearInterpolator::evaluate(temperatures, coefficients[i], temperature);
+        const double coefficient = LinearInterpolator::evaluate(temperatures, coefficients[i], temperature, true);
         increment += coefficient * (std::pow(fluence, i + 1) - std::pow(old_fluence, i + 1)); // P(phi_new; Tmid,rhomid) - P(phi_old; Tmid,rhomid)
     }
     increment *= 1e-2 * multiplier; // 百分应变 -> 无量纲线应变，不除以 3
