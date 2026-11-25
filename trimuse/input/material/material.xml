@@ -68,7 +68,7 @@
                 <parameter name="isotropy_constant_value" value="[float]" unit="[1]" si_unit="[1]"/>
             </poisson_ratio>
             <!-- Grt 返回标量；各向同性时由 E/(2*(1+nu)) 计算，无需参数。 -->
-            <!-- 剪切模量可选 common.isotropy、common.constant、common.time_series。 -->
+            <!-- 剪切模量可选 common.isotropy、common.constant、common.time_series、pyc.bison_2021；pyc.bison_2021 读取 E 和 nu 计算，无需构造参数。 -->
             <shear_modulus model="common.isotropy"/>
             <!-- 热膨胀系数返回 [alpha_r,alpha_t]，单位 K^-1 -->
             <thermal_expansion_coef model="common.isotropy_constant">

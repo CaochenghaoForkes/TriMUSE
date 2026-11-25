@@ -25,6 +25,9 @@ class MaterialCardExamine:
         "sic.tecdoc978_russian",
     }
     BISON_MODELS = {
+        "material.mechanics.shear_modulus": {
+            "pyc.bison_2021": ("material.mechanics.young_modulus", "material.mechanics.poisson_ratio"),
+        },
         "material.mechanics.creep_poisson_ratio": {"buffer.bison_2021": (), "pyc.bison_2021": ()},
         "material.mechanics.irradiation_creep_rate": {
             "buffer.bison_2021": ("temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"),
@@ -65,7 +68,7 @@ class MaterialCardExamine:
         "material.thermal.specific_heat": COMMON_MODELS | {"kernel.fink_2000_uo2", "sic.bison_2021", "buffer.bison_2021", "pyc.bison_2021"},
         "material.mechanics.young_modulus": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.young_modulus"]),
         "material.mechanics.poisson_ratio": DIRECTIONAL_MODELS | set(BISON_MODELS["material.mechanics.poisson_ratio"]),
-        "material.mechanics.shear_modulus": COMMON_MODELS | {"common.isotropy"},
+        "material.mechanics.shear_modulus": COMMON_MODELS | {"common.isotropy"} | set(BISON_MODELS["material.mechanics.shear_modulus"]),
         "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
