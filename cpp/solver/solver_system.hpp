@@ -25,6 +25,7 @@ struct NonlinearSolverConfig
     double relative_tolerance = 1e-8;
     double absolute_tolerance = 1e-8;
     int max_iterations = 50;
+    double stress_absolute_tolerance = 1.0; // Pa，仅力学迭代使用，与位移绝对容差分开
 };
 
 struct FieldSolverConfig

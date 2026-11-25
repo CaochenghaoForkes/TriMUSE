@@ -14,7 +14,7 @@ SolverSystem::SolverSystem(const std::vector<FieldSolverConfig>& configs)
     }
 }
 
-const NonlinearSolverConfig& SolverSystem::nonlinear_config(const std::string& field_name) const
+const NonlinearSolverConfig& SolverSystem::nonlinear_config(const std::string& field_name) const // 取得指定场名的非线性迭代配置
 {
     return field_configs_.at(field_name).nonlinear;
 }

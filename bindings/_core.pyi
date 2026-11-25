@@ -2,7 +2,7 @@
 
 ProblemConfigEntry = tuple[int, str, dict[str, float | list[float]]]
 LinearSolverEntry = tuple[str, str, float, int]
-NonlinearSolverEntry = tuple[str, float, float, int]
+NonlinearSolverEntry = tuple[str, float, float, int, float]
 FieldSolverEntry = tuple[str, LinearSolverEntry, NonlinearSolverEntry]
 
 RegionLayerGeometryMap = dict[int, dict[str, dict[str, float | list[float]]]]

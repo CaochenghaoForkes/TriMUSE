@@ -56,12 +56,13 @@ class SimulationCard:
 
         @dataclass
         class NonlinearSolver:
-            """Picard 温度增量收敛配置"""
+            """Picard 场增量收敛配置，力学同时检查应力增量"""
 
             method: str = "picard"
             relative_tolerance: float = 1e-8
             absolute_tolerance: float = 1e-8
             max_iterations: int = 50
+            stress_absolute_tolerance: float = 1.0
 
         @dataclass
         class Field:
@@ -210,7 +211,12 @@ class SimulationCardLoader:
             unit = XmlUtils.read_attribute(absolute_element, "unit", required=True)
             target_unit = {"temperature": "[K]", "concentration": "[mol]/[m]^3", "displacement": "[m]"}[field_name]
             absolute_tolerance = Units.convert(absolute_tolerance, unit, target_unit, context=f"{field_name}.absolute_tolerance")
-        return SimulationCard.Solver.NonlinearSolver(method=method, relative_tolerance=relative_tolerance, absolute_tolerance=absolute_tolerance, max_iterations=max_iterations)
+        stress_element = XmlUtils.read_child(element, "stress_absolute_tolerance", required=False) if element is not None else None
+        stress_absolute_tolerance = XmlUtils.read_attribute(stress_element, "value", float, default=1.0)
+        if stress_element is not None:
+            unit = XmlUtils.read_attribute(stress_element, "unit", required=True)
+            stress_absolute_tolerance = Units.convert(stress_absolute_tolerance, unit, "[Pa]", context=f"{field_name}.stress_absolute_tolerance")
+        return SimulationCard.Solver.NonlinearSolver(method=method, relative_tolerance=relative_tolerance, absolute_tolerance=absolute_tolerance, max_iterations=max_iterations, stress_absolute_tolerance=stress_absolute_tolerance)
 
     @classmethod
     def read_coupling(cls, element: ET.Element) -> SimulationCard.Coupling:

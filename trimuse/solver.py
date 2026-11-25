@@ -17,7 +17,7 @@ class SolverManager:
                 (field.linear_solver.method, field.linear_solver.preconditioner,
                  field.linear_solver.relative_tolerance, field.linear_solver.max_iterations),
                 (field.nonlinear_solver.method, field.nonlinear_solver.relative_tolerance,
-                 field.nonlinear_solver.absolute_tolerance, field.nonlinear_solver.max_iterations)
+                 field.nonlinear_solver.absolute_tolerance, field.nonlinear_solver.max_iterations, field.nonlinear_solver.stress_absolute_tolerance)
             )
             for field in config.field
         ]

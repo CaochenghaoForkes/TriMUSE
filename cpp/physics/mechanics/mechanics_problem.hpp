@@ -8,7 +8,7 @@
 namespace trimuse
 {
 
-class MechanicsProblem // 调度线弹性、热膨胀、裂变肿胀与辐照致应变模型的准静态平衡求解，每次求解一次线性方程
+class MechanicsProblem // 调度准静态力学平衡求解，按属性耦合关系执行 Picard 迭代
 {
 public:
     MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_displacement, PropertiesSystem& properties, SolverSystem& solver, OutputManager& output_manager, const MechanicsRegionConfigs& regions, const MechanicsBoundaryConfigs& boundaries, const MechanicsInterfaceConfigs& interfaces);
@@ -17,6 +17,9 @@ public:
     const MechanicsAssembly::Counts& assembly_counts() const;
 
 private:
+    void iterate(); // 交替更新耦合属性、位移和试探应力，直到位移与应力同时收敛
+    void accept_displacement(); // 同步收敛属性，再统一提交位移与求积点状态
+
     TrialField trial_displacement_; // 本次求解的独立试探位移，求解成功后才写回正式场
     PropertiesSystem& properties_;
     SolverSystem& solver_;

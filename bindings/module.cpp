@@ -20,7 +20,7 @@ namespace
 using ProblemConfigEntry = std::tuple<int, std::string, trimuse::ModelParameterMap>;
 using ProblemModelEntries = std::unordered_map<std::string, std::vector<ProblemConfigEntry>>;
 using LinearSolverEntry = std::tuple<std::string, std::string, double, int>;
-using NonlinearSolverEntry = std::tuple<std::string, double, double, int>;
+using NonlinearSolverEntry = std::tuple<std::string, double, double, int, double>;
 using FieldSolverEntry = std::tuple<std::string, LinearSolverEntry, NonlinearSolverEntry>;
 
 template <typename Config>
@@ -114,10 +114,10 @@ PYBIND11_MODULE(_core, module)
             for (const auto& [name, linear, nonlinear] : entries)
             {
                 const auto& [linear_method, preconditioner, linear_tolerance, linear_iterations] = linear;
-                const auto& [nonlinear_method, nonlinear_tolerance, absolute_tolerance, nonlinear_iterations] = nonlinear;
+                const auto& [nonlinear_method, nonlinear_tolerance, absolute_tolerance, nonlinear_iterations, stress_absolute_tolerance] = nonlinear;
                 configs.push_back({name,
                     {linear_method, preconditioner, linear_tolerance, linear_iterations},
-                    {nonlinear_method, nonlinear_tolerance, absolute_tolerance, nonlinear_iterations}});
+                    {nonlinear_method, nonlinear_tolerance, absolute_tolerance, nonlinear_iterations, stress_absolute_tolerance}});
             }
             return std::make_unique<trimuse::SolverSystem>(configs);
         }), py::arg("configs"));

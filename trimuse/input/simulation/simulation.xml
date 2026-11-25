@@ -24,6 +24,9 @@
             <!-- Picard 容差比较相邻两轮场值；temperature 用 [K]，displacement 用 [m]；concentration 内部用 [mol]/[m]^3（也可输入 [atom]/[m]^3） -->
             <nonlinear_solver method="picard" relative_tolerance="[float]" max_iterations="[int]">
                 <absolute_tolerance value="[float]" unit="[K]"/>
+                <!-- displacement 同时检查六分量应力增量，默认应力绝对容差为 1 Pa
+                <stress_absolute_tolerance value="1" unit="[Pa]"/>
+                -->
             </nonlinear_solver>
         </field>
     </solver>
