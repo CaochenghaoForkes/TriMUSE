@@ -63,7 +63,7 @@ class MaterialCardExamine:
         "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
-        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021"},
+        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021"},
 
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
         "material.radioactivity.fission_gas_diffusion_coef": COMMON_MODELS | {"common.arrhenius", "kernel.bison_2021"},
@@ -104,6 +104,8 @@ class MaterialCardExamine:
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             if property_config.property_name == "material.mechanics.irradiation_induced_strain":
                 required = ("material.general.mass_density",)
+                if property_config.model == "pyc.bison_2021":
+                    required += ("material.general.bacon_anisotropy_factor",)
             missing = [name for name in required if name.startswith("material.") and name not in property_names]
             if missing:
                 raise ValueError(f"{mat.name}.{property_config.property_name}: {property_config.model} 缺少物性 {', '.join(missing)}")

@@ -158,6 +158,13 @@
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
+            <!-- PyC 辐照致应变：按步中温度、密度和当前 BAF 累积径向、切向线应变
+                 依赖 temperature、general.mass_density、general.bacon_anisotropy_factor、derived.fast_neutron_fluence
+                 温度与 BAF 双线性插值，温度、密度可外推，BAF 表外取端点值
+            <irradiation_induced_strain model="pyc.bison_2021">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </irradiation_induced_strain>
+            -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
         <general>
