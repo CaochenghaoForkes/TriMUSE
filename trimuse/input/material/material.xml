@@ -149,6 +149,7 @@
             <gaseous_fission_swelling model="kernel.ineri_2004_uo2">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </gaseous_fission_swelling>
+            <fission_swelling model="common.from_solid_gaseous_fp"/>
             -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->

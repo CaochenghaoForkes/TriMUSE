@@ -8,9 +8,8 @@
 #include "properties/material/mechanics/shear_modulus/shear_modulus_model_manager.hpp"
 #include "properties/material/mechanics/elasticity_tensor/elasticity_tensor_model_manager.hpp"
 #include "properties/material/mechanics/thermal_expansion_coef/thermal_expansion_coef_model_manager.hpp"
-
 #include "properties/material/mechanics/solid_fission_swelling/solid_fission_swelling_model_manager.hpp"
-
+#include "properties/material/mechanics/fission_swelling/fission_swelling_model_manager.hpp"
 #include "properties/material/mechanics/gaseous_fission_swelling/gaseous_fission_swelling_model_manager.hpp"
 
 namespace trimuse
@@ -32,6 +31,7 @@ private:
     ThermalExpansionCoefModelManager thermal_expansion_coef_model_manager_;
     GaseousFissionSwellingModelManager gaseous_fission_swelling_model_manager_;
     SolidFissionSwellingModelManager solid_fission_swelling_model_manager_;
+    FissionSwellingModelManager fission_swelling_model_manager_;
 };
 
 }

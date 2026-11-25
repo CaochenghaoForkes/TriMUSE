@@ -62,6 +62,7 @@ class MaterialCardExamine:
         "material.mechanics.shear_modulus": COMMON_MODELS | {"common.isotropy"},
         "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
+        "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
 
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
         "material.radioactivity.fission_gas_diffusion_coef": COMMON_MODELS | {"common.arrhenius", "kernel.bison_2021"},
@@ -98,6 +99,8 @@ class MaterialCardExamine:
                 required = ("material.general.heavy_metal_molar_mass",)
             if property_config.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling"):
                 required = ("material.general.burnup",)
+            if property_config.property_name == "material.mechanics.fission_swelling":
+                required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             missing = [name for name in required if name.startswith("material.") and name not in property_names]
             if missing:
                 raise ValueError(f"{mat.name}.{property_config.property_name}: {property_config.model} 缺少物性 {', '.join(missing)}")
@@ -242,6 +245,10 @@ class MaterialCardExamine:
     @staticmethod
     def check_mechanics_property(property_config: MaterialCard.Property, location: str) -> None:
         """E、热膨胀系数返回径向和切向分量，nu 返回 [nu_rt,nu_tt]，G 返回标量"""
+        if property_config.property_name == "material.mechanics.fission_swelling":
+            if property_config.parameters:
+                raise ValueError(f"{location}: common.from_solid_gaseous_fp 不需要构造参数")
+            return
         if property_config.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling"):
             value = property_config.parameters.get("initial_value")
             if not isinstance(value, float) or value < 0:
