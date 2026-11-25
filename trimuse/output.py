@@ -58,9 +58,10 @@ class OutputManager:
         from _core import OutputManager as CoreOutputManager
         self.record_mesh(fem_manager.mesh_info.path)
         self.field_output = CoreOutputManager(fem_manager.fem_system, str(self.directory))
-        directories = {"temperature": "thermal", "concentration": "radioactivity", "von_mises_stress": "mechanics", "max_principal_stress": "mechanics"}
+        directories = {"temperature": "thermal", "concentration": "radioactivity", "von_mises_stress": "mechanics", "max_principal_stress": "mechanics", "radial_stress": "mechanics", "tangential_stress_1": "mechanics", "tangential_stress_2": "mechanics"}
         configs = {"domain": [], "scalar": []}
-        for name in self.input_cards.simulation.output.domain_properties:
+        domain = self.input_cards.simulation.output.domain_properties
+        for name in domain.value:
             configs["domain"].append((name, directories.get(name, "properties")))
         for name in self.input_cards.simulation.output.scalar_properties:
             configs["scalar"].append((name, "scalar_properties"))
@@ -69,10 +70,9 @@ class OutputManager:
             location_names["region"][attribute] = name
         for name, attribute in fem_manager.mesh_info.boundary_attributes.items():
             location_names["zone"][attribute] = name
-        domain = self.input_cards.postprocess.domain_properties
         domain_statistics = {}
         if domain.extra_process:
-            for name in domain.names:
+            for name in domain.value:
                 domain_statistics[name] = domain.extra_process
         self.field_output.initialize(properties_manager.properties_system, configs, location_names, domain_statistics)
         self.report_file.write_text("TriMUSE simulation report\n", encoding="utf-8")

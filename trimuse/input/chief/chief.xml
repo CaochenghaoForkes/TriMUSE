@@ -17,6 +17,7 @@
         <!-- 力学卡当前提供热膨胀参考温度 -->
         <!-- <mechanics file="mechanics.xml"/> -->
         <simulation file="[str]"/>
-        <postprocess file="[str]"/>
+        <!-- 后处理卡可省略；省略时仅计算并输出数据，不生成后处理图 -->
+        <!-- <postprocess file="postprocess.xml"/> -->
     </input_files>
 </trimuse_chief>

@@ -1,5 +1,4 @@
 #include "physics/mechanics/assembly/mechanics_integrator.hpp"
-
 #include "physics/mechanics/assembly/strain_matrix.hpp"
 
 namespace trimuse

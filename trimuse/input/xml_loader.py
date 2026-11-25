@@ -31,7 +31,7 @@ class InputCards:
     material: MaterialCard
     properties: PropertiesCard
     simulation: SimulationCard
-    postprocess: PostprocessCard
+    postprocess: PostprocessCard | None
     thermal: ThermalCard | None = None
     radioactivity: RadioactivityCard | None = None
     mechanics: MechanicsCard | None = None
@@ -51,7 +51,7 @@ class XmlLoader:
         mechanics = cls._load_mechanics(chief.input_files.mechanics) if chief.input_files.mechanics is not None else None
         properties = cls._load_properties(chief.input_files.properties)
         simulation = cls._load_simulation(chief.input_files.simulation)
-        postprocess = cls._load_postprocess(chief.input_files.postprocess)
+        postprocess = cls._load_postprocess(chief.input_files.postprocess) if chief.input_files.postprocess is not None else None
         InputCardsExamine.examine(geometry_mesh, material, properties, thermal, postprocess, radioactivity, mechanics)
         InputCardsExamine.check_simulation_cards(simulation, material, thermal, radioactivity, mechanics, postprocess)
         input_cards = InputCards(chief=chief, geometry_mesh=geometry_mesh, material=material, properties=properties, thermal=thermal, simulation=simulation, postprocess=postprocess, radioactivity=radioactivity, mechanics=mechanics)

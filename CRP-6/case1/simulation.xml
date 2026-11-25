@@ -18,7 +18,6 @@
     </coupling>
     <output>
         <write_interval value="1" unit="[s]" />
-        <domain_properties value="max_principal_stress von_mises_stress" />
-        <scalar_properties value="assembly.internal_gas_pressure external.surface_pressure" />
+        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="region_maximum"/>
     </output>
 </simulation>

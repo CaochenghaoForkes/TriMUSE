@@ -96,8 +96,15 @@ class SimulationCard:
     class Output:
         """输出名称清单及各阶段保存间隔: 正数为秒, 负整数的绝对值为步数"""
 
+        @dataclass
+        class DomainProperties:
+            """域属性输出名称及原始积分点统计操作"""
+
+            value: list[str] = field(default_factory=list)
+            extra_process: list[str] = field(default_factory=list)
+
         write_interval: list[float]
-        domain_properties: list[str] = field(default_factory=list) # 标量 FEM 场和完整路径的域积分点属性
+        domain_properties: DomainProperties = field(default_factory=lambda: SimulationCard.Output.DomainProperties()) # 标量 FEM 场和完整路径的域积分点属性
         scalar_properties: list[str] = field(default_factory=list) # Global、Region、Zone 标量属性的完整名称
 
     problem: Problem
@@ -142,7 +149,8 @@ class SimulationCardLoader:
         unit = XmlUtils.read_attribute(interval_element, "unit", required=True)
         time_scale = Units.convert(1.0, unit, Units.SI_UNITS["time"], context="output.write_interval")
         write_interval = [value * time_scale if value > 0 else value for value in write_interval]
-        domain_properties = XmlUtils.read_attribute(XmlUtils.read_child(element, "domain_properties", required=False), "value", list[str], default=[])
+        domain_element = XmlUtils.read_child(element, "domain_properties", required=False)
+        domain_properties = SimulationCard.Output.DomainProperties(value=XmlUtils.read_attribute(domain_element, "value", list[str], default=[]), extra_process=XmlUtils.read_attribute(domain_element, "extra_process", list[str], default=[]))
         scalar_properties = XmlUtils.read_attribute(XmlUtils.read_child(element, "scalar_properties", required=False), "value", list[str], default=[])
         output = SimulationCard.Output(write_interval=write_interval, domain_properties=domain_properties, scalar_properties=scalar_properties)
         return output

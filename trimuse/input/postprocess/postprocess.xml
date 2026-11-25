@@ -3,11 +3,8 @@
 <postprocess>
     <!-- 两类名称分别对应 simulation.output 中的 domain_properties 和 scalar_properties -->
     <!-- 域属性使用完整名称，所列属性共用内部的采样配置；单位读取 property_units.json -->
-    <!-- extra_process 可省略；由 C++ 输出阶段从原始积分点统计，平均值使用物理体积权重 -->
-    <!-- region_* 每个区域一列，global_* 使用 global 列；平均值按物理体积加权 -->
-    <!-- 统计 CSV 自动保存为 scalar_properties/属性名.操作名.csv，并由标量后处理自动绘图 -->
-    <!-- 只配置 extra_process 而不配置采样位置时，仅绘制统计时间曲线 -->
-    <domain_properties names="temperature von_mises_stress max_principal_stress material.thermal.conductivity" extra_process="region_maximum global_maximum region_minimum global_minimum region_average global_average">
+    <!-- 统计操作在 simulation.output.domain_properties 配置，此卡只选择已有结果进行绘图 -->
+    <domain_properties names="temperature von_mises_stress max_principal_stress radial_stress tangential_stress_1 tangential_stress_2 material.thermal.conductivity">
         <!-- 1D 默认输出 100 点径向线; 2D 默认输出全截面; 3D 至少指定一项 -->
         <points>
             <point name="[str]">
@@ -48,7 +45,7 @@
         </sections>
     </domain_properties>
     <!-- 每个标量属性一张时间曲线图，各区域或分区各一条线；Global 的位置列名为 global -->
-    <scalar_properties names="assembly.internal_gas_pressure external.power"/>
+    <scalar_properties names="assembly.internal_gas_pressure external.power max_principal_stress.region_maximum"/>
     <!-- 可任选 png、csv、gif, 空格分隔; 省略时默认全部输出 -->
     <!-- gif 仅用于域属性的线和截面动画；标量属性支持 png、csv；只选 gif 时不保留中间 PNG -->
     <output formats="png csv gif"/>

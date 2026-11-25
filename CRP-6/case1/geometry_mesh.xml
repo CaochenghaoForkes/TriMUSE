@@ -34,7 +34,7 @@
                 <max_edge_length value="25" unit="[um]" />
             </global>
             <region name="sic">
-                <target_edge_length value="5" unit="[um]" />
+                <target_edge_length value="2.5" unit="[um]" />
             </region>
         </sizing>
         <gmsh optimizer="gmsh" />

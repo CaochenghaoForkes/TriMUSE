@@ -26,7 +26,7 @@ STARTUP_BANNER = r"""
     TRISO Multiphysics Simulation Environment
 """
 
-def main(chief_path: str | Path) -> None:
+def main(chief_path: str | Path) -> Path:
     """读取总调度卡，依次执行网格生成、模拟与后处理"""
     print(STARTUP_BANNER, flush=True)
 
@@ -43,7 +43,9 @@ def main(chief_path: str | Path) -> None:
 
     # 运行计算和后处理
     coupling_manager.run()
-    PostprocessManager(input_cards).run()
+    if input_cards.postprocess is not None:
+        PostprocessManager(input_cards).run()
+    return output_manager.directory
 
 
 if __name__ == "__main__":

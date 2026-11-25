@@ -14,7 +14,7 @@ class InputCardsExamine:
     """只负责卡间一致性, 各卡自身的检查由对应 examine 完成"""
 
     @classmethod
-    def examine(cls, geometry_mesh: GeometryMeshCard, material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None, postprocess: PostprocessCard, radioactivity: RadioactivityCard | None = None, mechanics: MechanicsCard | None = None) -> None:
+    def examine(cls, geometry_mesh: GeometryMeshCard, material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None, postprocess: PostprocessCard | None, radioactivity: RadioactivityCard | None = None, mechanics: MechanicsCard | None = None) -> None:
         """检查各已启用物理卡的几何引用, 以及后处理配置与几何维数的一致性"""
         cls.check_material_assignments(geometry_mesh, material)
         cls.check_properties_references(geometry_mesh, properties)
@@ -26,7 +26,8 @@ class InputCardsExamine:
         cls.check_internal_gas_pressure_dependencies(material, properties, thermal)
         if mechanics is not None:
             cls.check_mechanics_sources(geometry_mesh, mechanics)
-        cls.check_postprocess_geometry(geometry_mesh, postprocess)
+        if postprocess is not None:
+            cls.check_postprocess_geometry(geometry_mesh, postprocess)
         if radioactivity is None and any(
             item.property_name == "material.radioactivity.nuclide_diffusion_coef" and item.model in MaterialCardExamine.TECDOC978_MODELS
             for mat in material.mat for item in mat.properties
@@ -38,7 +39,7 @@ class InputCardsExamine:
     @staticmethod
     def check_simulation_cards(simulation: SimulationCard, material: MaterialCard, thermal: ThermalCard | None,
                                radioactivity: RadioactivityCard | None, mechanics: MechanicsCard | None,
-                               postprocess: PostprocessCard) -> None:
+                               postprocess: PostprocessCard | None) -> None:
         """核对启用场、对应物理卡、力学所需材料和可输出的标量"""
         fields = {item.name for item in simulation.problem.field}
         for name, card in (("temperature", thermal), ("concentration", radioactivity), ("displacement", mechanics)):
@@ -76,13 +77,15 @@ class InputCardsExamine:
                 missing = required - {item.property_name for item in mat.properties}
                 if missing:
                     raise ValueError(f"力学材料 {mat.name} 缺少属性: {', '.join(sorted(missing))}")
-        domain = postprocess.domain_properties
+        if postprocess is None:
+            return
+        domain = simulation.output.domain_properties
         statistics = set()
-        for name in domain.names:
+        for name in domain.value:
             for process in domain.extra_process:
                 statistics.add(f"{name}.{process}")
         for group in ("domain_properties", "scalar_properties"):
-            available = set(getattr(simulation.output, group))
+            available = set(domain.value if group == "domain_properties" else simulation.output.scalar_properties)
             if group == "scalar_properties":
                 available.update(statistics)
             missing = set(getattr(postprocess, group).names) - available
@@ -223,7 +226,7 @@ class InputCardsExamine:
         if not domain.names:
             return
         dimension = geometry_mesh.model.dimension
-        if dimension == 3 and not domain.points and not domain.lines and not domain.sections and not domain.extra_process:
+        if dimension == 3 and not domain.points and not domain.lines and not domain.sections:
             raise ValueError("postprocess: 3D 至少配置一个 point、line 或 section")
         if dimension == 1 and domain.sections:
             raise ValueError("postprocess: 1D 不支持 section")
@@ -347,13 +350,10 @@ class InputCardsExamine:
                 raise ValueError(f"{location}: 2D 轴对称模型的重力只能沿轴向，径向加速度必须为 0")
     @staticmethod
     def check_material_assignments(geometry_mesh: GeometryMeshCard, material: MaterialCard) -> None:
-        """每个几何层都必须分配材料, 分配区域必须存在于几何中"""
+        """允许几何区域不分配材料, 已填写的分配区域必须存在于几何中"""
         geometry = getattr(geometry_mesh.geometry, geometry_mesh.geometry.source)
         layer_names = {region.name for region in geometry.regions.region}
         assigned_names = {region.name for region in material.assign.region}
-        missing = layer_names - assigned_names
-        if missing:
-            raise ValueError(f"以下几何区域未分配材料: {', '.join(sorted(missing))}")
         unknown = assigned_names - layer_names
         if unknown:
             raise ValueError(f"材料分配引用了不存在的几何区域: {', '.join(sorted(unknown))}")

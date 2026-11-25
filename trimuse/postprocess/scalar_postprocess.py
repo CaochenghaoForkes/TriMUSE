@@ -16,12 +16,6 @@ class ScalarPostprocessManager:
 
     def __init__(self, input_cards: InputCards) -> None:
         self.names = list(input_cards.postprocess.scalar_properties.names)
-        domain = input_cards.postprocess.domain_properties
-        for name in domain.names:
-            for process in domain.extra_process:
-                statistic = f"{name}.{process}"
-                if statistic not in self.names:
-                    self.names.append(statistic)
         self.formats = set(input_cards.postprocess.output.formats)
         self.output_directory = Path(input_cards.chief.output.directory).expanduser().resolve()
         self.postprocess_directory = self.output_directory / "postprocess" / "scalar_properties"

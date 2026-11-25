@@ -99,9 +99,7 @@ class MaterialCardExamine:
 
     @classmethod
     def check_mat(cls, mat: MaterialCard.Mat) -> None:
-        """每个材料至少定义一项物性, 同一物性不重复配置"""
-        if not mat.properties:
-            raise ValueError(f"材料 {mat.name} 未定义物性")
+        """允许空材料, 检查已配置物性的重复项、模型及参数"""
         property_names = [property_config.property_name for property_config in mat.properties]
         if len(set(property_names)) != len(property_names):
             raise ValueError(f"材料 {mat.name} 重复配置物性")

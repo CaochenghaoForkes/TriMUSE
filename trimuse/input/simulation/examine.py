@@ -16,6 +16,9 @@ class SimulationCardExamine:
         intervals = card.output.write_interval
         if len(intervals) != stage_count or any(not math.isfinite(value) or value == 0 or value < 0 and value % 1 != 0 for value in intervals):
             raise ValueError("output.write_interval 必须按阶段填写: 正数为时间间隔, 负整数为步数间隔, 不能为零")
+        processes = card.output.domain_properties.extra_process
+        if len(processes) != len(set(processes)) or set(processes) - {"region_maximum", "global_maximum", "region_minimum", "global_minimum", "region_average", "global_average"}:
+            raise ValueError("output.domain_properties.extra_process: 可选 region_maximum、global_maximum、region_minimum、global_minimum、region_average、global_average，不能重复")
         field_names = [item.name for item in problem.field]
         solver_names = [item.name for item in card.solver.field]
         if len(set(field_names)) != len(field_names) or len(set(solver_names)) != len(solver_names):

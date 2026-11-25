@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mechanics>
-    <!-- 1273 K 等温无热应力，仅求解 SiC 弹性承压 -->
     <regions>
         <region name="sic">
             <model name="stiffness" model_name="linear_elastic" />

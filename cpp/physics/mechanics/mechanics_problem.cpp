@@ -22,6 +22,9 @@ MechanicsProblem::MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_dis
     const auto& state = mechanics_state_.trial_values();
     properties_.require_field("von_mises_stress", &state.von_mises_stress);
     properties_.require_field("max_principal_stress", &state.max_principal_stress);
+    properties_.require_field("radial_stress", &state.radial_stress);
+    properties_.require_field("tangential_stress_1", &state.tangential_stress_1);
+    properties_.require_field("tangential_stress_2", &state.tangential_stress_2);
 }
 
 void MechanicsProblem::solve()

@@ -8,6 +8,5 @@
         <properties file="properties.xml" />
         <mechanics file="mechanics.xml" />
         <simulation file="simulation.xml" />
-        <postprocess file="postprocess.xml" />
     </input_files>
 </trimuse_chief>

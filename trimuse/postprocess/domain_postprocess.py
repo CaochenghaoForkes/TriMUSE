@@ -32,7 +32,7 @@ class DomainPostprocessManager:
         self.center = (center.x, center.y if self.dimension > 1 else 0.0, center.z if self.dimension > 2 else 0.0)
         # 初始化类对象
         self.reader = OutputReader(self.output_directory, self.config.names)
-        colors = {"temperature": "plasma", "concentration": "viridis", "von_mises_stress": "jet", "max_principal_stress": "jet"}
+        colors = {"temperature": "plasma", "concentration": "viridis", "von_mises_stress": "jet", "max_principal_stress": "jet", "radial_stress": "jet", "tangential_stress_1": "jet", "tangential_stress_2": "jet"}
         self.property_metadata = {}
         for name in self.config.names:
             self.property_metadata[name] = {"unit": self.reader.units[name], "color": colors.get(name, "coolwarm")}
@@ -48,9 +48,9 @@ class DomainPostprocessManager:
         self.animation_jobs: list[tuple[list[Path], Path]] = []
         self.lines = list(self.config.lines)
         self.sections = list(self.config.sections)
-        if self.dimension == 1 and not self.lines and not self.config.extra_process:
+        if self.dimension == 1 and not self.lines:
             self.lines.append(PostprocessCard.Line(name="radial", sample_count=100))
-        if self.dimension == 2 and not self.sections and not self.config.extra_process:
+        if self.dimension == 2 and not self.sections:
             self.sections.append(PostprocessCard.Section(name="whole_domain"))
         # 每个属性使用自己的首帧输出网格, 同一属性的全部位置和时间帧共用定位器
         self.locators: dict[str, vtkStaticCellLocator] = {}
