@@ -21,14 +21,14 @@ RadioactivityProblem::RadioactivityProblem(FemSystem& fem, RegionFieldData& acce
     trial_concentration_.load(); // 正式场初值复制到试探场
     assembly_.project_initial(properties_.field_data().domain_integration_point_values.at("precomputed.initial_domain_quadrature_weight")); // 必要时将区域初始阶跃投影到完美接触约束空间
     trial_concentration_.accept(); // 将投影后的初值写回正式场
+    properties_.require_field("concentration", trial_concentration_.view()); // 登记初始化后的试探场，后续采样直接读取最新值
 }
 
 void RadioactivityProblem::accept_concentration()
 {
     trial_concentration_.accept(); // 当前试探解写入 FemSystem 所持有的正式浓度场
     // 收敛后的属性与最终浓度同步; 上一时间步快照仍由外部调度统一提交。
-    const PropertiesSystem::FieldMap trial_fields{{"concentration", trial_concentration_.view()}};
-    properties_.update_field_dependent_properties("concentration", trial_fields, true); // 同轮场采样由三类属性共用
+    properties_.update_field_dependent_properties("concentration", true); // 同轮场采样由三类属性共用
 }
 
 void RadioactivityProblem::solve(double time_step, double theta) // 每个时刻的统一入口，负责初始状态、正常求解与组装统计
@@ -78,8 +78,7 @@ void RadioactivityProblem::iterate(double time_step, double theta) // 在完整�
         RadioactivityAssembly::State current; // 当前时刻的只读 M、K、F
         if (!transient_ || theta > 0.0) // 稳态或隐式比例非零时才需要当前时刻贡献
         {
-            const PropertiesSystem::FieldMap trial_fields{{"concentration", trial_concentration_.view()}};
-            properties_.update_field_dependent_properties("concentration", trial_fields, true); // 同轮场采样由三类属性共用
+            properties_.update_field_dependent_properties("concentration", true); // 同轮场采样由三类属性共用
             current = assembly_.update(properties_.field_data()); // 按需重组变化区域，形成当前 M、K、F
         }
         std::unique_ptr<mfem::SparseMatrix> matrix; // 完整自由度上的左端矩阵，瞬态时包含时间离散贡献

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <stdexcept>
 #include <utility>
+#include <type_traits>
 
 namespace trimuse
 {
@@ -191,7 +192,7 @@ void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区�
                         throw std::logic_error("External 属性不允许依赖求解场: " + property.name);
                     }
                     require_field(required_name);
-                    property.field_regions[field_state_owners_.at(required_name)].insert(location); // 按所属求解场登记依赖，应力标量随 displacement 更新
+                    property.field_regions[field_state_owners_.at(required_name)].insert(location); // 按所属求解场登记依赖，应力状态随 displacement 更新
                     continue;
                 }
                 const std::size_t upstream_index = property_index(required_name); // 如果依赖的是其他属性 还要检查该属性(称之为上游属性) 首先查询该上游属性在 properties_ 中的下标
@@ -616,31 +617,33 @@ void PropertiesSystem::evaluate_and_store_face_points(const Manager& manager, co
     record_update(property.name, attribute, changed);
 }
 
-void PropertiesSystem::require_field(const std::string& name, const std::vector<double>* values) // 登记需要统一采样的场，并准备存储空间，不计算场值
+void PropertiesSystem::require_field(const std::string& name, std::optional<FieldDataSource> values) // 登记需要统一采样的场，并准备存储空间，不计算场值
 {
     if (values)
     {
-        physics_result_array_sources_[name] = values;
+        field_and_result_data_sources_.insert_or_assign(name, std::move(*values));
     }
-    if (property_info(name).type == PropertyType::Field) // 只有 Field 类型才登记；普通材料属性已经由模型计算，不需要场采样
+    if (property_info(name).type == PropertyType::Field) // 普通属性由模型计算，不需要场采样
     {
+        if (field_and_result_data_sources_.count(name) == 0 && fem_system_.has_field(name))
+        {
+            field_and_result_data_sources_.emplace(name, fem_system_.field_view(name)); // 问题对象登记试探场前，使用 FEM 正式场
+        }
         required_field_and_result_names_.insert(name); // 将名称加入采样集合，自动去重
         properties_field_data_.domain_integration_point_values.at(name).resize(fem_system_.domain_quadrature_point_count()); // 将对应数组调整为全域积分点总数 新增位置初始为空，后续由 sample_required_fields() 填入实际值
     }
 }
 
-void PropertiesSystem::sample_required_fields(const FieldMap& trial_fields)
+void PropertiesSystem::sample_required_fields(const std::string& field_name)
 {
     const auto& mesh = fem_system_.mesh_data().mfem_mesh();
-    for (const std::string& name : required_field_and_result_names_) // 逐个处理需要采样的名称，例如温度、浓度、最大剪应力
+    for (const std::string& name : required_field_and_result_names_) // 逐个处理需要采样的名称，例如温度、浓度、应力张量及应力标量
     {
-        const auto registered = physics_result_array_sources_.find(name); // 查找它是否登记了现成的积分点数组。如应力标量走这个来源，后面直接按下标读取
-        std::optional<FieldView> view; // 准备一个可为空的场视图。读取现成数组时不需要它；从 FEM 采样时才填写
-        if (registered == physics_result_array_sources_.end()) // 如果没有登记数组，就从有限元场取值：
+        if (!field_name.empty() && field_state_owners_.at(name) != field_name)
         {
-            const auto trial = trial_fields.find(name);
-            view = trial != trial_fields.end() ? trial->second : fem_system_.field_view(name);
+            continue; // 跳过不属于当前求解场的数据来源
         }
+        const auto& source = field_and_result_data_sources_.at(name);
         auto& values = properties_field_data_.domain_integration_point_values.at(name);
         for (int region : fem_system_.mesh_data().region_attributes())
         {
@@ -652,7 +655,17 @@ void PropertiesSystem::sample_required_fields(const FieldMap& trial_fields)
                 for (int q = 0; q < rule->GetNPoints(); ++q)
                 {
                     const std::size_t index = offset + q;
-                    PropertiesFieldData::CachedValue value = registered != physics_result_array_sources_.end() ? StateValue{(*registered->second)[index]} : view->evaluate(region, element, rule->IntPoint(q)); // 已登记数组：`registered->second` 是数组指针，解引用后用 [index] 读取，再包装成 StateValue // 有限元场：在该单元的参考积分点位置计算场值
+                    PropertiesFieldData::CachedValue value = std::visit([region, element, rule, q, index](const auto& source) -> StateValue
+                    {
+                        if constexpr (std::is_same_v<std::decay_t<decltype(source)>, FieldView>)
+                        {
+                            return source.evaluate(region, element, rule->IntPoint(q)); // 有限元场在参考积分点求值
+                        }
+                        else
+                        {
+                            return (*source)[index]; // 现成结果数组按全域积分点下标读取
+                        }
+                    }, source);
                     changed = changed || values[index] != value;
                     values[index] = std::move(value);
                 }
@@ -662,9 +675,9 @@ void PropertiesSystem::sample_required_fields(const FieldMap& trial_fields)
     }
 }
 
-void PropertiesSystem::update_field_dependent_properties(const std::string& field_name, const FieldMap& trial_fields, bool coupled_only)
+void PropertiesSystem::update_field_dependent_properties(const std::string& field_name, bool coupled_only)
 {
-    sample_required_fields(trial_fields);
+    sample_required_fields(field_name);
     for (const PropertyInfo& property : properties_) // 按属性表顺序更新 Derived、Material、Assembly
     {
         if (property.type != PropertyType::Derived && property.type != PropertyType::Material && property.type != PropertyType::Assembly)

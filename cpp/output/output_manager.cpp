@@ -67,7 +67,7 @@ void OutputManager::write_property_units(const PropertiesSystem& properties, con
 
 void OutputManager::save(int cycle, double time, double time_step)
 {
-    properties_->sample_required_fields(); // 输出前同步已接受场，避免使用旧采样或试探值
+    properties_->sample_required_fields(); // 输出前同步已登记的数据来源，此时试探状态已收敛并提交
     for (const std::string& name : output_names_.at("domain"))
     {
         domain_outputs_.at(name)->save(cycle, time, time_step);

@@ -98,6 +98,7 @@ PYBIND11_MODULE(_core, module)
         )
         .def("unit", &trimuse::PropertiesSystem::unit, py::arg("name"))
         .def("prepare_dependencies", &trimuse::PropertiesSystem::prepare_dependencies)
+        .def("sample_required_fields", &trimuse::PropertiesSystem::sample_required_fields, py::arg("field_name") = "")
         .def("update_field_independent_properties", &trimuse::PropertiesSystem::update_field_independent_properties, py::arg("time"), py::arg("time_step"))
         .def("update_field_dependent_properties", [](trimuse::PropertiesSystem& system, const std::string& field_name)
         {

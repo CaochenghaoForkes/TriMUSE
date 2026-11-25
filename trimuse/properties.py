@@ -98,12 +98,16 @@ class PropertiesManager:
             for property_config in materials[assignment.mat].properties:
                 self.assign_property(mesh_info.region_attributes[assignment.name], property_config.property_name, property_config.model, property_config.parameters)
 
+    def sample_required_fields(self, field_name: str = "") -> None:
+        """同步指定求解场的采样，名称为空时同步全部登记数据"""
+        self.properties_system.sample_required_fields(field_name)
+
     def update_field_independent_properties(self, time: float, time_step: float) -> None:
         """更新时间及不依赖场的属性，按变化序号复用结果"""
         self.properties_system.update_field_independent_properties(time, time_step)
 
     def update_field_dependent_properties(self, field_name: str) -> None:
-        """采样正式场，再依次更新依赖该场的派生量、材料与组装属性"""
+        """采样指定场的当前试探状态，再更新依赖该场的派生量、材料与组装属性"""
         self.properties_system.update_field_dependent_properties(field_name)
 
     def accept_current_state(self) -> None:

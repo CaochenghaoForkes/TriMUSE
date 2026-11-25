@@ -15,7 +15,8 @@ MechanicsProblem::MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_dis
     mechanics_state_(fem.domain_quadrature_point_count())
 {
     assembly_.mark_coupled(properties_);
-    const auto& state = mechanics_state_.accepted_values();
+    properties_.require_field("stress", &mechanics_state_.trial_values().stress);
+    const auto& state = mechanics_state_.trial_values();
     properties_.require_field("von_mises_stress", &state.von_mises_stress);
     properties_.require_field("max_principal_stress", &state.max_principal_stress);
 }
@@ -26,8 +27,8 @@ void MechanicsProblem::solve()
     const auto started = std::chrono::steady_clock::now();
     const auto before = assembly_.counts();
     trial_displacement_.load(); // 正式位移 -> 试探位移，作为本次求解的初始猜测
-    const PropertiesSystem::FieldMap trial_fields{{"displacement", trial_displacement_.view()}};
-    properties_.update_field_dependent_properties("displacement", trial_fields, true); // 同轮场采样由三类属性共用
+    mechanics_state_.load(); // 已接受应力 -> 试探应力，作为本步属性更新的初始状态
+    properties_.update_field_dependent_properties("displacement", true); // 同轮场采样由三类属性共用
     const auto current = assembly_.update(properties_.field_data()); // 更新系数，按缓存取得完整刚度与总载荷
 
     mfem::SparseMatrix system; // 约化并施加约束后的求解矩阵

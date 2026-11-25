@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+#include <variant>
 
 #include "fem/fem_system.hpp"
 #include "properties/assembly/assembly_model_manager.hpp"
@@ -20,19 +21,19 @@ namespace trimuse
 class PropertiesSystem
 {
 public:
-    using FieldMap = std::unordered_map<std::string, FieldView>; // 场名 -> 分域场的只读视图, 用于传入试探场
+    using FieldDataSource = std::variant<FieldView, const std::vector<double>*, const std::vector<VectorValue>*>; // 有限元场视图、标量数组或六分量数组
 
     explicit PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names = {}, const ModelParameterMap& precomputed_parameters = {}); // 初始化属性存储并填入物理卡参数及几何缓存
     void set_precomputed(const std::string& name, const ModelParameterValue& value); // assign 前填写已声明的全局预计算属性 precomputed.name, 并以 name 作为公共构造参数键
     void assign(int attribute, const std::string& model_name, const ModelParameterMap& parameters); // 为某个属性在指定 体积域/边界域 上配置一个计算模型 并把该位置已有的“计算完成”标记清掉
-    void require_field(const std::string& name, const std::vector<double>* values = nullptr); // 登记所需场，可选传入物理模块的积分点数组，否则从 FEM 采样
-    void sample_required_fields(const FieldMap& trial_fields = {}); // 统一采样所需场，默认读取已接受场，迭代时优先读取试探场
+    void require_field(const std::string& name, std::optional<FieldDataSource> values = std::nullopt); // 登记所需场，可选传入场视图或积分点数组指针
+    void sample_required_fields(const std::string& field_name = ""); // 采样指定求解场所属的数据，名称为空时同步全部登记数据
     const std::string& unit(const std::string& name) const; // 返回属性的计算单位，无量纲为 [1]，无统一单位为 [none]
     bool has_assigned_model(const std::string& name, int location) const; // 判断该属性是否在指定位置配置了模型
     void prepare_dependencies(); // 补齐固定关系属性并标记场依赖
     void mark_coupled(const std::string& field_name, const std::vector<RequiredState>& property_names); // 把指定属性中依赖某个求解场的位置标记为“参与耦合更新”，并沿依赖关系向上游传递这个标记
     void update_field_independent_properties(double time, double time_step); // 更新时间和不依赖场的属性，按变化序号复用结果
-    void update_field_dependent_properties(const std::string& field_name, const FieldMap& trial_fields = {}, bool coupled_only = false); // 采样本轮所需场一次，再依次更新依赖该场的派生、材料及组装属性
+    void update_field_dependent_properties(const std::string& field_name, bool coupled_only = false); // 采样本轮所需场一次，再依次更新依赖该场的派生、材料及组装属性
     void accept_current_state(); // 把当前全部属性数据复制一份，保存为“已接受状态”的快照
     const PropertiesFieldData& previous_field_data() const;
     bool coupled_with_field(const std::string& property_name, int region_attribute, const std::string& field_name) const; // 判断: 某个属性在指定区域，是否已被标记为参与指定求解场的耦合更新
@@ -101,7 +102,7 @@ private:
     std::vector<PropertyInfo> properties_ = {
         {"temperature", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[K]"}, // K，温度场的域积分点采样
         {"concentration", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[mol]/[m]^3"}, // mol/m³，浓度场的域积分点采样
-        {"displacement", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[m]"}, // m，位移场的域积分点采样
+        {"stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，试探应力六分量 [11,22,33,23,13,12]
         {"von_mises_stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，von Mises 等效应力
         {"max_principal_stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，第一主应力
         {"precomputed.initial_region_volume", PropertyType::Precomputed, PropertyScope::Region, "[m]^3"},
@@ -178,7 +179,7 @@ private:
     inline static const std::unordered_map<std::string, std::string> field_state_owners_ = {
         {"temperature", "temperature"},
         {"concentration", "concentration"},
-        {"displacement", "displacement"},
+        {"stress", "displacement"},
         {"von_mises_stress", "displacement"},
         {"max_principal_stress", "displacement"}
     };
@@ -190,7 +191,7 @@ private:
     };
     const FemSystem& fem_system_;
     std::vector<std::string> field_names_; // 本次启用的求解场，由外部传入
-    std::unordered_map<std::string, const std::vector<double>*> physics_result_array_sources_; // 物理模块积分点结果名称 -> 已接受结果数组的只读指针
+    std::unordered_map<std::string, FieldDataSource> field_and_result_data_sources_; // 场及结果名称 -> 有限元场视图或积分点结果数组的只读指针
     std::unordered_set<std::string> required_field_and_result_names_; // 需要统一采样的有限元场及物理模块积分点结果的名称
     ModelParameterMap build_parameters_; // 初始化阶段设置的公共构造参数, 在最上层 assign 中合并给所有模型
     MaterialModelManager material_model_manager_; // 材料属性模型管理器
