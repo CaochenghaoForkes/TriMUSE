@@ -14,6 +14,7 @@
 #include "properties/material/mechanics/gaseous_fission_swelling/gaseous_fission_swelling_model_manager.hpp"
 #include "properties/material/mechanics/creep_poisson_ratio/creep_poisson_ratio_model_manager.hpp"
 #include "properties/material/mechanics/irradiation_creep_rate/irradiation_creep_rate_model_manager.hpp"
+#include "properties/material/mechanics/irradiation_creep_strain/irradiation_creep_strain_model_manager.hpp"
 
 namespace trimuse
 {
@@ -37,6 +38,7 @@ private:
     FissionSwellingModelManager fission_swelling_model_manager_;
     CreepPoissonRatioModelManager creep_poisson_ratio_model_manager_;
     IrradiationCreepRateModelManager irradiation_creep_rate_model_manager_;
+    IrradiationCreepStrainModelManager irradiation_creep_strain_model_manager_;
     IrradiationInducedStrainModelManager irradiation_induced_strain_model_manager_;
 };
 

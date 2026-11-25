@@ -169,9 +169,13 @@
                  creep_poisson_ratio 可选 buffer.bison_2021 / pyc.bison_2021（0.5）、common.constant、common.time_series
                  irradiation_creep_rate 可选 buffer.bison_2021 / pyc.bison_2021
                  依赖 temperature、stress、general.mass_density、creep_poisson_ratio、external.fast_neutron_flux
-                 输出 [11,22,33,23,13,12] 六分量张量应变率，单位 1/s；当前仅提供属性计算
+                 速率输出 [11,22,33,23,13,12] 六分量张量应变率，单位 1/s
+                 irradiation_creep_strain 按已接受应变 + 时间步长 × 当前速率累积，无量纲；当前仅提供属性计算
             <creep_poisson_ratio model="buffer.bison_2021"/>
             <irradiation_creep_rate model="buffer.bison_2021"/>
+            <irradiation_creep_strain model="common.from_irradiation_creep_rate">
+                <parameter name="initial_value" value="0 0 0 0 0 0" unit="[1]" si_unit="[1]"/>
+            </irradiation_creep_strain>
             -->
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->

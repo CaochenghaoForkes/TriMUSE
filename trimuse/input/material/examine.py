@@ -71,6 +71,7 @@ class MaterialCardExamine:
         "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021"},
         "material.mechanics.creep_poisson_ratio": COMMON_MODELS | set(BISON_MODELS["material.mechanics.creep_poisson_ratio"]),
         "material.mechanics.irradiation_creep_rate": set(BISON_MODELS["material.mechanics.irradiation_creep_rate"]),
+        "material.mechanics.irradiation_creep_strain": {"common.from_irradiation_creep_rate"},
 
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
         "material.radioactivity.fission_gas_diffusion_coef": COMMON_MODELS | {"common.arrhenius", "kernel.bison_2021"},
@@ -109,6 +110,8 @@ class MaterialCardExamine:
                 required = ("material.general.burnup",)
             if property_config.property_name == "material.mechanics.fission_swelling":
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
+            if property_config.property_name == "material.mechanics.irradiation_creep_strain":
+                required = ("material.mechanics.irradiation_creep_rate",)
             if property_config.property_name == "material.mechanics.irradiation_induced_strain":
                 required = ("material.general.mass_density",)
                 if property_config.model == "pyc.bison_2021":
@@ -257,6 +260,11 @@ class MaterialCardExamine:
     @staticmethod
     def check_mechanics_property(property_config: MaterialCard.Property, location: str) -> None:
         """E、热膨胀系数返回径向和切向分量，nu 返回 [nu_rt,nu_tt]，G 返回标量"""
+        if property_config.property_name == "material.mechanics.irradiation_creep_strain":
+            value = property_config.parameters.get("initial_value")
+            if not isinstance(value, list) or len(value) != 6:
+                raise ValueError(f"{location}: initial_value 必须为六分量张量应变 [11,22,33,23,13,12]")
+            return
         if property_config.property_name == "material.mechanics.irradiation_induced_strain":
             value = property_config.parameters.get("initial_value")
             if not isinstance(value, float):

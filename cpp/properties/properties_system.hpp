@@ -163,6 +163,7 @@ private:
         {"material.mechanics.fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计固体与气体裂变产物总体积肿胀应变
         {"material.mechanics.creep_poisson_ratio", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，蠕变泊松比，与弹性泊松比分开
         {"material.mechanics.irradiation_creep_rate", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]/[s]"}, // s⁻¹，六分量张量蠕变应变率 [11,22,33,23,13,12]
+        {"material.mechanics.irradiation_creep_strain", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计蠕变应变六分量 [11,22,33,23,13,12]
         {"material.mechanics.irradiation_induced_strain", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计径向、切向辐照线应变 [epsilon_r, epsilon_t]
         {"material.radioactivity.fission_gas_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s，晶粒尺度裂变气体扩散系数
         {"material.radioactivity.nuclide_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s
