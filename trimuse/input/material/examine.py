@@ -31,6 +31,7 @@ class MaterialCardExamine:
             "pyc.bison_2021": ("temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"),
         },
         "material.mechanics.young_modulus": {
+            "sic.bison_2021": ("temperature",),
             "kernel.bison_2021_uo2": ("temperature", "material.general.mass_density"),
             "buffer.bison_2021": ("temperature", "material.general.mass_density", "derived.fast_neutron_fluence"),
             "pyc.bison_2021": ("temperature", "material.general.mass_density", "material.general.initial_bacon_anisotropy_factor",

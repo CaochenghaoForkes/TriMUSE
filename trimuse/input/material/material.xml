@@ -124,6 +124,7 @@
             -->
             <!-- BISON 2021 经验模型：用下方节点替换对应的同名物性节点，均不接收构造参数
                  UO2 的 E、nu 读取 mass_density，理论密度在模型内固定为 10960 kg/m³
+                 SiC 的 E 读取温度，按 25/940/1215/1600 ℃ 对应 428/375/340/198 GPa 线性插值，表外保持端点值
                  Buffer 的 E 读取 mass_density、全局 derived.fast_neutron_fluence 和 temperature
                  PyC 的 E 读取 mass_density、initial_bacon_anisotropy_factor、区域 crystallite_diameter、注量和温度
                  PyC 的 E 返回 [Er,Et]，必须另外指定 Grt；微晶直径输入单位为 m
@@ -132,6 +133,7 @@
             <young_modulus model="kernel.bison_2021_uo2"/>
             <young_modulus model="buffer.bison_2021"/>
             <young_modulus model="pyc.bison_2021"/>
+            <young_modulus model="sic.bison_2021"/>
             <poisson_ratio model="kernel.bison_2021_uo2"/>
             固定泊松比：buffer.bison_2021 / pyc.bison_2021 为 0.33，sic.bison_2021 为 0.13，均无构造参数
             UO2：kernel.ineri_2004_uo2 无构造参数，读取温度和力学参考温度，返回参考温度相关的平均系数
