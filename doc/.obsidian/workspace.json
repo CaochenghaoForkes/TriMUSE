@@ -11,10 +11,14 @@
             "id": "d1f8fcfafea65b91",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "TriMUSE v1.0/理论手册.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "理论手册"
             }
           }
         ]
