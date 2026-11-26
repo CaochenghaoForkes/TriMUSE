@@ -31,6 +31,9 @@ class CouplingManager:
         self.output_manager = output_manager
         self.output_manager.initialize_field_output(fem_manager, properties_manager)
         self.problems = {field.name: PROBLEM_TYPES[field.name](input_cards, fem_manager, properties_manager, solver_manager, output_manager) for field in fields}
+        self.properties_manager.properties_system.prepare_dependencies() # 全部输出和问题需求登记完成后，只准备一次依赖
+        for problem in self.problems.values():
+            problem.mark_coupled()
         self.properties_manager.sample_required_fields()  # 初值全部建立后统一采样，供首次跨场属性计算使用
         self.cycle = 0
         self.time = 0.0

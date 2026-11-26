@@ -50,7 +50,6 @@ class PropertiesManager:
         self.properties_system = PropertiesSystem(fem_manager.fem_system, field_names, precomputed_parameters)
         self.assign_properties_card(input_cards.properties, mesh_info)
         self.assign_material_card(input_cards.material, mesh_info)
-        self.properties_system.prepare_dependencies() # 补齐固定关系属性并准备依赖
 
     @staticmethod
     def prepare_precomputed_parameters(input_cards: InputCards) -> dict[str, str | float | list[float]]:

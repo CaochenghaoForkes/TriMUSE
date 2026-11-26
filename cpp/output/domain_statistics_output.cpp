@@ -16,7 +16,7 @@ DomainStatisticsOutput::DomainStatisticsOutput(FemSystem& fem_system, Properties
     name_(name),
     region_names_(region_names)
 {
-    properties_.require_field(name_); // FEM 场为统计补充积分点采样，已有积分点属性直接读取
+    properties_.require_property(name_); // 为场登记采样，固定派生属性按需安排模型
     std::filesystem::create_directories(directory);
     for (const auto& process : processes)
     {

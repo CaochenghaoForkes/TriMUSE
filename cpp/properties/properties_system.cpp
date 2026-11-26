@@ -11,8 +11,7 @@ namespace trimuse
 
 PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names, const ModelParameterMap& precomputed_parameters)
     :
-    fem_system_(fem_system),
-    field_names_(field_names)
+    fem_system_(fem_system)
 {
     for (PropertyInfo& property : properties_)
     {
@@ -44,8 +43,7 @@ PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vecto
             properties_field_data_.domain_integration_point_values.emplace(property.name, PropertiesFieldData::DomainIntegrationPointValues{}); // 初始化各 DomainIntegrationPoint 属性的域求积点数组为空
         }
     }
-    PrecomputedManager::initialize_precomputed(*this, fem_system_, field_names_, precomputed_parameters);
-    assign_field_properties(); // 初始化时按启用场安排固定属性模型
+    PrecomputedManager::initialize_precomputed(*this, fem_system_, field_names, precomputed_parameters);
 }
 
 void PropertiesSystem::set_precomputed(const std::string& name, const ModelParameterValue& value) // 为已声明的全局预计算属性填写值，并把它保存为所有模型共用的构造参数
@@ -133,21 +131,6 @@ void PropertiesSystem::assign(int attribute, const std::string& model_name, cons
     computed_locations_[property_name].erase(location); // 这里配置了新模型 之前的计算结果不能再当作已经更新好的结果使用 需要重新计算
 }
 
-void PropertiesSystem::assign_field_properties()
-{
-    for (const std::string& field : field_names_)
-        for (const std::string& name : field_required_properties_.at(field))
-        {
-            const PropertyInfo& property = property_info(name);
-            const std::string model = name + "." + property.fixed_model;
-            const auto regions = property.scope == PropertyScope::Global ? std::vector<int>{0} : fem_system_.region_field(field).active_regions(); // 只对激活了待求解的区域安排模型
-            for (int region : regions)
-            {
-                assign(region, model, {});
-            }
-        }
-}
-
 const std::string& PropertiesSystem::unit(const std::string& name) const
 {
     return property_info(name).unit;
@@ -159,9 +142,64 @@ bool PropertiesSystem::has_assigned_model(const std::string& name, int location)
     return assigned != assigned_models_.end() && assigned->second.count(location) != 0;
 }
 
+void PropertiesSystem::require_property(const std::string& name, std::optional<FieldDataSource> source, const std::vector<int>& regions)
+{
+    const auto& property = property_info(name);
+    if (property.type == PropertyType::Field)
+    {
+        if (source)
+        {
+            field_and_result_data_sources_.insert_or_assign(name, std::move(*source)); // 物理模块绑定当前试探场或结果数组
+        }
+        if (field_and_result_data_sources_.count(name) == 0 && fem_system_.has_field(name))
+        {
+            field_and_result_data_sources_.emplace(name, fem_system_.field_view(name)); // 尚未绑定试探场时，使用 FEM 正式场
+        }
+        properties_field_data_.domain_integration_point_values.at(name).resize(fem_system_.domain_quadrature_point_count());
+        return;
+    }
+    if (property.fixed_model.empty())
+    {
+        return; // 普通属性由属性卡或材料卡配置
+    }
+    const auto locations = property.scope == PropertyScope::Global ? std::vector<int>{0} : (regions.empty() ? fem_system_.mesh_data().region_attributes() : regions);
+    for (int location : locations)
+    {
+        if (!has_assigned_model(name, location))
+        {
+            assign(location, name + "." + property.fixed_model, {});
+        }
+    }
+    for (const auto& dependency : model_required_states(property, property.fixed_model))
+    {
+        if (dependency.name != name)
+        {
+            require_property(dependency.name, std::nullopt, regions); // 同一入口安排固定依赖或登记场采样
+        }
+    }
+}
+
 void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区域依赖的场有哪些
 {
-    required_field_and_result_names_.clear();
+    std::unordered_set<std::string> required_properties;
+    for (const auto& [name, locations] : assigned_models_)
+    {
+        const auto& property = property_info(name);
+        for (const auto& [location, model] : locations)
+        {
+            for (const auto& dependency : model_required_states(property, model))
+            {
+                if (dependency.name != name)
+                {
+                    required_properties.insert(dependency.name);
+                }
+            }
+        }
+    }
+    for (const auto& name : required_properties)
+    {
+        require_property(name);
+    }
     for (PropertyInfo& property : properties_)
     {
         property.field_regions.clear(); // 清空旧依赖标记
@@ -191,7 +229,7 @@ void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区�
                     {
                         throw std::logic_error("External 属性不允许依赖求解场: " + property.name);
                     }
-                    require_field(required_name);
+                    require_property(required_name);
                     property.field_regions[field_state_owners_.at(required_name)].insert(location); // 按所属求解场登记依赖，应力状态随 displacement 更新
                     continue;
                 }
@@ -617,33 +655,15 @@ void PropertiesSystem::evaluate_and_store_face_points(const Manager& manager, co
     record_update(property.name, attribute, changed);
 }
 
-void PropertiesSystem::require_field(const std::string& name, std::optional<FieldDataSource> values) // 登记需要统一采样的场，并准备存储空间，不计算场值
-{
-    if (values)
-    {
-        field_and_result_data_sources_.insert_or_assign(name, std::move(*values));
-    }
-    if (property_info(name).type == PropertyType::Field) // 普通属性由模型计算，不需要场采样
-    {
-        if (field_and_result_data_sources_.count(name) == 0 && fem_system_.has_field(name))
-        {
-            field_and_result_data_sources_.emplace(name, fem_system_.field_view(name)); // 问题对象登记试探场前，使用 FEM 正式场
-        }
-        required_field_and_result_names_.insert(name); // 将名称加入采样集合，自动去重
-        properties_field_data_.domain_integration_point_values.at(name).resize(fem_system_.domain_quadrature_point_count()); // 将对应数组调整为全域积分点总数 新增位置初始为空，后续由 sample_required_fields() 填入实际值
-    }
-}
-
 void PropertiesSystem::sample_required_fields(const std::string& field_name)
 {
     const auto& mesh = fem_system_.mesh_data().mfem_mesh();
-    for (const std::string& name : required_field_and_result_names_) // 逐个处理需要采样的名称，例如温度、浓度、应力张量及应力标量
+    for (const auto& [name, source] : field_and_result_data_sources_) // 直接遍历已登记的场视图和结果数组
     {
         if (!field_name.empty() && field_state_owners_.at(name) != field_name)
         {
             continue; // 跳过不属于当前求解场的数据来源
         }
-        const auto& source = field_and_result_data_sources_.at(name);
         auto& values = properties_field_data_.domain_integration_point_values.at(name);
         for (int region : fem_system_.mesh_data().region_attributes())
         {

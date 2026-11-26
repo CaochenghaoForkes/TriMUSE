@@ -12,6 +12,7 @@ class MechanicsProblem // 调度准静态力学平衡求解，按属性耦合关
 {
 public:
     MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_displacement, PropertiesSystem& properties, SolverSystem& solver, OutputManager& output_manager, const MechanicsRegionConfigs& regions, const MechanicsBoundaryConfigs& boundaries, const MechanicsInterfaceConfigs& interfaces);
+    void mark_coupled(); // 全部属性依赖准备完成后，登记当前方程的耦合关系
     void solve(); // 按当前温度、属性和载荷求解平衡，提交位移与求积点状态，并记录求解信息
     const MechanicsState::Values& accepted_state() const; // 已接受的求积点总应变与应力，只读访问
     const MechanicsAssembly::Counts& assembly_counts() const;

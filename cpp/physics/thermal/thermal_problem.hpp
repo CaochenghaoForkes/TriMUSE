@@ -12,6 +12,7 @@ class ThermalProblem
 {
 public:
     ThermalProblem(FemSystem& fem, RegionFieldData& accepted_temperature, PropertiesSystem& properties, SolverSystem& solver, OutputManager& output_manager, const std::string& problem_type, const std::vector<ThermalInitialConfig>& initial, const ThermalRegionConfigs& regions, const ThermalBoundaryConfigs& boundaries, const ThermalInterfaceConfigs& interfaces);
+    void mark_coupled(); // 全部属性依赖准备完成后，登记当前方程的耦合关系
     void solve(double time_step = 0.0, double theta = 1.0); // // 热问题的统一求解入口: 准备试探场、区分初始时刻与正常求解，并记录本次耗时和组装次数
     const ThermalAssembly::Counts& assembly_counts() const { return assembly_.counts(); }
 

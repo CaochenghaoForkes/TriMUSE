@@ -16,12 +16,16 @@ RadioactivityProblem::RadioactivityProblem(FemSystem& fem, RegionFieldData& acce
     transient_(problem_type == "transient"),
     assembly_(fem, trial_concentration_, regions, boundaries, interfaces)
 {
-    assembly_.mark_coupled(properties_); // 登记扩散、源和边界所需属性与浓度场的耦合关系
     initialize_concentration(fem, *trial_concentration_.accepted_region_field(), initial); // 按区域设置正式场初值
     trial_concentration_.load(); // 正式场初值复制到试探场
     assembly_.project_initial(properties_.field_data().domain_integration_point_values.at("precomputed.initial_domain_quadrature_weight")); // 必要时将区域初始阶跃投影到完美接触约束空间
     trial_concentration_.accept(); // 将投影后的初值写回正式场
-    properties_.require_field("concentration", trial_concentration_.view()); // 登记初始化后的试探场，后续采样直接读取最新值
+    properties_.require_property("concentration", trial_concentration_.view()); // 登记初始化后的试探场，后续采样直接读取最新值
+}
+
+void RadioactivityProblem::mark_coupled()
+{
+    assembly_.mark_coupled(properties_);
 }
 
 void RadioactivityProblem::accept_concentration()

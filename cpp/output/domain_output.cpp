@@ -22,7 +22,7 @@ DomainOutput::DomainOutput(FemSystem& fem_system, PropertiesSystem& properties, 
     }
     else
     {
-        properties_.require_field(field_name_);
+        properties_.require_property(field_name_);
     }
     collection_ = std::make_unique<mfem::L2_FECollection>(order, fem_system_.mesh_data().dimension());
     space_ = std::make_unique<mfem::FiniteElementSpace>(&fem_system_.mesh_data().mfem_mesh(), collection_.get()); // 在原网格建立标量 L2 输出空间，保留材料界面两侧的跳变

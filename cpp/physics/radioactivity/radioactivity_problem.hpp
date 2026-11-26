@@ -12,6 +12,7 @@ class RadioactivityProblem // 调度单核素浓度场的初值、稳态或瞬�
 {
 public:
     RadioactivityProblem(FemSystem& fem, RegionFieldData& accepted_concentration, PropertiesSystem& properties, SolverSystem& solver, OutputManager& output_manager, const std::string& problem_type, const std::vector<RadioactivityInitialConfig>& initial, const RadioactivityRegionConfigs& regions, const RadioactivityBoundaryConfigs& boundaries, const RadioactivityInterfaceConfigs& interfaces);
+    void mark_coupled(); // 全部属性依赖准备完成后，登记当前方程的耦合关系
     void solve(double time_step = 0.0, double theta = 1.0); // 单步求解入口；零时间步只处理瞬态初始约束
     const RadioactivityAssembly::Counts& assembly_counts() const { return assembly_.counts(); } // 返回各贡献累计组装次数
 

@@ -325,7 +325,7 @@ void MechanicsAssembly::update_state(MechanicsState& mechanics_state) const // �
             eigenstrain_coefficients[point][component] += swelling[point][component] + irradiation[point][component] + creep[point][component]; // 应力恢复扣除与载荷组装相同的 beta_th + beta_sw + beta_irr + beta_cr
         }
     }
-    mechanics_state.update(fem_, integrator_, stiffness_manager_.values(), eigenstrain_coefficients);
+    mechanics_state.update(integrator_, stiffness_manager_.values(), eigenstrain_coefficients);
 }
 
 const MechanicsAssembly::Counts& MechanicsAssembly::counts() const // 返回组装次数信息表

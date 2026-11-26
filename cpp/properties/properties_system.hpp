@@ -26,10 +26,10 @@ public:
     explicit PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names = {}, const ModelParameterMap& precomputed_parameters = {}); // 初始化属性存储并填入物理卡参数及几何缓存
     void set_precomputed(const std::string& name, const ModelParameterValue& value); // assign 前填写已声明的全局预计算属性 precomputed.name, 并以 name 作为公共构造参数键
     void assign(int attribute, const std::string& model_name, const ModelParameterMap& parameters); // 为某个属性在指定 体积域/边界域 上配置一个计算模型 并把该位置已有的“计算完成”标记清掉
-    void require_field(const std::string& name, std::optional<FieldDataSource> values = std::nullopt); // 登记所需场，可选传入场视图或积分点数组指针
     void sample_required_fields(const std::string& field_name = ""); // 采样指定求解场所属的数据，名称为空时同步全部登记数据
     const std::string& unit(const std::string& name) const; // 返回属性的计算单位，无量纲为 [1]，无统一单位为 [none]
     bool has_assigned_model(const std::string& name, int location) const; // 判断该属性是否在指定位置配置了模型
+    void require_property(const std::string& name, std::optional<FieldDataSource> source = std::nullopt, const std::vector<int>& regions = {}); // 统一登记所需场或固定模型属性，可选绑定场视图或结果数组，并指定固定模型的区域
     void prepare_dependencies(); // 补齐固定关系属性并标记场依赖
     void mark_coupled(const std::string& field_name, const std::vector<RequiredState>& property_names); // 把指定属性中依赖某个求解场的位置标记为“参与耦合更新”，并沿依赖关系向上游传递这个标记
     void update_field_independent_properties(double time, double time_step); // 更新时间和不依赖场的属性，按变化序号复用结果
@@ -78,7 +78,6 @@ private:
         std::size_t changed_at = 0; // 整项属性的最新变化序号，供完整引用查询
     };
 
-    void assign_field_properties(); // 按开发时声明的对应关系，为启用场配置各区域的固定关系属性
     PropertyInfo& property_info(const std::string& name); // 返回该 name 对应属性的 PropertyInfo
     const PropertyInfo& property_info(const std::string& name) const; // 返回该 name 对应属性的 PropertyInfo
     std::size_t property_index(const std::string& name) const; // 返回 name 对应属性在 properties_ 中的索引
@@ -103,11 +102,6 @@ private:
         {"temperature", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[K]"}, // K，温度场的域积分点采样
         {"concentration", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[mol]/[m]^3"}, // mol/m³，浓度场的域积分点采样
         {"stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，试探应力六分量 [11,22,33,23,13,12]
-        {"von_mises_stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，von Mises 等效应力
-        {"max_principal_stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，第一主应力
-        {"radial_stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，材料局部厚度方向应力，球形颗粒中为径向应力
-        {"tangential_stress_1", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，材料第一切向应力
-        {"tangential_stress_2", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，材料第二切向应力
         {"precomputed.initial_region_volume", PropertyType::Precomputed, PropertyScope::Region, "[m]^3"},
         {"precomputed.initial_domain_quadrature_weight", PropertyType::Precomputed, PropertyScope::DomainIntegrationPoint, "[m]^3"}, // m³，域内求积点初始物理体积权重
         {"precomputed.initial_face_quadrature_weight", PropertyType::Precomputed, PropertyScope::FaceIntegrationPoint, "[m]^2"}, // m²，初始面求积点物理面积权重
@@ -137,6 +131,11 @@ private:
         {"external.fast_neutron_flux", PropertyType::External, PropertyScope::Global, "[1]/[m]^2[s]"}, // 1/(m²·s), 全局快中子通量
         {"external.initial_heavy_metal_inventory", PropertyType::External, PropertyScope::Region, "[mol]"}, // mol，区域初始重金属物质的量
         {"external.uranium_fraction", PropertyType::External, PropertyScope::Region, "[1]"}, // 各区域占全局产生率的份额
+        {"von_mises_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，von Mises 等效应力
+        {"max_principal_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，第一主应力
+        {"radial_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料局部厚度方向应力，球形颗粒中为径向应力
+        {"tangential_stress_1", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第一切向应力
+        {"tangential_stress_2", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第二切向应力
         {"derived.region_volume", PropertyType::Derived, PropertyScope::Region, "[m]^3"}, // m³，当前区域体积
         {"derived.heat_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[W]/[m]^2[K]"},
         {"derived.mass_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[m]/[s]"}, // m/s
@@ -185,23 +184,10 @@ private:
     inline static const std::unordered_map<std::string, std::string> field_state_owners_ = {
         {"temperature", "temperature"},
         {"concentration", "concentration"},
-        {"stress", "displacement"},
-        {"von_mises_stress", "displacement"},
-        {"max_principal_stress", "displacement"},
-        {"radial_stress", "displacement"},
-        {"tangential_stress_1", "displacement"},
-        {"tangential_stress_2", "displacement"}
-    };
-    // 场名 -> 程序内置且无需用户选择模型的固定关系属性
-    inline static const std::unordered_map<std::string, std::vector<std::string>> field_required_properties_ = {
-        {"temperature", {}},
-        {"concentration", {}},
-        {"displacement", {"material.mechanics.elasticity_tensor"}}
+        {"stress", "displacement"}
     };
     const FemSystem& fem_system_;
-    std::vector<std::string> field_names_; // 本次启用的求解场，由外部传入
     std::unordered_map<std::string, FieldDataSource> field_and_result_data_sources_; // 场及结果名称 -> 有限元场视图或积分点结果数组的只读指针
-    std::unordered_set<std::string> required_field_and_result_names_; // 需要统一采样的有限元场及物理模块积分点结果的名称
     ModelParameterMap build_parameters_; // 初始化阶段设置的公共构造参数, 在最上层 assign 中合并给所有模型
     MaterialModelManager material_model_manager_; // 材料属性模型管理器
     AssemblyModelManager assembly_model_manager_; // 物理模块模型属性管理器

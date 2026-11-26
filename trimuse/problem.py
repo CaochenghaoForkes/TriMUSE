@@ -88,6 +88,10 @@ class Thermal:
             if model == "interface_thermal_resistance":
                 configs[index] = (attribute, model, angles_by_interface[attribute])
 
+    def mark_coupled(self) -> None:
+        """依赖准备完成后，登记当前问题的耦合关系"""
+        self.thermal_problem.mark_coupled()
+
     def solve(self, time_step: float = 0.0, theta: float = 1.0) -> None:
         """调用统一求解入口, 问题类型由 C++ 对象保存"""
         self.thermal_problem.solve(time_step, theta)
@@ -104,6 +108,10 @@ class Radioactivity:
         initial_configs = prepare_initial(card.initial.concentration, mesh_info.region_attributes)
         regions, boundaries, interfaces = prepare_configs(card, input_cards, mesh_info, (('diffusion', 'capacity', 'decay', 'source'), ('nuclide_boundary',), ('interface_nuclide_transfer',)))
         self.radioactivity_problem = RadioactivityProblem(fem_manager.fem_system, properties_manager.properties_system, solver_manager.solver_system, output_manager.field_output, problem_type, initial_configs, regions, boundaries, interfaces)
+
+    def mark_coupled(self) -> None:
+        """依赖准备完成后，登记当前问题的耦合关系"""
+        self.radioactivity_problem.mark_coupled()
 
     def solve(self, time_step: float = 0.0, theta: float = 1.0) -> None:
         self.radioactivity_problem.solve(time_step, theta)
@@ -125,6 +133,10 @@ class Mechanics:
         """将界面压力模型的储气区域名转换为编号"""
         for attribute, model, parameters in configs:
             parameters["gas_region"] = float(region_attributes[parameters["gas_region"]])
+
+    def mark_coupled(self) -> None:
+        """依赖准备完成后，登记当前问题的耦合关系"""
+        self.mechanics_problem.mark_coupled()
 
     def solve(self, time_step: float = 0.0, theta: float = 1.0) -> None:
         """保持统一调度接口，准静态方程本身不使用时间离散参数"""

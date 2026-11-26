@@ -16,12 +16,16 @@ ThermalProblem::ThermalProblem(FemSystem& fem, RegionFieldData& accepted_tempera
     transient_(problem_type == "transient"),
     assembly_(fem, trial_temperature_, regions, boundaries, interfaces) // 让组装器使用成员试探场及各项模型配置
 {
-    assembly_.mark_coupled(properties_, transient_); // 登记热方程所需属性与温度之间的耦合关系
     initialize_temperature(*trial_temperature_.accepted_region_field(), initial); // 按区域设置正式场初值
     trial_temperature_.load(); // 将正式场的初温复制到试探场
     assembly_.project_initial(properties_.field_data().domain_integration_point_values.at("precomputed.initial_domain_quadrature_weight")); // 必要时投影初温，使分域场满足理想接触等连续约束
     trial_temperature_.accept(); // 把当前试探场的场值复制回正式场，接受本次求解结果
-    properties_.require_field("temperature", trial_temperature_.view()); // 登记初始化后的试探场，后续采样直接读取最新值
+    properties_.require_property("temperature", trial_temperature_.view()); // 登记初始化后的试探场，后续采样直接读取最新值
+}
+
+void ThermalProblem::mark_coupled()
+{
+    assembly_.mark_coupled(properties_, transient_);
 }
 
 void ThermalProblem::accept_temperature() // 收敛后的属性与最终温度同步; 上一时间步快照仍由外部调度统一提交

@@ -152,6 +152,7 @@ PYBIND11_MODULE(_core, module)
             py::arg("initial_configs"), py::arg("regions"), py::arg("boundaries"), py::arg("interfaces"),
             py::keep_alive<1, 2>(), py::keep_alive<1, 3>(), py::keep_alive<1, 4>(), py::keep_alive<1, 5>())
         .def("assembly_counts", &trimuse::ThermalProblem::assembly_counts)
+        .def("mark_coupled", &trimuse::ThermalProblem::mark_coupled)
         .def("solve", &trimuse::ThermalProblem::solve, py::arg("time_step") = 0.0, py::arg("theta") = 1.0);
 
     py::class_<trimuse::MechanicsProblem>(module, "MechanicsProblem")
@@ -181,6 +182,7 @@ PYBIND11_MODULE(_core, module)
         }), py::arg("fem_system"), py::arg("properties_system"), py::arg("solver_system"), py::arg("output_manager"),
             py::arg("regions"), py::arg("boundaries"), py::arg("interfaces"),
             py::keep_alive<1, 2>(), py::keep_alive<1, 3>(), py::keep_alive<1, 4>(), py::keep_alive<1, 5>())
+        .def("mark_coupled", &trimuse::MechanicsProblem::mark_coupled)
         .def("solve", &trimuse::MechanicsProblem::solve)
         .def("assembly_counts", &trimuse::MechanicsProblem::assembly_counts);
 
@@ -214,5 +216,6 @@ PYBIND11_MODULE(_core, module)
             py::arg("initial_configs"), py::arg("regions"), py::arg("boundaries"), py::arg("interfaces"),
             py::keep_alive<1, 2>(), py::keep_alive<1, 3>(), py::keep_alive<1, 4>(), py::keep_alive<1, 5>())
         .def("assembly_counts", &trimuse::RadioactivityProblem::assembly_counts)
+        .def("mark_coupled", &trimuse::RadioactivityProblem::mark_coupled)
         .def("solve", &trimuse::RadioactivityProblem::solve, py::arg("time_step") = 0.0, py::arg("theta") = 1.0);
 }

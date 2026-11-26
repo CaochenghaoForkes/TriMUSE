@@ -17,14 +17,13 @@ MechanicsProblem::MechanicsProblem(FemSystem& fem, RegionFieldData& accepted_dis
     assembly_(fem, trial_displacement_, regions, boundaries, interfaces),
     mechanics_state_(fem.domain_quadrature_point_count())
 {
+    properties_.require_property("material.mechanics.elasticity_tensor", std::nullopt, accepted_displacement.active_regions()); // 只在参与位移求解的区域安排弹性张量
+    properties_.require_property("stress", &mechanics_state_.trial_values().stress);
+}
+
+void MechanicsProblem::mark_coupled()
+{
     assembly_.mark_coupled(properties_);
-    properties_.require_field("stress", &mechanics_state_.trial_values().stress);
-    const auto& state = mechanics_state_.trial_values();
-    properties_.require_field("von_mises_stress", &state.von_mises_stress);
-    properties_.require_field("max_principal_stress", &state.max_principal_stress);
-    properties_.require_field("radial_stress", &state.radial_stress);
-    properties_.require_field("tangential_stress_1", &state.tangential_stress_1);
-    properties_.require_field("tangential_stress_2", &state.tangential_stress_2);
 }
 
 void MechanicsProblem::solve()
