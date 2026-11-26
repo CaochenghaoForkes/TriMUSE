@@ -39,24 +39,33 @@ def examine(output_directory: str | Path = Path(__file__).with_name("output") / 
         print(f"{labels[region]} 差值（TriMUSE − 参考值）：{difference:.6f} Pa = {difference / 1e6:.9f} MPa")
         print(f"{labels[region]} 相对差值：{relative_difference:+.6f}%")
 
-    figure = Figure(figsize=(10.0, 4.8))
+    countries = ["France", "Japan", "Republic of Korea", "Russian Federation", "Turkey", "United Kingdom", "USA/GA", "USA/INL", "TriMUSE"]
+    sic_values = [104.6, 123.3, 104.38, 106.7, 104.2, 104.3, 104.5, 104.3, numerical["sic"] / 1e6] # 文献表 9.11，单位 MPa
+    ipyc_values = [8.8, float("nan"), 8.78, 9.0, 8.7, 8.7, 9.3, 8.77, numerical["ipyc"] / 1e6] # 日本未提供 IPyC 结果
+    positions = [0.4 * index for index in range(len(countries))]
+    width = 0.14
+    figure = Figure(figsize=(10.0, 6.0))
     FigureCanvasAgg(figure)
-    axes = figure.subplots(1, 2)
-    for axis, region in zip(axes, ("sic", "ipyc")):
-        reference = references[region] / 1e6
-        value = numerical[region] / 1e6
-        values = [reference, value]
-        bars = axis.bar(["Analytical", "TriMUSE"], values, width=0.55, color=["#3C5488", "#E64B35"], zorder=3)
-        axis.bar_label(bars, labels=[f"{item:.6f}" for item in values], padding=6, fontsize=12)
-        axis.set_title(f"{labels[region]} maximum tangential stress", pad=10)
-        axis.set_ylabel("Stress (MPa)")
-        axis.set_ylim(0.0, max(values) * 1.2)
-        axis.grid(axis="y", alpha=0.2, zorder=0)
-        axis.spines[["top", "right"]].set_visible(False)
-        relative_difference = (value - reference) / reference * 100.0
-        axis.text(0.5, 0.96, f"Relative difference: {relative_difference:+.6f}%", transform=axis.transAxes, ha="center", va="top", fontsize=11)
-    figure.suptitle("CRP-6 Case 3", fontsize=16, y=0.98)
-    figure.tight_layout(rect=(0.0, 0.0, 1.0, 0.93))
+    axes = figure.subplots()
+    sic_bars = axes.bar([position - width / 2 for position in positions], sic_values, width=width, color="#3C5488", edgecolor="black", linewidth=1.0, label="SiC", zorder=3)
+    ipyc_bars = axes.bar([position + width / 2 for position in positions], ipyc_values, width=width, color="#800020", edgecolor="black", linewidth=1.0, label="IPyC", zorder=3)
+    for bars, values in ((sic_bars, sic_values), (ipyc_bars, ipyc_values)):
+        bars[-1].set_hatch("///") # TriMUSE 两种材料的柱子均添加斜线填充
+        value_labels = [f"{value:g}" for value in values[:-1]] + [f"{values[-1]:.3f}"]
+        axes.bar_label(bars, labels=value_labels, padding=6, fontsize=10)
+    axes.axhline(references["sic"] / 1e6, color="#3C5488", linestyle="--", linewidth=1.5, label=f"SiC analytical: {references['sic'] / 1e6:.3f} MPa", zorder=4)
+    axes.axhline(references["ipyc"] / 1e6, color="#800020", linestyle="--", linewidth=1.5, label=f"IPyC analytical: {references['ipyc'] / 1e6:.3f} MPa", zorder=4)
+    axes.text(positions[1] + width / 2, 1.0, "N/A", ha="center", va="bottom", fontsize=10)
+    sic_error = abs(numerical["sic"] / references["sic"] - 1.0) * 100.0
+    ipyc_error = abs(numerical["ipyc"] / references["ipyc"] - 1.0) * 100.0
+    axes.set_title(f"TriMUSE relative error: SiC {sic_error:.6f}%; IPyC {ipyc_error:.6f}%", pad=14)
+    axes.set_ylabel("Maximum tangential stress (MPa)")
+    axes.set_ylim(0.0, max(sic_values) * 1.16)
+    axes.tick_params(axis="x", labelsize=12, length=0, pad=9)
+    axes.set_xticks(positions, countries, rotation=30, ha="right", rotation_mode="anchor")
+    axes.spines[["top", "right"]].set_visible(False)
+    axes.legend(loc="upper right", fontsize=10, ncol=2)
+    figure.tight_layout()
     figure_path = output_directory / "case3_stress_comparison.png"
     figure.savefig(figure_path)
     print(f"柱形对比图：{figure_path}")
