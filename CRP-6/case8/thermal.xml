@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thermal>
+    <initial>
+        <temperature region="residual" model="uniform">
+            <parameter name="uniform_value" value="873" unit="[K]" si_unit="[K]" />
+        </temperature>
+    </initial>
+    <regions>
+        <region name="residual">
+            <model name="conduction" model_name="fourier" />
+        </region>
+    </regions>
+    <boundaries>
+        <boundary name="environment">
+            <model name="heat_boundary" model_name="dirichlet" />
+        </boundary>
+    </boundaries>
+    <interfaces>
+        <interface name="residual">
+            <model name="interface_heat_transfer" model_name="perfect_contact" />
+        </interface>
+    </interfaces>
+</thermal>
