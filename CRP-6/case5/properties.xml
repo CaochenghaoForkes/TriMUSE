@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<properties>
+    <external_property name="surface_pressure">
+        <zone name="environment" model="common.constant">
+            <parameter name="constant_value" value="0.1" unit="[MPa]" si_unit="[Pa]" />
+        </zone>
+    </external_property>
+    <assembly_property name="internal_gas_pressure">
+        <region name="buffer" model="common.time_series">
+            <parameter name="times" value="0 3" unit="[s]" si_unit="[s]" />
+            <parameter name="values" value="0 15.54" unit="[MPa]" si_unit="[Pa]" />
+        </region>
+    </assembly_property>
+    <external_property name="fast_neutron_flux">
+        <global model="common.constant">
+            <parameter name="constant_value" value="1e25" unit="[1]/[m]^2[s]" si_unit="[1]/[m]^2[s]" />
+        </global>
+    </external_property>
+    <derived_property name="fast_neutron_fluence">
+        <global model="common.accumulate_from_fast_neutron_flux">
+            <parameter name="initial_value" value="0" unit="[1]/[m]^2" si_unit="[1]/[m]^2" />
+        </global>
+    </derived_property>
+</properties>
