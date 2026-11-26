@@ -63,13 +63,14 @@ void InterfaceStatisticsOutput::save(int cycle, double time, double time_step)
     for (const auto& [key, column] : columns_)
     {
         std::vector<double> values, weights;
+        const int order = properties_.reconstruction_order(name_, key.second);
         for (const auto& face : column.faces)
         {
             if (samples.empty() || !samples[fem_.domain_quadrature_offset(face.element)])
             {
                 continue; // 未配置属性的区域侧保持缺失，不当作零值参与统计
             }
-            const auto mapped = reconstruction_.evaluate(samples, face.face, face.side);
+            const auto mapped = reconstruction_.evaluate(samples, face.face, face.side, order);
             const auto offset = fem_.face_quadrature_offset(face.face);
             for (std::size_t q = 0; q < mapped.size(); ++q)
             {

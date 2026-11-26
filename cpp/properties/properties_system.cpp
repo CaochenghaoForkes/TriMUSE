@@ -136,6 +136,24 @@ const std::string& PropertiesSystem::unit(const std::string& name) const
     return property_info(name).unit;
 }
 
+int PropertiesSystem::reconstruction_order(const std::string& name, int region) const // 用于确定属性 name 在区域 region 上，使用几阶多项式进行界面重构
+{
+    const auto owner = field_state_owners_.find(name); // 先检查它是不是直接登记的场或物理结果（temperature → temperature，stress → displacement等）
+    if (owner != field_state_owners_.end()) // 如果找到了
+    {
+        return fem_system_.region_field(owner->second).finite_element_space(region).order(); // 就直接读取对应求解场在该区域的阶次
+    }
+    int order = 1; // 其他属性先设为一次重构 没有场依赖时，就使用这个值
+    for (const auto& [field, regions] : property_info(name).field_regions) // 遍历该属性已有的场依赖记录 求解场名称 → 该属性依赖这个场的区域集合
+    {
+        if (regions.count(region) != 0) // 判断当前区域是否属于这条依赖 例如，导热系数可能只在某些区域依赖温度
+        {
+            order = std::max(order, fem_system_.region_field(field).finite_element_space(region).order()); // 读取相关求解场的阶次，并保留最大值。例如同时依赖二阶温度和三阶位移，就采用三阶重构
+        }
+    }
+    return order;
+}
+
 bool PropertiesSystem::has_assigned_model(const std::string& name, int location) const
 {
     const auto assigned = assigned_models_.find(name);

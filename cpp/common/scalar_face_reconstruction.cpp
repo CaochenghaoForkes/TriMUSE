@@ -1,5 +1,8 @@
 #include "common/scalar_face_reconstruction.hpp"
 
+#include <stdexcept>
+#include <string>
+
 namespace trimuse
 {
 
@@ -10,15 +13,9 @@ ScalarFaceReconstruction::ScalarFaceReconstruction(const FemSystem& fem, const P
 {
 }
 
-void ScalarFaceReconstruction::evaluate_basis(const mfem::IntegrationPoint& point, mfem::Vector& basis) // 一次多项式基 [1,xi,eta,zeta]，按当前维数读取参考坐标
+const ScalarFaceReconstruction::FaceMapping& ScalarFaceReconstruction::face_mapping(int face, int side, int order)
 {
-    basis[0] = 1.0;
-    point.Get(basis.GetData() + 1, basis.Size() - 1);
-}
-
-const ScalarFaceReconstruction::FaceMapping& ScalarFaceReconstruction::face_mapping(int face, int side)
-{
-    const auto key = std::make_pair(face, side);
+    const auto key = std::make_tuple(face, side, order); // 按“面片、侧、阶次”缓存
     const auto cached = face_mappings_.find(key);
     if (cached != face_mappings_.end())
     {
@@ -32,13 +29,19 @@ const ScalarFaceReconstruction::FaceMapping& ScalarFaceReconstruction::face_mapp
     const auto* domain_rule = fem_.domain_quadrature_rule(mesh.GetElementBaseGeometry(element));
     const auto* face_rule = fem_.boundary_quadrature_rule(transformation.GetGeometryType());
     const std::size_t offset = fem_.domain_quadrature_offset(element);
-    const int count = mesh.Dimension() + 1;
+    mfem::H1_FECollection collection(order, mesh.Dimension()); // 由 MFEM 确定基函数和规模
+    const auto* finite_element = collection.FiniteElementForGeometry(mesh.GetElementBaseGeometry(element));
+    const int count = finite_element->GetDof();
+    if (domain_rule->GetNPoints() < count)
+    {
+        throw std::invalid_argument("界面重构求积点不足：阶次 " + std::to_string(order) + "，域求积点数 " + std::to_string(domain_rule->GetNPoints()) + "，重构系数数 " + std::to_string(count) + "，请提高域求积阶次");
+    }
     mfem::DenseMatrix mass(count), weighted_basis(count, domain_rule->GetNPoints()), projection(count, domain_rule->GetNPoints());
     mfem::Vector basis(count);
     mass = 0.0;
     for (int q = 0; q < domain_rule->GetNPoints(); ++q)
     {
-        evaluate_basis(domain_rule->IntPoint(q), basis);
+        finite_element->CalcShape(domain_rule->IntPoint(q), basis); // 域内、面上的基函数统一由 CalcShape() 计算
         const double weight = std::get<double>(weights_[offset + q].value());
         mfem::AddMult_a_VVt(weight, basis, mass); // M = Bᵀ W B
         for (int i = 0; i < count; ++i)
@@ -47,13 +50,13 @@ const ScalarFaceReconstruction::FaceMapping& ScalarFaceReconstruction::face_mapp
         }
     }
     mfem::DenseMatrixInverse inverse(mass);
-    inverse.Mult(weighted_basis, projection); // 一次求解 M P = Bᵀ W，得到 P = M⁻¹ Bᵀ W
+    inverse.Mult(weighted_basis, projection); // 求解 M P = Bᵀ W，得到 P = M⁻¹ Bᵀ W
     mfem::DenseMatrix face_basis(face_rule->GetNPoints(), count);
     for (int q = 0; q < face_rule->GetNPoints(); ++q)
     {
         transformation.SetAllIntPoints(&face_rule->IntPoint(q));
         const auto& point = side == 0 ? transformation.GetElement1IntPoint() : transformation.GetElement2IntPoint();
-        evaluate_basis(point, basis);
+        finite_element->CalcShape(point, basis); // 先把面上的参考坐标映射到所选侧的参考域单元，再计算同一套基函数
         for (int i = 0; i < count; ++i)
         {
             face_basis(q, i) = basis[i]; // E：面求积点映射到指定侧参考单元后的基函数值
@@ -64,9 +67,9 @@ const ScalarFaceReconstruction::FaceMapping& ScalarFaceReconstruction::face_mapp
     return face_mappings_.emplace(key, std::move(mapping)).first->second;
 }
 
-std::vector<double> ScalarFaceReconstruction::evaluate(const PropertiesFieldData::DomainIntegrationPointValues& values, int face, int side)
+std::vector<double> ScalarFaceReconstruction::evaluate(const PropertiesFieldData::DomainIntegrationPointValues& values, int face, int side, int order)
 {
-    const auto& mapping = face_mapping(face, side);
+    const auto& mapping = face_mapping(face, side, order);
     mfem::Vector domain_values(mapping.matrix.Width()), face_values(mapping.matrix.Height());
     for (int q = 0; q < domain_values.Size(); ++q)
     {

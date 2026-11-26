@@ -28,6 +28,7 @@ public:
     void assign(int attribute, const std::string& model_name, const ModelParameterMap& parameters); // 为某个属性在指定 体积域/边界域 上配置一个计算模型 并把该位置已有的“计算完成”标记清掉
     void sample_required_fields(const std::string& field_name = ""); // 采样指定求解场所属的数据，名称为空时同步全部登记数据
     const std::string& unit(const std::string& name) const; // 返回属性的计算单位，无量纲为 [1]，无统一单位为 [none]
+    int reconstruction_order(const std::string& name, int region) const; // 返回该区域属性依赖的求解场最高阶次，无场依赖时采用一次重构
     bool has_assigned_model(const std::string& name, int location) const; // 判断该属性是否在指定位置配置了模型
     void require_property(const std::string& name, std::optional<FieldDataSource> source = std::nullopt, const std::vector<int>& regions = {}); // 统一登记所需场或固定模型属性，可选绑定场视图或结果数组，并指定固定模型的区域
     void prepare_dependencies(); // 补齐固定关系属性并标记场依赖

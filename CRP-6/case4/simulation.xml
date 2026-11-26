@@ -9,7 +9,7 @@
     <solver>
         <quadrature domain_order="6" boundary_order="6" />
         <field name="displacement">
-            <fem_space family="H1" order="2" regions="ipyc sic" />
+            <fem_space family="H1" order="3" regions="ipyc sic" />
             <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-10" max_iterations="5000" />
             <nonlinear_solver method="picard" relative_tolerance="1e-8" max_iterations="100">
                 <absolute_tolerance value="1e-13" unit="[m]" />
@@ -22,7 +22,8 @@
     </coupling>
     <output>
         <write_interval value="0.1" unit="[s]" />
-        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="region_maximum region_minimum"/>
-        <scalar_properties value="derived.fast_neutron_fluence assembly.internal_gas_pressure" />
+        <!-- 界面两侧分别统计；平均值用于球对称基准曲线，最大最小值用于检查界面波动 -->
+        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_maximum"/>
+        <scalar_properties value="derived.fast_neutron_fluence" />
     </output>
 </simulation>
