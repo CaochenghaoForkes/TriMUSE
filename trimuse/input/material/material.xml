@@ -173,6 +173,12 @@
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
+            <!-- CRP-6 Case 7：表 9.8 关联式 (b)，BAF=1.06，按本步注量区间解析积分
+                 依赖当前及上一已接受注量，不需要额外的 BAF、温度或密度参数
+            <irradiation_induced_strain model="pyc.crp6_case7">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </irradiation_induced_strain>
+            -->
             <!-- 恒定各向同性应变/注量模型，返回 initial_value + strain_per_fluence × 累计注量
             <irradiation_induced_strain model="common.isotropy_linear_from_fluence">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>

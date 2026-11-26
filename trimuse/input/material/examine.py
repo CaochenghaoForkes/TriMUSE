@@ -72,7 +72,7 @@ class MaterialCardExamine:
         "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
-        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021", "pyc.crp6d", "common.isotropy_linear_from_fluence"},
+        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021", "pyc.crp6d", "pyc.crp6_case7", "common.isotropy_linear_from_fluence"},
         "material.mechanics.creep_poisson_ratio": COMMON_MODELS | set(BISON_MODELS["material.mechanics.creep_poisson_ratio"]),
         "material.mechanics.irradiation_creep_rate": set(BISON_MODELS["material.mechanics.irradiation_creep_rate"]) | {"common.isotropy_from_constant_coefficient"},
         "material.mechanics.irradiation_creep_strain": {"common.from_irradiation_creep_rate"},
