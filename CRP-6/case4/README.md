@@ -41,7 +41,7 @@ python CRP-6/case4/run.py d
 
 四例共用 `simulation.xml` 和 `properties.xml`：以 3 s 调度时间、10²⁵ n/(m²·s) 等效通量推进累计注量，横坐标为 Φ/(10²⁵ n/m²)，覆盖 0.0–3.0。每步对应 0.01 个注量单位，每隔 0.1 个注量单位输出，含初始、末态共 31 帧；调度时间不代表实际辐照时长。
 
-输出使用 `interface_average`、`interface_maximum`、`interface_minimum`，分别统计材料界面两侧的重构面求积点值：
+输出使用 `interface_average`，分别计算材料界面两侧重构面求积点应力的面积加权平均值：
 
 | 比较量 | CSV 中的指定材料侧 |
 |---|---|
@@ -49,7 +49,7 @@ python CRP-6/case4/run.py d
 | IPyC 内表面切向应力 | 两个 `tangential_stress` 的 `buffer_ipyc.ipyc` 列 |
 | SiC 内表面切向应力 | 两个 `tangential_stress` 的 `ipyc_sic.sic` 列 |
 
-`run.py` 生成三联图，以面积加权界面平均值为主曲线，最大最小值为阴影带，保留拉压符号。理想球对称时两个切向分量应相等，脚本取两者的平均作为切向主曲线，阴影带覆盖两分量的全部面求积点极值。文献图题虽写 Maximum，但图注比较的是指定内表面，不能用整个材料区域的最大值代替。
+`run.py` 生成三联图，以面积加权界面平均值为 TriMUSE 曲线，保留拉压符号。理想球对称时两个切向分量应相等，脚本取两个切向分量界面平均值的算术平均作为切向曲线。文献图题虽写 Maximum，但图注比较的是指定内表面，不能用整个材料区域的最大值代替。
 
 每例同时生成 `case4x_stress_history.csv`，汇总注量和上述三个应力比较量；应力单位为 MPa。原始界面统计 CSV 保存在 `scalar_properties` 中，包含各界面两侧的独立结果。
 

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<trimuse_chief name="crp6_case4d_mesh_5um">
+    <random seed="20261125" />
+    <output directory="./output_mesh_5um" />
+    <input_files>
+        <geometry_mesh file="geometry_mesh_5um.xml" />
+        <material file="material4d.xml" />
+        <properties file="properties.xml" />
+        <mechanics file="mechanics4d.xml" />
+        <simulation file="simulation.xml" />
+    </input_files>
+</trimuse_chief>

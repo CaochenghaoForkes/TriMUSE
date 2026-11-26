@@ -23,7 +23,7 @@ def read_literature_curves(case: str) -> dict:
 
 @plot_style
 def examine(output_directory: str | Path, case: str) -> Path:
-    """按注量比较 TriMUSE 界面最大应力与文献矢量图提取的曲线"""
+    """按注量比较 TriMUSE 界面平均应力与文献矢量图提取的曲线"""
     from matplotlib.figure import Figure
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.lines import Line2D
@@ -35,7 +35,7 @@ def examine(output_directory: str | Path, case: str) -> Path:
     fluence = [float(row["global"]) / 1e25 for row in fluence_rows]
     data = {}
     for name in ("radial_stress", "tangential_stress_1", "tangential_stress_2"):
-        with (scalar_directory / f"{name}.interface_maximum.csv").open(encoding="utf-8", newline="") as stream:
+        with (scalar_directory / f"{name}.interface_average.csv").open(encoding="utf-8", newline="") as stream:
             data[name] = list(csv.DictReader(stream))
     literature = read_literature_curves(case)
     styles = {
@@ -61,7 +61,7 @@ def examine(output_directory: str | Path, case: str) -> Path:
     for axis, (label, column, names, ylabel, quantity, csv_name) in zip(axes, quantities):
         values = []
         for index in range(len(fluence)):
-            values.append(max(float(data[name][index][column]) for name in names) / 1e6)
+            values.append(sum(float(data[name][index][column]) for name in names) / len(names) / 1e6)
         curves.append(values)
         for institution, (color, marker) in styles.items():
             key = quantity, institution
@@ -81,7 +81,7 @@ def examine(output_directory: str | Path, case: str) -> Path:
         axis.tick_params(labelsize=12)
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(axis="y", color="#dddddd", linewidth=0.6, alpha=0.6)
-        print(f"Case 4{case} {label}：TriMUSE 末态最大应力 {values[-1]:.6f} MPa")
+        print(f"Case 4{case} {label}：TriMUSE 末态平均应力 {values[-1]:.6f} MPa")
     handles = [Line2D([], [], color="#222222", linewidth=2.1, label="TriMUSE")]
     for institution, (color, marker) in styles.items():
         if any(key[1] == institution for key in literature):

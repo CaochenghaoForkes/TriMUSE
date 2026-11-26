@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <simulation>
     <problem>
-        <!-- 调度时间仅用于推进注量：3 s 对应 3e25 n/m²，不代表实际辐照时长 -->
         <time_span value="3" unit="[s]" />
         <min_time_step value="0.01" unit="[s]" />
         <field name="displacement" model="steady" />
@@ -22,8 +21,7 @@
     </coupling>
     <output>
         <write_interval value="0.1" unit="[s]" />
-        <!-- 界面两侧分别统计；平均值用于球对称基准曲线，最大最小值用于检查界面波动 -->
-        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_maximum"/>
+        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_average"/>
         <scalar_properties value="derived.fast_neutron_fluence" />
     </output>
 </simulation>
