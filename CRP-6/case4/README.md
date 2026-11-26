@@ -1,6 +1,6 @@
 # CRP-6 Case 4：IPyC/SiC 双层包覆结构的辐照尺寸变化与蠕变
 
-对应 IAEA-TECDOC-CD-1674《Advances in High Temperature Gas Cooled Reactor Fuel Technology》第 9 章，输入见表 9.4、9.6、9.7，结果见第 9.2.3.4–9.2.3.7 节。当前配置覆盖 4a、4b、4c、4d；4d 采用 `pyc.crp6d`，对表 9.8 关联式（a）给出的径向、切向应变变化率分别作注量积分。
+对应 IAEA-TECDOC-CD-1674《Advances in High Temperature Gas Cooled Reactor Fuel Technology》第 9 章，输入见表 9.4、9.6、9.7，结果见第 9.2.3.4–9.2.3.7 节。当前配置覆盖 4a、4b、4c、4d；4d 采用 `pyc.crp6_case4d`，对表 9.8 关联式（a）给出的径向、切向应变变化率分别作注量积分。
 
 ## 基准条件
 
@@ -26,31 +26,3 @@
 恒定蠕变系数采用表 9.4 的 **2.715 × 10⁻⁴ MPa⁻¹ / (10²⁵ n/m²)**，程序内换为 **2.715 × 10⁻³⁵ m²/Pa**。表 9.6 将其简写为 2.71 × 10⁻⁴；这里统一使用表 9.4 的数值。这里的“恒定”指系数不变，蠕变速率仍随应力变化。
 
 本题没有热应力、燃耗、裂变气体或 CO 释放计算。所用尺寸变化和蠕变模型不依赖温度、密度或 BAF，因此不创建温度场，也不填写不参与计算的材料参数。温度 1273 K 是基准背景条件，不需要额外求解热方程。
-
-4d 使用 `case4d.xml`、`material4d.xml`、`mechanics4d.xml`，其余几何、属性及模拟卡与 4a–4c 共用，输出保存到 `output4d`。
-
-在项目根目录运行：
-
-```bash
-python CRP-6/case4/run.py d
-```
-
-省略子算例参数时，使用 joblib 的四个独立进程并行运行 a–d，每个进程内部计算线程数设为 1。环境需安装 `joblib`（`pip install joblib`）。
-
-## 注量推进与比较量
-
-四例共用 `simulation.xml` 和 `properties.xml`：以 3 s 调度时间、10²⁵ n/(m²·s) 等效通量推进累计注量，横坐标为 Φ/(10²⁵ n/m²)，覆盖 0.0–3.0。每步对应 0.01 个注量单位，每隔 0.1 个注量单位输出，含初始、末态共 31 帧；调度时间不代表实际辐照时长。
-
-输出使用 `interface_average`，分别计算材料界面两侧重构面求积点应力的面积加权平均值：
-
-| 比较量 | CSV 中的指定材料侧 |
-|---|---|
-| IPyC–SiC 界面径向应力 | `radial_stress` 的 `ipyc_sic.sic` 列 |
-| IPyC 内表面切向应力 | 两个 `tangential_stress` 的 `buffer_ipyc.ipyc` 列 |
-| SiC 内表面切向应力 | 两个 `tangential_stress` 的 `ipyc_sic.sic` 列 |
-
-`run.py` 生成三联图，以面积加权界面平均值为 TriMUSE 曲线，保留拉压符号。理想球对称时两个切向分量应相等，脚本取两个切向分量界面平均值的算术平均作为切向曲线。文献图题虽写 Maximum，但图注比较的是指定内表面，不能用整个材料区域的最大值代替。
-
-每例同时生成 `case4x_stress_history.csv`，汇总注量和上述三个应力比较量；应力单位为 MPa。原始界面统计 CSV 保存在 `scalar_properties` 中，包含各界面两侧的独立结果。
-
-面值采用域求积点加权重构后外推，应力重构阶次与位移场的 `fem_space order` 一致；按面片、侧及阶次缓存映射矩阵，跨属性、跨时间步复用。提高重构阶次时，域求积点须足以确定相应基函数系数；正式对比时需检查网格和注量步长收敛性。

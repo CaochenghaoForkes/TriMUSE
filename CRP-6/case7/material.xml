@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+    <mat name="pyc">
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="39600" unit="[MPa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.33" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+            <irradiation_induced_strain model="pyc.crp6_case7">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+            </irradiation_induced_strain>
+            <creep_poisson_ratio model="common.constant">
+                <parameter name="constant_value" value="0.5" unit="[1]" si_unit="[1]" />
+            </creep_poisson_ratio>
+            <irradiation_creep_rate model="common.isotropy_from_constant_coefficient">
+                <parameter name="coefficient" value="2.715e-35" unit="[m]^2/[Pa]" si_unit="[m]^2/[Pa]" />
+            </irradiation_creep_rate>
+            <irradiation_creep_strain model="common.from_irradiation_creep_rate">
+                <parameter name="initial_value" value="0 0 0 0 0 0" unit="[1]" si_unit="[1]" />
+            </irradiation_creep_strain>
+        </mechanics>
+    </mat>
+    <mat name="sic">
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="370000" unit="[MPa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.13" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+        </mechanics>
+    </mat>
+    <assign>
+        <region name="ipyc" mat="pyc" />
+        <region name="sic" mat="sic" />
+        <region name="opyc" mat="pyc" />
+    </assign>
+</material>

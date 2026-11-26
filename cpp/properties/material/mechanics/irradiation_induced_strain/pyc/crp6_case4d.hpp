@@ -5,10 +5,10 @@
 namespace trimuse
 {
 
-class Crp6dPycIrradiationInducedStrain final : public IrradiationInducedStrainModel
+class Crp6Case4dPycIrradiationInducedStrain final : public IrradiationInducedStrainModel
 {
 public:
-    explicit Crp6dPycIrradiationInducedStrain(const ModelParameterMap& parameters);
+    explicit Crp6Case4dPycIrradiationInducedStrain(const ModelParameterMap& parameters);
     VectorValue evaluate(const PropertiesStatePoint& point) const override;
 
 private:

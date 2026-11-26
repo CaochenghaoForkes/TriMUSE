@@ -9,7 +9,7 @@
                 <parameter name="isotropy_constant_value" value="0.33" unit="[1]" si_unit="[1]" />
             </poisson_ratio>
             <shear_modulus model="common.isotropy" />
-            <irradiation_induced_strain model="pyc.crp6d">
+            <irradiation_induced_strain model="pyc.crp6_case4d">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
             </irradiation_induced_strain>
             <creep_poisson_ratio model="common.constant">

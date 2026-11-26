@@ -1,17 +1,17 @@
-#include "properties/material/mechanics/irradiation_induced_strain/pyc/crp6d.hpp"
+#include "properties/material/mechanics/irradiation_induced_strain/pyc/crp6_case4d.hpp"
 
 #include <cmath>
 
 namespace trimuse
 {
 
-Crp6dPycIrradiationInducedStrain::Crp6dPycIrradiationInducedStrain(const ModelParameterMap& parameters)
+Crp6Case4dPycIrradiationInducedStrain::Crp6Case4dPycIrradiationInducedStrain(const ModelParameterMap& parameters)
     :
     initial_value_(std::get<double>(parameters.at("initial_value")))
 {
 }
 
-VectorValue Crp6dPycIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
+VectorValue Crp6Case4dPycIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
 {
     VectorValue strain = point.previous_value ? std::get<VectorValue>(*point.previous_value) : VectorValue{initial_value_, initial_value_};
     const auto& previous_fluence = point.previous_values.at("derived.fast_neutron_fluence");
