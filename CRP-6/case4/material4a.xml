@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<material>
+    <mat name="ipyc">
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="39600" unit="[MPa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.33" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+            <irradiation_induced_strain model="common.isotropy_linear_from_fluence">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+                <parameter name="strain_per_fluence" value="-5e-28" unit="[m]^2" si_unit="[m]^2" />
+            </irradiation_induced_strain>
+        </mechanics>
+    </mat>
+    <mat name="sic">
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="370000" unit="[MPa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.13" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+        </mechanics>
+    </mat>
+    <assign>
+        <region name="ipyc" mat="ipyc" />
+        <region name="sic" mat="sic" />
+    </assign>
+</material>

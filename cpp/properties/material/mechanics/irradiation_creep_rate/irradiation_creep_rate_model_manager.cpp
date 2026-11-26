@@ -1,3 +1,4 @@
+#include "properties/material/mechanics/irradiation_creep_rate/common/isotropy_from_constant_coefficient.hpp"
 #include "properties/material/mechanics/irradiation_creep_rate/irradiation_creep_rate_model_manager.hpp"
 #include "properties/material/mechanics/irradiation_creep_rate/bison_2021.hpp"
 
@@ -8,6 +9,7 @@ IrradiationCreepRateModel::~IrradiationCreepRateModel() = default;
 
 void IrradiationCreepRateModelManager::register_models()
 {
+    registry_.register_model<IsotropyFromConstantCoefficient>("common.isotropy_from_constant_coefficient", {"stress", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"});
     registry_.register_model<Bison2021IrradiationCreepRate>("buffer.bison_2021", {"temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"});
     registry_.register_model<Bison2021IrradiationCreepRate>("pyc.bison_2021", {"temperature", "stress", "material.general.mass_density", "material.mechanics.creep_poisson_ratio", "external.fast_neutron_flux"});
 }

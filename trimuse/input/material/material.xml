@@ -167,12 +167,23 @@
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
+            <!-- 恒定各向同性应变/注量模型，返回 initial_value + strain_per_fluence × 累计注量
+            <irradiation_induced_strain model="common.isotropy_linear_from_fluence">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+                <parameter name="strain_per_fluence" value="-5e-28" unit="[m]^2" si_unit="[m]^2"/>
+            </irradiation_induced_strain>
+            -->
+            <!-- 恒定蠕变系数模型，仍依赖 stress、creep_poisson_ratio 和 external.fast_neutron_flux
+            <irradiation_creep_rate model="common.isotropy_from_constant_coefficient">
+                <parameter name="coefficient" value="2.715e-35" unit="[m]^2/[Pa]" si_unit="[m]^2/[Pa]"/>
+            </irradiation_creep_rate>
+            -->
             <!-- 辐照蠕变率：Buffer 和 PyC 使用相同关联式，均无构造参数
                  creep_poisson_ratio 可选 buffer.bison_2021 / pyc.bison_2021（0.5）、common.constant、common.time_series
                  irradiation_creep_rate 可选 buffer.bison_2021 / pyc.bison_2021
                  依赖 temperature、stress、general.mass_density、creep_poisson_ratio、external.fast_neutron_flux
                  速率输出 [11,22,33,23,13,12] 六分量张量应变率，单位 1/s
-                 irradiation_creep_strain 按已接受应变 + 时间步长 × 当前速率累积，无量纲；当前仅提供属性计算
+                 irradiation_creep_strain 按已接受应变 + 时间步长 × 当前速率累积，无量纲；由力学 irradiation_creep 项读取
             <creep_poisson_ratio model="buffer.bison_2021"/>
             <irradiation_creep_rate model="buffer.bison_2021"/>
             <irradiation_creep_strain model="common.from_irradiation_creep_rate">

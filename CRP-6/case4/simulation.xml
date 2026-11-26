@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simulation>
+    <problem>
+        <!-- 调度时间仅用于推进注量：3 s 对应 3e25 n/m²，不代表实际辐照时长 -->
+        <time_span value="3" unit="[s]" />
+        <min_time_step value="0.01" unit="[s]" />
+        <field name="displacement" model="steady" />
+    </problem>
+    <solver>
+        <quadrature domain_order="6" boundary_order="6" />
+        <field name="displacement">
+            <fem_space family="H1" order="2" regions="ipyc sic" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-10" max_iterations="5000" />
+            <nonlinear_solver method="picard" relative_tolerance="1e-8" max_iterations="100">
+                <absolute_tolerance value="1e-13" unit="[m]" />
+                <stress_absolute_tolerance value="1" unit="[Pa]" />
+            </nonlinear_solver>
+        </field>
+    </solver>
+    <coupling>
+        <step fields="displacement" method="single" />
+    </coupling>
+    <output>
+        <write_interval value="0.1" unit="[s]" />
+        <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="region_maximum region_minimum"/>
+        <scalar_properties value="derived.fast_neutron_fluence assembly.internal_gas_pressure" />
+    </output>
+</simulation>

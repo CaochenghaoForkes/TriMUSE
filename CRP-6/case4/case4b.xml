@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trimuse_chief name="crp6_case4b">
+    <random seed="20261125" />
+    <output directory="./output4b" />
+    <input_files>
+        <geometry_mesh file="geometry_mesh.xml" />
+        <material file="material4b.xml" />
+        <properties file="properties.xml" />
+        <mechanics file="mechanics4b.xml" />
+        <simulation file="simulation.xml" />
+    </input_files>
+</trimuse_chief>

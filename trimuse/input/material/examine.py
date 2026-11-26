@@ -72,9 +72,9 @@ class MaterialCardExamine:
         "material.mechanics.solid_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.gaseous_fission_swelling": {"kernel.ineri_2004_uo2"},
         "material.mechanics.fission_swelling": {"common.from_solid_gaseous_fp"},
-        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021"},
+        "material.mechanics.irradiation_induced_strain": {"buffer.bison_2021", "pyc.bison_2021", "common.isotropy_linear_from_fluence"},
         "material.mechanics.creep_poisson_ratio": COMMON_MODELS | set(BISON_MODELS["material.mechanics.creep_poisson_ratio"]),
-        "material.mechanics.irradiation_creep_rate": set(BISON_MODELS["material.mechanics.irradiation_creep_rate"]),
+        "material.mechanics.irradiation_creep_rate": set(BISON_MODELS["material.mechanics.irradiation_creep_rate"]) | {"common.isotropy_from_constant_coefficient"},
         "material.mechanics.irradiation_creep_strain": {"common.from_irradiation_creep_rate"},
 
         "material.mechanics.thermal_expansion_coef": {"common.isotropy_constant", "common.anisotropy_constant"} | set(BISON_MODELS["material.mechanics.thermal_expansion_coef"]),
@@ -114,10 +114,12 @@ class MaterialCardExamine:
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             if property_config.property_name == "material.mechanics.irradiation_creep_strain":
                 required = ("material.mechanics.irradiation_creep_rate",)
-            if property_config.property_name == "material.mechanics.irradiation_induced_strain":
+            if property_config.property_name == "material.mechanics.irradiation_induced_strain" and property_config.model != "common.isotropy_linear_from_fluence":
                 required = ("material.general.mass_density",)
                 if property_config.model == "pyc.bison_2021":
                     required += ("material.general.bacon_anisotropy_factor",)
+            if property_config.model == "common.isotropy_from_constant_coefficient":
+                required = ("material.mechanics.creep_poisson_ratio",)
             missing = [name for name in required if name.startswith("material.") and name not in property_names]
             if missing:
                 raise ValueError(f"{mat.name}.{property_config.property_name}: {property_config.model} 缺少物性 {', '.join(missing)}")
@@ -266,6 +268,16 @@ class MaterialCardExamine:
     @staticmethod
     def check_mechanics_property(property_config: MaterialCard.Property, location: str) -> None:
         """E、热膨胀系数返回径向和切向分量，nu 返回 [nu_rt,nu_tt]，G 返回标量"""
+        if property_config.model == "common.isotropy_linear_from_fluence":
+            parameters = property_config.parameters
+            if not isinstance(parameters.get("initial_value"), float) or not isinstance(parameters.get("strain_per_fluence"), float):
+                raise ValueError(f"{location}: initial_value 和 strain_per_fluence 必须为标量")
+            return
+        if property_config.model == "common.isotropy_from_constant_coefficient":
+            coefficient = property_config.parameters.get("coefficient")
+            if not isinstance(coefficient, float) or coefficient < 0:
+                raise ValueError(f"{location}: coefficient 必须为非负标量，单位 m²/Pa")
+            return
         if property_config.property_name == "material.mechanics.irradiation_creep_strain":
             value = property_config.parameters.get("initial_value")
             if not isinstance(value, list) or len(value) != 6:
