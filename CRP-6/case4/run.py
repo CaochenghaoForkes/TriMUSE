@@ -53,9 +53,9 @@ def examine(output_directory: str | Path, case: str) -> Path:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="运行 CRP-6 Case 4a–4c")
-    parser.add_argument("cases", nargs="*", choices=("a", "b", "c"), help="指定子算例；省略时依次运行 a、b、c")
+    parser = argparse.ArgumentParser(description="运行 CRP-6 Case 4a–4d")
+    parser.add_argument("cases", nargs="*", choices=("a", "b", "c", "d"), help="指定子算例；省略时依次运行 a、b、c、d")
     arguments = parser.parse_args()
-    for case in arguments.cases or ("a", "b", "c"):
+    for case in arguments.cases or ("a", "b", "c", "d"):
         output_directory = main(Path(__file__).with_name(f"case4{case}.xml"))
         examine(output_directory, case)

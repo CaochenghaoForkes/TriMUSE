@@ -2,6 +2,7 @@
 #include "properties/material/mechanics/irradiation_induced_strain/irradiation_induced_strain_model_manager.hpp"
 #include "properties/material/mechanics/irradiation_induced_strain/buffer/bison_2021.hpp"
 #include "properties/material/mechanics/irradiation_induced_strain/pyc/bison_2021.hpp"
+#include "properties/material/mechanics/irradiation_induced_strain/pyc/crp6d.hpp"
 
 namespace trimuse
 {
@@ -10,6 +11,7 @@ IrradiationInducedStrainModel::~IrradiationInducedStrainModel() = default;
 
 void IrradiationInducedStrainModelManager::register_models()
 {
+    registry_.register_model<Crp6dPycIrradiationInducedStrain>("pyc.crp6d", {"material.mechanics.irradiation_induced_strain", "derived.fast_neutron_fluence", RequiredState{"derived.fast_neutron_fluence", false, true}});
     registry_.register_model<IsotropyLinearFromFluence>("common.isotropy_linear_from_fluence", {"derived.fast_neutron_fluence"});
     registry_.register_model<Bison2021BufferIrradiationInducedStrain>("buffer.bison_2021", {"material.mechanics.irradiation_induced_strain", "temperature", RequiredState{"temperature", false, true}, "material.general.mass_density", RequiredState{"material.general.mass_density", false, true}, "derived.fast_neutron_fluence", RequiredState{"derived.fast_neutron_fluence", false, true}});
     registry_.register_model<Bison2021PycIrradiationInducedStrain>("pyc.bison_2021", {"material.mechanics.irradiation_induced_strain", "temperature", RequiredState{"temperature", false, true}, "material.general.mass_density", RequiredState{"material.general.mass_density", false, true}, "material.general.bacon_anisotropy_factor", RequiredState{"material.general.bacon_anisotropy_factor", false, true}, "derived.fast_neutron_fluence", RequiredState{"derived.fast_neutron_fluence", false, true}});

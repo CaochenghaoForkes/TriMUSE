@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mechanics>
+    <regions>
+        <region name="ipyc">
+            <model name="stiffness" model_name="linear_elastic" />
+            <model name="irradiation_induced_strain" model_name="linear" />
+            <model name="irradiation_creep" model_name="linear" />
+        </region>
+        <region name="sic">
+            <model name="stiffness" model_name="linear_elastic" />
+        </region>
+    </regions>
+    <boundaries>
+        <boundary name="environment">
+            <model name="mechanics_boundary" model_name="from_surface_pressure" />
+        </boundary>
+    </boundaries>
+    <interfaces>
+        <interface name="kernel_buffer">
+            <model name="interface_contact" model_name="disconnect" />
+        </interface>
+        <interface name="buffer_ipyc">
+            <model name="interface_contact" model_name="disconnect" />
+            <model name="interface_pressure" model_name="from_internal_gas_pressure">
+                <parameter name="gas_region" value="buffer" unit="[1]" si_unit="[1]" />
+            </model>
+        </interface>
+        <interface name="ipyc_sic">
+            <model name="interface_contact" model_name="perfect_contact" />
+        </interface>
+    </interfaces>
+</mechanics>
