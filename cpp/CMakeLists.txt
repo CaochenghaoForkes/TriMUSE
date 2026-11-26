@@ -33,6 +33,7 @@ add_library(
     output/output_manager.cpp
     output/domain_output.cpp
     output/domain_statistics_output.cpp
+    output/interface_statistics_output.cpp
     output/scalar_output.cpp
     
 )

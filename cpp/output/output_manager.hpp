@@ -9,6 +9,7 @@
 #include "fem/fem_system.hpp"
 #include "output/domain_output.hpp"
 #include "output/domain_statistics_output.hpp"
+#include "output/interface_statistics_output.hpp"
 #include "output/scalar_output.hpp"
 
 namespace trimuse
@@ -40,6 +41,8 @@ private:
     std::unordered_map<std::string, std::unique_ptr<DomainOutput>> domain_outputs_; // 域输出名称 -> 对应的投影与文件输出对象
     std::unordered_map<std::string, std::unique_ptr<ScalarOutput>> scalar_outputs_; // 标量属性名称 -> CSV 输出对象
     std::unordered_map<std::string, std::unique_ptr<DomainStatisticsOutput>> domain_statistics_outputs_; // 域属性名 -> 原始积分点统计输出
+    std::unique_ptr<ScalarFaceReconstruction> interface_reconstruction_; // 所有界面统计属性共用固定映射缓存
+    std::unordered_map<std::string, std::unique_ptr<InterfaceStatisticsOutput>> interface_statistics_outputs_;
     std::unordered_map<std::string, SolveInformation> solve_information_; // 场名 -> 该场本次求解的统计信息
 };
 

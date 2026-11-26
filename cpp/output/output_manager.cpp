@@ -21,7 +21,21 @@ void OutputManager::initialize(PropertiesSystem& properties, const OutputConfigs
     properties_ = &properties;
     domain_outputs_ = DomainOutput::initialize(fem_system_, properties, configs.at("domain"), output_directory_);
     scalar_outputs_ = ScalarOutput::initialize(properties, configs.at("scalar"), output_directory_, location_names.at("region"), location_names.at("zone"));
-    domain_statistics_outputs_ = DomainStatisticsOutput::initialize(fem_system_, properties, domain_statistics, output_directory_, location_names.at("region"));
+    DomainStatisticsRequests domain_requests, interface_requests;
+    for (const auto& [name, processes] : domain_statistics)
+    {
+        for (const auto& process : processes)
+        {
+            auto& requests = process.compare(0, 10, "interface_") == 0 ? interface_requests : domain_requests;
+            requests[name].push_back(process);
+        }
+    }
+    domain_statistics_outputs_ = DomainStatisticsOutput::initialize(fem_system_, properties, domain_requests, output_directory_, location_names.at("region"));
+    if (!interface_requests.empty())
+    {
+        interface_reconstruction_ = std::make_unique<ScalarFaceReconstruction>(fem_system_, properties.field_data().domain_integration_point_values.at("precomputed.initial_domain_quadrature_weight"));
+        interface_statistics_outputs_ = InterfaceStatisticsOutput::initialize(fem_system_, properties, *interface_reconstruction_, interface_requests, output_directory_, location_names.at("region"), location_names.at("zone"));
+    }
     for (const auto& [range, entries] : configs)
     {
         auto& names = output_names_[range];
@@ -77,6 +91,10 @@ void OutputManager::save(int cycle, double time, double time_step)
         scalar_outputs_.at(name)->save(cycle, time, time_step);
     }
     for (const auto& [name, output] : domain_statistics_outputs_)
+    {
+        output->save(cycle, time, time_step);
+    }
+    for (const auto& [name, output] : interface_statistics_outputs_)
     {
         output->save(cycle, time, time_step);
     }
