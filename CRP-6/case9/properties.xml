@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<properties>
+    <external_property name="initial_heavy_metal_inventory">
+        <region model="common.constant" name="kernel">
+            <parameter name="constant_value" value="3.385179025060581e-06" unit="[mol]" si_unit="[mol]" />
+        </region>
+    </external_property>
+    <external_property name="fast_neutron_flux">
+        <global model="common.constant">
+            <parameter name="constant_value" value="2.730961298377029e+18" unit="[1]/[m]^2[s]" si_unit="[1]/[m]^2[s]" />
+        </global>
+    </external_property>
+    <external_property name="surface_temperature">
+        <zone model="common.constant" name="environment">
+            <parameter name="constant_value" value="1303" unit="[degC]" si_unit="[K]" />
+        </zone>
+    </external_property>
+    <external_property name="surface_pressure">
+        <zone model="common.constant" name="environment">
+            <parameter name="constant_value" value="100000" unit="[Pa]" si_unit="[Pa]" />
+        </zone>
+    </external_property>
+    <derived_property name="region_volume">
+        <region name="kernel" model="common.undeformed" />
+        <region name="buffer" model="common.undeformed" />
+    </derived_property>
+    <derived_property name="average_volumetric_fission_rate">
+        <region model="common.constant" name="kernel">
+            <parameter name="constant_value" value="1.506499481535128e+20" unit="[1]/[m]^3[s]" si_unit="[1]/[m]^3[s]" />
+        </region>
+    </derived_property>
+    <derived_property name="burnup_fima_fraction">
+        <region model="common.accumulate_from_fission_rate" name="kernel">
+            <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+        </region>
+    </derived_property>
+    <derived_property name="fission_gas_production_rate">
+        <region model="kernel.bison_2021" name="kernel" />
+    </derived_property>
+    <derived_property name="fast_neutron_fluence">
+        <global model="common.accumulate_from_fast_neutron_flux">
+            <parameter name="initial_value" value="0" unit="[1]/[m]^2" si_unit="[1]/[m]^2" />
+        </global>
+    </derived_property>
+    <derived_property name="irradiation_time">
+        <global model="common.accumulate_from_fast_neutron_flux">
+            <parameter name="initial_value" value="0" unit="[s]" si_unit="[s]" />
+        </global>
+    </derived_property>
+    <assembly_property name="cumulative_fission_gas_release">
+        <region model="common.from_local_booth_fission_gas_release" name="kernel">
+            <parameter name="mode_count" value="100" unit="[1]" si_unit="[1]" />
+            <parameter name="grain_radius" value="1e-5" unit="[m]" si_unit="[m]" />
+        </region>
+    </assembly_property>
+    <assembly_property name="cumulative_co_release">
+        <region model="common.from_local_panama_opf" name="kernel">
+            <parameter name="accident_time" value="89" unit="[day]" si_unit="[s]" />
+        </region>
+    </assembly_property>
+    <assembly_property name="internal_gas_pressure">
+        <region model="common.rk_from_co_fission_gas_release" name="buffer">
+            <parameter name="source_region" value="kernel" unit="[1]" si_unit="[1]" />
+        </region>
+    </assembly_property>
+</properties>

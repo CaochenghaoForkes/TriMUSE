@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mechanics>
+    <parameters>
+        <parameter name="thermal_expansion_reference_temperature" value="1000" unit="[K]" si_unit="[K]" />
+        <parameter name="gravity_acceleration" value="0 -9.81" unit="[m]/[s]^2" si_unit="[m]/[s]^2" />
+    </parameters>
+    <regions>
+        <region name="residual">
+            <model name="stiffness" model_name="linear_elastic" />
+            <model name="thermal_expansion" model_name="linear" />
+            <model name="source" model_name="gravity" />
+        </region>
+    </regions>
+    <boundaries>
+        <boundary name="environment">
+            <model name="mechanics_boundary" model_name="from_surface_pressure" />
+        </boundary>
+    </boundaries>
+    <interfaces>
+        <interface name="residual">
+            <model name="interface_contact" model_name="perfect_contact" />
+        </interface>
+    </interfaces>
+</mechanics>

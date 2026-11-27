@@ -1,0 +1,48 @@
+{
+  "geometry_method": "ideal_multilayer_sphere",
+  "center": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "region_layers": {
+    "1": {
+      "inner": {},
+      "outer": {
+        "radius": 0.00025
+      }
+    },
+    "2": {
+      "inner": {
+        "radius": 0.00025
+      },
+      "outer": {
+        "radius": 0.00035
+      }
+    },
+    "3": {
+      "inner": {
+        "radius": 0.00035
+      },
+      "outer": {
+        "radius": 0.00039
+      }
+    },
+    "4": {
+      "inner": {
+        "radius": 0.00039
+      },
+      "outer": {
+        "radius": 0.000425
+      }
+    },
+    "5": {
+      "inner": {
+        "radius": 0.000425
+      },
+      "outer": {
+        "radius": 0.00046499999999999997
+      }
+    }
+  }
+}

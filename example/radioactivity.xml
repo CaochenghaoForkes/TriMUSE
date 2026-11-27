@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<radioactivity>
+    <parameters>
+        <parameter name="nuclide_name" value="Cs137" unit="[1]" si_unit="[1]" />
+        <parameter name="half_life" value="30.05" unit="[year]" si_unit="[s]" />
+    </parameters>
+    <initial>
+        <concentration region="residual" model="uniform_from_inventory">
+            <parameter name="inventory" value="0" unit="[mol]" si_unit="[mol]" />
+        </concentration>
+    </initial>
+    <regions>
+        <region name="kernel">
+            <model name="diffusion" model_name="fick" />
+            <model name="capacity" model_name="unit" />
+            <model name="decay" model_name="pur_decay" />
+            <model name="source" model_name="volumetric_nuclide_birth_rate" />
+        </region>
+        <region name="residual">
+            <model name="diffusion" model_name="fick" />
+            <model name="capacity" model_name="unit" />
+            <model name="decay" model_name="pur_decay" />
+        </region>
+    </regions>
+    <boundaries>
+        <boundary name="environment">
+            <model name="nuclide_boundary" model_name="dirichlet" />
+        </boundary>
+    </boundaries>
+    <interfaces>
+        <interface name="residual">
+            <model name="interface_nuclide_transfer" model_name="perfect_contact" />
+        </interface>
+    </interfaces>
+</radioactivity>

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<simulation>
+    <problem>
+        <time_span value="100" unit="[s]" />
+        <min_time_step value="10" unit="[s]" />
+        <field name="temperature" model="transient" theta="1" />
+        <field name="displacement" model="steady" />
+        <field name="concentration" model="transient" theta="1" />
+    </problem>
+    <solver>
+        <quadrature domain_order="4" boundary_order="4" />
+        <field name="temperature">
+            <fem_space family="H1" order="1" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-8" max_iterations="3000" />
+        </field>
+        <field name="displacement">
+            <fem_space family="H1" order="1" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-8" max_iterations="3000" />
+        </field>
+        <field name="concentration">
+            <fem_space family="H1" order="1" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-8" max_iterations="3000" />
+        </field>
+    </solver>
+    <coupling>
+        <step fields="temperature" method="single" />
+        <step fields="displacement" method="single" />
+        <step fields="concentration" method="single" />
+    </coupling>
+    <output>
+        <write_interval value="10" unit="[s]" />
+        <domain_properties value="temperature concentration von_mises_stress max_principal_stress" extra_process="region_average global_maximum" />
+    </output>
+</simulation>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trimuse_chief name="triso_2d_thermal_mechanics_transport">
+    <random seed="20261127" />
+    <output directory="./output" />
+    <input_files>
+        <geometry_mesh file="geometry_mesh.xml" />
+        <material file="material.xml" />
+        <properties file="properties.xml" />
+        <thermal file="thermal.xml" />
+        <mechanics file="mechanics.xml" />
+        <radioactivity file="radioactivity.xml" />
+        <simulation file="simulation.xml" />
+    </input_files>
+</trimuse_chief>

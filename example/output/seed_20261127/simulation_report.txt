@@ -1,0 +1,397 @@
+TriMUSE simulation report
+
+[solve] field=displacement, cycle=0, time_s=0, time_step_s=0
+  cg_iterations: 116
+  cg_final_residual_norm: 2.51555598141e-09
+  cg_elapsed_seconds: 0.008908458
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 5.10604945617e-09
+  final_stress_increment_inf_norm_Pa: 5185137.98431
+  solve_elapsed_seconds: 0.045148666
+  boundary_load_assemblies: 1
+  source_assemblies: 5
+  stiffness_assemblies: 5
+  thermal_expansion_assemblies: 5
+
+[solve] field=temperature, cycle=1, time_s=10, time_step_s=10
+  cg_iterations: 23
+  cg_final_residual_norm: 7.56361614277e-05
+  cg_elapsed_seconds: 0.000567875
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 15.9972203704
+  solve_elapsed_seconds: 0.015707
+  capacity_assemblies: 5
+  conduction_assemblies: 5
+  source_assemblies: 1
+
+[solve] field=displacement, cycle=1, time_s=10, time_step_s=10
+  cg_iterations: 135
+  cg_final_residual_norm: 9.9040918072e-08
+  cg_elapsed_seconds: 0.010429
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 3.86029997582e-08
+  final_stress_increment_inf_norm_Pa: 4968453.53182
+  solve_elapsed_seconds: 0.0354755
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 5
+
+[solve] field=concentration, cycle=1, time_s=10, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 1.42903297983e-19
+  cg_elapsed_seconds: 0.000848833
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.13799741084e-05
+  solve_elapsed_seconds: 0.01594675
+  capacity_assemblies: 5
+  decay_assemblies: 5
+  diffusion_assemblies: 5
+  source_assemblies: 1
+
+[solve] field=temperature, cycle=2, time_s=20, time_step_s=10
+  cg_iterations: 11
+  cg_final_residual_norm: 8.97283363099e-05
+  cg_elapsed_seconds: 0.00027025
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0.0787864994994
+  solve_elapsed_seconds: 0.00923275
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=2, time_s=20, time_step_s=10
+  cg_iterations: 5
+  cg_final_residual_norm: 9.58664681201e-08
+  cg_elapsed_seconds: 0.00050225
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 1.71522634347e-10
+  final_stress_increment_inf_norm_Pa: 153536.309676
+  solve_elapsed_seconds: 0.024582458
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 5
+
+[solve] field=concentration, cycle=2, time_s=20, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 1.26014857879e-19
+  cg_elapsed_seconds: 0.000927333
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.02806342468e-05
+  solve_elapsed_seconds: 0.013868291
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 5
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=3, time_s=30, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 2.5708e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.00893875
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=3, time_s=30, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 0.000103
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.024687
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=3, time_s=30, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 1.64277076307e-19
+  cg_elapsed_seconds: 0.000784291
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.02096382002e-05
+  solve_elapsed_seconds: 0.008839542
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=4, time_s=40, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 3.7417e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.008798958
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=4, time_s=40, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 9.9334e-05
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.024681333
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=4, time_s=40, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 1.83141170093e-19
+  cg_elapsed_seconds: 0.000893584
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00888155748e-05
+  solve_elapsed_seconds: 0.00945875
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=5, time_s=50, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 3.325e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.009204708
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=5, time_s=50, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 9.7417e-05
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.025395125
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=5, time_s=50, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 1.95576385404e-19
+  cg_elapsed_seconds: 0.000884916
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00584211673e-05
+  solve_elapsed_seconds: 0.00929
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=6, time_s=60, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 3.8792e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.008662584
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=6, time_s=60, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 0.000107333
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.026972083
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=6, time_s=60, time_step_s=10
+  cg_iterations: 37
+  cg_final_residual_norm: 2.05644288568e-19
+  cg_elapsed_seconds: 0.000928375
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00423171489e-05
+  solve_elapsed_seconds: 0.0088845
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=7, time_s=70, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 3.5125e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.00918475
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=7, time_s=70, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 9.0041e-05
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.023260666
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=7, time_s=70, time_step_s=10
+  cg_iterations: 38
+  cg_final_residual_norm: 1.62822446514e-19
+  cg_elapsed_seconds: 0.000867917
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00151084761e-05
+  solve_elapsed_seconds: 0.008664334
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=8, time_s=80, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 4.0834e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.008621583
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=8, time_s=80, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 0.000102167
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.023717958
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=8, time_s=80, time_step_s=10
+  cg_iterations: 38
+  cg_final_residual_norm: 1.70065612076e-19
+  cg_elapsed_seconds: 0.000885625
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00125462036e-05
+  solve_elapsed_seconds: 0.0091165
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=9, time_s=90, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 2.3083e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.009455417
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=9, time_s=90, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 9.925e-05
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.024122542
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=9, time_s=90, time_step_s=10
+  cg_iterations: 38
+  cg_final_residual_norm: 1.7672913045e-19
+  cg_elapsed_seconds: 0.000908417
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00046179861e-05
+  solve_elapsed_seconds: 0.009138
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=temperature, cycle=10, time_s=100, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 8.97327097881e-05
+  cg_elapsed_seconds: 3.3041e-05
+  picard_iterations: 1
+  final_temperature_increment_inf_norm_K: 0
+  solve_elapsed_seconds: 0.009617875
+  capacity_assemblies: 0
+  conduction_assemblies: 0
+  source_assemblies: 0
+
+[solve] field=displacement, cycle=10, time_s=100, time_step_s=10
+  cg_iterations: 0
+  cg_final_residual_norm: 9.58664681202e-08
+  cg_elapsed_seconds: 0.000103417
+  picard_iterations: 1
+  final_displacement_increment_inf_norm_m: 0
+  final_stress_increment_inf_norm_Pa: 0
+  solve_elapsed_seconds: 0.024222
+  boundary_load_assemblies: 0
+  source_assemblies: 0
+  stiffness_assemblies: 0
+  thermal_expansion_assemblies: 0
+
+[solve] field=concentration, cycle=10, time_s=100, time_step_s=10
+  cg_iterations: 38
+  cg_final_residual_norm: 1.82922787848e-19
+  cg_elapsed_seconds: 0.00092775
+  picard_iterations: 1
+  final_concentration_increment_inf_norm_mol_per_m3: 1.00042414396e-05
+  solve_elapsed_seconds: 0.008958833
+  capacity_assemblies: 0
+  decay_assemblies: 0
+  diffusion_assemblies: 0
+  source_assemblies: 0
+
+[simulation_summary]
+{
+  "random_seed": 20261127,
+  "dimension": 2,
+  "mesh": {
+    "total_element_count": 4164,
+    "domain_element_count": 3656,
+    "boundary_element_count": 508
+  },
+  "fields": [
+    "temperature",
+    "displacement",
+    "concentration"
+  ],
+  "simulation_time_s": 100.0,
+  "time_steps": 10,
+  "output_frames": 11,
+  "started_at": "2026-11-27T15:44:43+08:00",
+  "finished_at": "2026-11-27T15:44:45+08:00",
+  "elapsed_seconds": 1.7282257090555504
+}
+simulation_completed

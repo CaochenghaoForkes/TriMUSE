@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<properties>
+    <derived_property name="volumetric_power">
+        <region name="kernel" model="common.constant">
+            <parameter name="constant_value" value="1000000000.0" unit="[W]/[m]^3" si_unit="[W]/[m]^3" />
+        </region>
+    </derived_property>
+    <derived_property name="volumetric_nuclide_birth_rate">
+        <region name="kernel" model="common.constant">
+            <parameter name="constant_value" value="1e-06" unit="[mol]/[m]^3[s]" si_unit="[mol]/[m]^3[s]" />
+        </region>
+    </derived_property>
+    <external_property name="surface_temperature">
+        <zone name="environment" model="common.constant">
+            <parameter name="constant_value" value="1000" unit="[K]" si_unit="[K]" />
+        </zone>
+    </external_property>
+    <external_property name="surface_pressure">
+        <zone name="environment" model="common.constant">
+            <parameter name="constant_value" value="1000000.0" unit="[Pa]" si_unit="[Pa]" />
+        </zone>
+    </external_property>
+    <external_property name="surface_nuclide_concentration">
+        <zone name="environment" model="common.constant">
+            <parameter name="constant_value" value="0" unit="[mol]/[m]^3" si_unit="[mol]/[m]^3" />
+        </zone>
+    </external_property>
+</properties>
