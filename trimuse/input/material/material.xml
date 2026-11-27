@@ -189,6 +189,12 @@
                  程序将温度从 K 转为摄氏度，计算温度相关蠕变系数及六分量张量应变率
             <irradiation_creep_rate model="pyc.crp6_case8"/>
             -->
+            <!-- CRP-6 Case 9、10、11、13：表 9.8 关联式 (e)，仅依赖当前及上一已接受注量
+                 x=Φ/1e25，在 x=6.08 前后分段解析积分，返回径向、切向累计线应变
+            <irradiation_induced_strain model="pyc.crp6_case9">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
+            </irradiation_induced_strain>
+            -->
             <!-- 恒定各向同性应变/注量模型，返回 initial_value + strain_per_fluence × 累计注量
             <irradiation_induced_strain model="common.isotropy_linear_from_fluence">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>

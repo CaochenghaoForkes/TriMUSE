@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+    <!-- HRB-22 均值几何配套的 BISON/default 材料配置；非表 9.14 固定模型的严格复现 -->
+    <!-- default 密度：UO2 10800、Buffer 1000、PyC 1900、SiC 3200 kg/m³；HRB-22 实测分别为 10840、1100、1850、3200 kg/m³ -->
+    <!-- PyC 辐照致应变采用基准关系式 (e)；蠕变仍为 BISON 模型，未采用基准固定蠕变系数 4.93e-4 和蠕变泊松比 0.4 -->
+    <mat name="kernel">
+        <general>
+            <mass_density model="kernel.default_uo2" />
+            <heavy_metal_molar_mass model="common.constant">
+                <parameter name="constant_value" value="237.926908193" unit="[g]/[mol]" si_unit="[kg]/[mol]" />
+            </heavy_metal_molar_mass>
+            <burnup model="common.from_fima" />
+        </general>
+        <thermal>
+            <conductivity model="kernel.bison_2021_uo2" />
+            <specific_heat model="kernel.fink_2000_uo2">
+                <parameter name="u235_enrichment" value="0.0407" unit="[1]" si_unit="[1]" />
+            </specific_heat>
+        </thermal>
+        <mechanics>
+            <young_modulus model="kernel.bison_2021_uo2" />
+            <poisson_ratio model="kernel.bison_2021_uo2" />
+            <shear_modulus model="common.isotropy" />
+            <thermal_expansion_coef model="kernel.ineri_2004_uo2" />
+            <solid_fission_swelling model="kernel.ineri_2004_uo2">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+            </solid_fission_swelling>
+            <gaseous_fission_swelling model="kernel.ineri_2004_uo2">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+            </gaseous_fission_swelling>
+            <fission_swelling model="common.from_solid_gaseous_fp" />
+        </mechanics>
+        <radioactivity>
+            <fission_gas_diffusion_coef model="kernel.bison_2021" />
+        </radioactivity>
+    </mat>
+    <mat name="buffer">
+        <general>
+            <mass_density model="buffer.default" />
+            <porosity model="buffer.default" />
+        </general>
+        <thermal>
+            <conductivity model="buffer.bison_2021">
+                <parameter name="initial_mass_density" value="1000" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </conductivity>
+            <specific_heat model="buffer.bison_2021" />
+        </thermal>
+        <mechanics>
+            <young_modulus model="buffer.bison_2021" />
+            <poisson_ratio model="buffer.bison_2021" />
+            <shear_modulus model="common.isotropy" />
+            <thermal_expansion_coef model="buffer.bison_2021" />
+        </mechanics>
+    </mat>
+    <mat name="pyc">
+        <general>
+            <mass_density model="pyc.default" />
+            <porosity model="pyc.default" />
+            <initial_bacon_anisotropy_factor model="common.constant">
+                <parameter name="constant_value" value="1.00" unit="[1]" si_unit="[1]" />
+            </initial_bacon_anisotropy_factor>
+            <bacon_anisotropy_factor model="pyc.bison_2021" />
+            <crystallite_diameter model="pyc.bison_2021" />
+        </general>
+        <thermal>
+            <conductivity model="pyc.bison_2021" />
+            <specific_heat model="pyc.bison_2021" />
+        </thermal>
+        <mechanics>
+            <young_modulus model="pyc.bison_2021" />
+            <poisson_ratio model="pyc.bison_2021" />
+            <shear_modulus model="pyc.bison_2021" />
+            <thermal_expansion_coef model="pyc.bison_2021" />
+            <irradiation_induced_strain model="pyc.crp6_case9">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+            </irradiation_induced_strain>
+            <creep_poisson_ratio model="pyc.bison_2021" />
+            <irradiation_creep_rate model="pyc.bison_2021" />
+            <irradiation_creep_strain model="common.from_irradiation_creep_rate">
+                <parameter name="initial_value" value="0 0 0 0 0 0" unit="[1]" si_unit="[1]" />
+            </irradiation_creep_strain>
+        </mechanics>
+    </mat>
+    <mat name="sic">
+        <general>
+            <mass_density model="sic.default" />
+        </general>
+        <thermal>
+            <conductivity model="sic.miller" />
+            <specific_heat model="sic.bison_2021" />
+        </thermal>
+        <mechanics>
+            <young_modulus model="sic.bison_2021" />
+            <poisson_ratio model="sic.bison_2021" />
+            <shear_modulus model="common.isotropy" />
+            <thermal_expansion_coef model="sic.bison_2021" />
+        </mechanics>
+    </mat>
+    <assign>
+        <region name="kernel" mat="kernel" />
+        <region name="buffer" mat="buffer" />
+        <region name="ipyc" mat="pyc" />
+        <region name="sic" mat="sic" />
+        <region name="opyc" mat="pyc" />
+    </assign>
+</material>

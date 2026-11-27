@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<geometry_mesh>
+    <model dimension="2" />
+    <geometry source="ideal_multilayer_sphere">
+        <ideal_multilayer_sphere>
+            <center>
+                <x value="0" unit="[um]" />
+                <y value="0" unit="[um]" />
+            </center>
+            <regions>
+                <region name="kernel">
+                    <outer_boundary name="kernel_buffer" />
+                    <outer_radius value="272" unit="[um]" />
+                </region>
+                <region name="buffer">
+                    <outer_boundary name="buffer_ipyc" />
+                    <outer_radius value="369" unit="[um]" />
+                </region>
+                <region name="ipyc">
+                    <outer_boundary name="ipyc_sic" />
+                    <outer_radius value="402" unit="[um]" />
+                </region>
+                <region name="sic">
+                    <outer_boundary name="sic_opyc" />
+                    <outer_radius value="436" unit="[um]" />
+                </region>
+                <region name="opyc">
+                    <outer_boundary name="outer_boundary" />
+                    <outer_radius value="475" unit="[um]" />
+                </region>
+            </regions>
+        </ideal_multilayer_sphere>
+        <zones outer_boundary="outer_boundary">
+            <residual_zone name="environment" />
+        </zones>
+    </geometry>
+    <mesh>
+        <element geometry_order="2" />
+        <sizing>
+            <global>
+                <min_edge_length value="5" unit="[um]" />
+                <max_edge_length value="25" unit="[um]" />
+            </global>
+            <region name="ipyc">
+                <target_edge_length value="2" unit="[um]" />
+            </region>
+            <region name="sic">
+                <target_edge_length value="2" unit="[um]" />
+            </region>
+            <region name="opyc">
+                <target_edge_length value="2" unit="[um]" />
+            </region>
+        </sizing>
+        <gmsh optimizer="gmsh" />
+        <output formats="vtk bdf" />
+    </mesh>
+</geometry_mesh>
