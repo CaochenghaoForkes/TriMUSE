@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import sys
 
-from ..xml_utils import XmlUtils
+from ..xml_utils import ProblemParameters, XmlUtils
 
 @dataclass
 class MaterialCard:
@@ -16,7 +16,7 @@ class MaterialCard:
 
         property_name: str  # 例如 material.thermal.conductivity
         model: str
-        parameters: dict[str, float | list[float]] = field(default_factory=dict)
+        parameters: ProblemParameters = field(default_factory=dict)
 
     @dataclass
     class Mat:

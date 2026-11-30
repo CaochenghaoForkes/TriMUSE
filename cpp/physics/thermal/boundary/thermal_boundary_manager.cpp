@@ -10,7 +10,7 @@ ThermalBoundaryManager::ThermalBoundaryManager(const std::vector<ThermalBoundary
 {
     registry_.register_model<ThermalDirichletBoundary>("dirichlet", {"external.surface_temperature"});
     registry_.register_model<ThermalNeumannBoundary>("neumann", {"external.heat_flux"});
-    registry_.register_model<ThermalRobinBoundary>("robin", {"derived.heat_transfer_coef", "external.environment_temperature"});
+    registry_.register_model<ThermalRobinBoundary>("robin", {"assembly.heat_transfer_coef", "external.environment_temperature"});
     for (const auto& config : configs) // 逐条读取边界配置
     {
         const auto& entry = registry_.registration(config.model_name); // 取得指定模型的注册记录 entry.factory(工厂函数) entry.required_states(依赖属性)

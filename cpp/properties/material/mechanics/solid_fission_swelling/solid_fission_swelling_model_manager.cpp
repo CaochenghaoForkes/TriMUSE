@@ -8,7 +8,7 @@ SolidFissionSwellingModel::~SolidFissionSwellingModel() = default;
 
 void SolidFissionSwellingModelManager::register_models()
 {
-    registry_.register_model<Ineri2004Uo2SolidFissionSwelling>("kernel.ineri_2004_uo2", {"material.mechanics.solid_fission_swelling", "material.general.burnup", RequiredState{"material.general.burnup", false, true}});
+    registry_.register_model<Ineri2004Uo2SolidFissionSwelling>("kernel.ineri_2004_uo2", {"material.mechanics.solid_fission_swelling", "assembly.burnup", RequiredState{"assembly.burnup", false, true}});
 }
 
 void SolidFissionSwellingModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

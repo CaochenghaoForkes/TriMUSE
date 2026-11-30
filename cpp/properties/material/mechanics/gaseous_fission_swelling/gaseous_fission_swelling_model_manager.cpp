@@ -8,7 +8,7 @@ GaseousFissionSwellingModel::~GaseousFissionSwellingModel() = default;
 
 void GaseousFissionSwellingModelManager::register_models()
 {
-    registry_.register_model<Ineri2004Uo2GaseousFissionSwelling>("kernel.ineri_2004_uo2", {"material.mechanics.gaseous_fission_swelling", "material.general.burnup", RequiredState{"material.general.burnup", false, true}, "temperature"});
+    registry_.register_model<Ineri2004Uo2GaseousFissionSwelling>("kernel.ineri_2004_uo2", {"material.mechanics.gaseous_fission_swelling", "assembly.burnup", RequiredState{"assembly.burnup", false, true}, "temperature"});
 }
 
 void GaseousFissionSwellingModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

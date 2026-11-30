@@ -29,7 +29,7 @@ def examine(output_directory: str | Path) -> Path:
 
     output_directory = Path(output_directory)
     scalar_directory = output_directory / "scalar_properties"
-    with (scalar_directory / "derived.fast_neutron_fluence.csv").open(encoding="utf-8", newline="") as stream:
+    with (scalar_directory / "assembly.fast_neutron_fluence.csv").open(encoding="utf-8", newline="") as stream:
         fluence_rows = list(csv.DictReader(stream))
     fluence = [float(row["global"]) / 1e25 for row in fluence_rows]
     data = {}

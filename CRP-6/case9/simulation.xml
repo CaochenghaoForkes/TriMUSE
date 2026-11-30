@@ -28,6 +28,6 @@
     <output>
         <write_interval value="1" unit="[day]" />
         <domain_properties value="temperature radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_average" />
-        <scalar_properties value="derived.fast_neutron_fluence derived.burnup_fima_fraction derived.irradiation_time external.surface_temperature assembly.cumulative_fission_gas_release assembly.cumulative_co_release assembly.internal_gas_pressure derived.average_volumetric_fission_rate derived.fission_gas_production_rate" />
+        <scalar_properties value="assembly.fast_neutron_fluence assembly.burnup_fima_fraction assembly.irradiation_time external.surface_temperature assembly.cumulative_fission_gas_release assembly.cumulative_co_release assembly.internal_gas_pressure derived.average_volumetric_fission_rate derived.fission_gas_production_rate" />
     </output>
 </simulation>

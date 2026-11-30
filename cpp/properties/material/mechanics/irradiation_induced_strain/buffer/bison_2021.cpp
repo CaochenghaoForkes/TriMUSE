@@ -16,14 +16,14 @@ Bison2021BufferIrradiationInducedStrain::Bison2021BufferIrradiationInducedStrain
 VectorValue Bison2021BufferIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
 {
     const VectorValue previous = point.previous_value ? std::get<VectorValue>(*point.previous_value) : VectorValue{initial_value_, initial_value_};
-    const auto& previous_fluence = point.previous_values.at("derived.fast_neutron_fluence");
+    const auto& previous_fluence = point.previous_values.at("assembly.fast_neutron_fluence");
     if (!previous_fluence)
     {
         return previous; // 初始化只填写初始线应变，不补算已有注量对应的历史
     }
     const double temperature = 0.5 * (point.scalar("temperature") + std::get<double>(*point.previous_values.at("temperature"))) - 273.15; // 步中平均温度，K -> °C
     const double density = 0.5 * (point.scalar("material.general.mass_density") + std::get<double>(*point.previous_values.at("material.general.mass_density"))) / 1000.0; // 步中平均密度，kg/m³ -> g/cm³
-    const double fluence = point.scalar("derived.fast_neutron_fluence") / 1e25;
+    const double fluence = point.scalar("assembly.fast_neutron_fluence") / 1e25;
     const double old_fluence = std::get<double>(*previous_fluence) / 1e25; // E > 0.18 MeV 的归一化快中子注量
     static const std::vector<double> temperatures{600.0, 1032.0, 1350.0};
     static const std::array<std::vector<double>, 4> coefficients{{{-1.24080, -1.52390, -1.42840}, {0.00175, 0.13048, -0.19563}, {0.08533, 0.06299, 0.18991}, {-0.01253, -0.01072, -0.02591}}}; // BISON 2021 表 3，百分应变多项式系数

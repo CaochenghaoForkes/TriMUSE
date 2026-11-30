@@ -12,7 +12,7 @@ void BaconAnisotropyFactorModelManager::register_models()
 {
     registry_.register_model<ConstantBaconAnisotropyFactor>("common.constant");
     registry_.register_model<TimeSeriesBaconAnisotropyFactor>("common.time_series", {"external.time"});
-    registry_.register_model<Bison2021BaconAnisotropyFactor>("pyc.bison_2021", {"material.general.initial_bacon_anisotropy_factor", "derived.fast_neutron_fluence"});
+    registry_.register_model<Bison2021BaconAnisotropyFactor>("pyc.bison_2021", {"material.general.initial_bacon_anisotropy_factor", "assembly.fast_neutron_fluence"});
 }
 
 void BaconAnisotropyFactorModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

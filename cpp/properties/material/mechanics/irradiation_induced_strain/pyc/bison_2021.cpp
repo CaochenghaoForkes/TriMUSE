@@ -15,7 +15,7 @@ Bison2021PycIrradiationInducedStrain::Bison2021PycIrradiationInducedStrain(const
 VectorValue Bison2021PycIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
 {
     VectorValue strain = point.previous_value ? std::get<VectorValue>(*point.previous_value) : VectorValue{initial_value_, initial_value_};
-    const auto& previous_fluence = point.previous_values.at("derived.fast_neutron_fluence");
+    const auto& previous_fluence = point.previous_values.at("assembly.fast_neutron_fluence");
     if (!previous_fluence)
     {
         return strain; // 初始化只填写初始线应变，不补算已有注量对应的历史
@@ -23,7 +23,7 @@ VectorValue Bison2021PycIrradiationInducedStrain::evaluate(const PropertiesState
     const double temperature = 0.5 * (point.scalar("temperature") + std::get<double>(*point.previous_values.at("temperature"))) - 273.15; // 步中温度，K -> °C
     const double density = 0.5 * (point.scalar("material.general.mass_density") + std::get<double>(*point.previous_values.at("material.general.mass_density"))) / 1000.0; // 步中密度，kg/m³ -> g/cm³
     const double baf = 0.5 * (point.scalar("material.general.bacon_anisotropy_factor") + std::get<double>(*point.previous_values.at("material.general.bacon_anisotropy_factor"))); // 步中当前 BAF
-    const double fluence = point.scalar("derived.fast_neutron_fluence") / 1e25;
+    const double fluence = point.scalar("assembly.fast_neutron_fluence") / 1e25;
     const double old_fluence = std::get<double>(*previous_fluence) / 1e25;
     static const std::vector<double> temperatures{600.0, 1032.0, 1350.0};
     static const std::vector<std::vector<double>> baf_nodes{{1.0, 1.0212, 1.0488, 1.0769, 1.1746, 1.2787}, {1.0, 1.0303, 1.0769, 1.1250, 1.2258, 1.3333}};

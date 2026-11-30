@@ -28,6 +28,6 @@
     <output>
         <write_interval value="0.01" unit="[s]" />
         <domain_properties value="temperature radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_average" />
-        <scalar_properties value="derived.fast_neutron_fluence assembly.internal_gas_pressure external.surface_temperature" />
+        <scalar_properties value="assembly.fast_neutron_fluence assembly.internal_gas_pressure external.surface_temperature" />
     </output>
 </simulation>

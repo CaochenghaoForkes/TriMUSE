@@ -14,12 +14,12 @@ Crp6Case7PycIrradiationInducedStrain::Crp6Case7PycIrradiationInducedStrain(const
 VectorValue Crp6Case7PycIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
 {
     VectorValue strain = point.previous_value ? std::get<VectorValue>(*point.previous_value) : VectorValue{initial_value_, initial_value_};
-    const auto& previous_fluence = point.previous_values.at("derived.fast_neutron_fluence");
+    const auto& previous_fluence = point.previous_values.at("assembly.fast_neutron_fluence");
     if (!previous_fluence)
     {
         return strain; // 初始化只填写初始线应变，不补算已有注量对应的历史
     }
-    const double fluence = point.scalar("derived.fast_neutron_fluence") / 1e25;
+    const double fluence = point.scalar("assembly.fast_neutron_fluence") / 1e25;
     const double old_fluence = std::get<double>(*previous_fluence) / 1e25;
     static constexpr double coefficients[2][4] = {{-2.12522e-2, 1.83715e-2, -5.05553e-3, 7.27026e-4}, {-1.79113e-2, -3.42182e-3, 5.03465e-3, -8.88086e-4}}; // 表 9.8 关联式 (b)，Case 7、BAF=1.06，径向/切向线应变对归一化注量的变化率
     for (int direction = 0; direction < 2; ++direction)

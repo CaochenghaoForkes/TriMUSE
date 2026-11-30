@@ -32,7 +32,7 @@ def run_case(size: float, postprocess_only: bool) -> Path:
 
 def read_results(directory: Path) -> tuple[list[float], dict, dict]:
     scalar = directory / "scalar_properties"
-    with (scalar / "derived.fast_neutron_fluence.csv").open(encoding="utf-8", newline="") as stream:
+    with (scalar / "assembly.fast_neutron_fluence.csv").open(encoding="utf-8", newline="") as stream:
         fluence_rows = list(csv.DictReader(stream))
     fluence = [float(row["global"]) / 1e25 for row in fluence_rows]
     samples = {}

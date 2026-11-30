@@ -33,7 +33,7 @@ def examine(output_directory: str | Path) -> Path:
         with (scalar_directory / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
             return list(csv.DictReader(stream))
 
-    burnup_rows = read_rows("derived.burnup_fima_fraction")
+    burnup_rows = read_rows("assembly.burnup_fima_fraction")
     burnup = [float(row["kernel"]) * 100.0 for row in burnup_rows]
     pressure = [float(row["buffer"]) / 1e6 for row in read_rows("assembly.internal_gas_pressure")]
     data = {name: read_rows(f"{name}.interface_average") for name in ("tangential_stress_1", "tangential_stress_2")}

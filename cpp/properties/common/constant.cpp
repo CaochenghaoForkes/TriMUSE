@@ -11,6 +11,11 @@ ConstantModel::ConstantModel(const ModelParameterMap& parameters, const std::str
 
 ConstantModel::ConstantModel(const ModelParameterValue& value, const std::string& value_type)
 {
+    if (value_type == "string_array")
+    {
+        constant_value_ = std::get<std::vector<std::string>>(value);
+        return;
+    }
     // 如果 value 本就是 vector 就不需要变, 如果是 double 则改成 [value] 方便后面按标量、向量或张量处理
     const VectorValue values = std::holds_alternative<double>(value) ? VectorValue{std::get<double>(value)} : std::get<VectorValue>(value);
     if (value_type == "scalar") // constant_value_ 整理成标量的形式

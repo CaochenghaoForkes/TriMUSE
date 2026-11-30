@@ -14,7 +14,7 @@ void FissionGasDiffusionCoefModelManager::register_models()
     registry_.register_model<ConstantFissionGasDiffusionCoef>("common.constant");
     registry_.register_model<TimeSeriesFissionGasDiffusionCoef>("common.time_series", {"external.time"});
     registry_.register_model<ArrheniusFissionGasDiffusionCoef>("common.arrhenius", {"temperature"});
-    registry_.register_model<Bison2021FissionGasDiffusionCoef>("kernel.bison_2021", {"temperature", "derived.burnup_fima_fraction", "derived.average_volumetric_fission_rate", "derived.irradiation_time"});
+    registry_.register_model<Bison2021FissionGasDiffusionCoef>("kernel.bison_2021", {"temperature", "assembly.burnup_fima_fraction", "derived.average_volumetric_fission_rate", "assembly.irradiation_time"});
 }
 
 void FissionGasDiffusionCoefModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

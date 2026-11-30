@@ -25,8 +25,6 @@ const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_r
     {"precomputed.nuclide_symbol", PropertyType::Precomputed, PropertyScope::Global, "[none]"}, // 元素符号, 如 Cs
     {"precomputed.half_life", PropertyType::Precomputed, PropertyScope::Global, "[s]"}, // s, 核素半衰期
     {"precomputed.decay_constant", PropertyType::Precomputed, PropertyScope::Global, "[1]/[s]"}, // s^-1，ln(2)/half_life
-    {"precomputed.initial_nuclide_symbols", PropertyType::Precomputed, PropertyScope::Region, "[none]"}, // 区域初始核素符号数组，顺序与质量份额对应
-    {"precomputed.initial_nuclide_mass_fractions", PropertyType::Precomputed, PropertyScope::Region, "[1]"}, // 区域完整初始组成的核素质量份额数组
     {"external.time", PropertyType::External, PropertyScope::Global, "[s]"},
     {"external.time_step", PropertyType::External, PropertyScope::Global, "[s]"}, // s, 本次推进的时间增量
     {"external.environment_temperature", PropertyType::External, PropertyScope::Zone, "[K]"},
@@ -42,7 +40,6 @@ const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_r
     {"external.energy_per_fission", PropertyType::External, PropertyScope::Global, "[J]"}, // J，每次裂变的释热能量
     {"external.nuclide_birth_rate", PropertyType::External, PropertyScope::Global, "[mol]/[s]"}, // mol/s, 全局核素产生率
     {"external.fast_neutron_flux", PropertyType::External, PropertyScope::Global, "[1]/[m]^2[s]"}, // 1/(m²·s), 全局快中子通量
-    {"external.initial_heavy_metal_inventory", PropertyType::External, PropertyScope::Region, "[mol]"}, // mol，区域初始重金属物质的量
     {"external.uranium_fraction", PropertyType::External, PropertyScope::Region, "[1]"}, // 各区域占全局产生率的份额
     {"von_mises_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，von Mises 等效应力
     {"max_principal_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，第一主应力
@@ -50,19 +47,16 @@ const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_r
     {"tangential_stress_1", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第一切向应力
     {"tangential_stress_2", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第二切向应力
     {"derived.region_volume", PropertyType::Derived, PropertyScope::Region, "[m]^3"}, // m³，当前区域体积
-    {"derived.heat_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[W]/[m]^2[K]"},
-    {"derived.mass_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[m]/[s]"}, // m/s
     {"derived.average_volumetric_fission_rate", PropertyType::Derived, PropertyScope::Region, "[1]/[m]^3[s]"}, // 1/(m³·s)，区域平均体积裂变率
     {"derived.fission_gas_production_rate", PropertyType::Derived, PropertyScope::Region, "[mol]/[s]"}, // mol/s，区域裂变气体总产生率
-    {"derived.burnup_fima_fraction", PropertyType::Derived, PropertyScope::Region, "[1]"}, // 0～1 的 FIMA 份额
     {"derived.volumetric_power", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[W]/[m]^3"},
     {"derived.volumetric_nuclide_birth_rate", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[mol]/[m]^3[s]"}, // mol/(m³·s)
-    {"derived.irradiation_time", PropertyType::Derived, PropertyScope::Global, "[s]"}, // s，累计辐照时间
-    {"derived.fast_neutron_fluence", PropertyType::Derived, PropertyScope::Global, "[1]/[m]^2"}, // 1/m², 累积快中子注量
+    {"material.general.initial_nuclide_symbols", PropertyType::Material, PropertyScope::Region, "[none]"}, // 材料初始核素符号数组，顺序与质量份额对应
+    {"material.general.initial_nuclide_mass_fractions", PropertyType::Material, PropertyScope::Region, "[1]"}, // 材料完整初始组成的核素质量份额数组
+    {"material.general.initial_heavy_metal_inventory", PropertyType::Material, PropertyScope::Region, "[mol]"}, // mol，区域初始重金属物质的量
     {"material.general.porosity", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"},
     {"material.general.mass_density", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[kg]/[m]^3"},
     {"material.general.heavy_metal_molar_mass", PropertyType::Material, PropertyScope::Region, "[kg]/[mol]"}, // kg/mol，初始重金属平均摩尔质量，不含氧和碳
-    {"material.general.burnup", PropertyType::Material, PropertyScope::Region, "[J]/[kg]"}, // J/kgHM，单位初始重金属质量的累计释能；1 GWd/tHM = 8.64e10 J/kgHM
     {"material.general.crystallite_diameter", PropertyType::Material, PropertyScope::Region, "[m]"}, // m，各区域的微晶直径 Lc
     {"material.general.initial_bacon_anisotropy_factor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，初始 BAF
     {"material.general.bacon_anisotropy_factor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，当前 BAF
@@ -82,6 +76,12 @@ const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_r
     {"material.mechanics.irradiation_induced_strain", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计径向、切向辐照线应变 [epsilon_r, epsilon_t]
     {"material.radioactivity.fission_gas_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s，晶粒尺度裂变气体扩散系数
     {"material.radioactivity.nuclide_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s
+    {"assembly.heat_transfer_coef", PropertyType::Assembly, PropertyScope::Zone, "[W]/[m]^2[K]"},
+    {"assembly.mass_transfer_coef", PropertyType::Assembly, PropertyScope::Zone, "[m]/[s]"}, // m/s
+    {"assembly.burnup_fima_fraction", PropertyType::Assembly, PropertyScope::Region, "[1]"}, // 0～1 的 FIMA 份额
+    {"assembly.irradiation_time", PropertyType::Assembly, PropertyScope::Global, "[s]"}, // s，累计辐照时间
+    {"assembly.fast_neutron_fluence", PropertyType::Assembly, PropertyScope::Global, "[1]/[m]^2"}, // 1/m², 累积快中子注量
+    {"assembly.burnup", PropertyType::Assembly, PropertyScope::Region, "[J]/[kg]"}, // J/kgHM，单位初始重金属质量的累计释能；1 GWd/tHM = 8.64e10 J/kgHM
     {"assembly.homogenized_panama_opf", PropertyType::Assembly, PropertyScope::Region, "[none]"}, // 向量：[OPF, H, J, 辐照时长, 上一步平均温度]，基于区域体积平均温度
     {"assembly.local_panama_opf", PropertyType::Assembly, PropertyScope::DomainIntegrationPoint, "[none]"}, // 向量：[OPF, H, J, 辐照时长, 上一步温度]，UO₂ 的 PANAMA CO 模型
     {"assembly.cumulative_co_release", PropertyType::Assembly, PropertyScope::Region, "[mol]"}, // mol，累计释放到颗粒内部自由空间的 CO 量
@@ -89,7 +89,7 @@ const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_r
     {"assembly.homogenized_booth_fission_gas_release_state", PropertyType::Assembly, PropertyScope::Region, "[none]"}, // 区域均匀化状态：[累计释放量密度, 累计产生量密度, 释放份额, z₁, …, zM]
     {"assembly.cumulative_fission_gas_release", PropertyType::Assembly, PropertyScope::Region, "[mol]"}, // mol，区域内累计释放的裂变气体总量
     {"assembly.internal_gas_pressure", PropertyType::Assembly, PropertyScope::Region, "[Pa]"}, // Pa，储气区域的内部气体压力
-    {"assembly.interface_thermal_resistance", PropertyType::Assembly, PropertyScope::FaceIntegrationPoint, "[m]^2[K]/[W]"} // m²·K/W，面积分点热阻
+    {"assembly.interface_thermal_resistance", PropertyType::Assembly, PropertyScope::FaceIntegrationPoint, "[m]^2[K]/[W]"}, // m²·K/W，面积分点热阻
 };
 
 PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names, const ModelParameterMap& precomputed_parameters)
@@ -129,18 +129,15 @@ PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vecto
     PrecomputedManager::initialize_precomputed(*this, fem_system_, field_names, precomputed_parameters);
 }
 
-void PropertiesSystem::set_precomputed(const std::string& name, const ModelParameterValue& value, int region) // 写入初始化时给定的全局或区域预计算值
+void PropertiesSystem::set_precomputed(const std::string& name, const ModelParameterValue& value) // 填写全局预计算值，并保存为模型共用的构造参数
 {
     const std::string property_name = "precomputed." + name;
-    if (region == 0)
-    {
-        build_parameters_[name] = value;
-    }
+    build_parameters_[name] = value;
     PropertiesFieldData::CachedValue value_to_store = std::visit([](const auto& item) -> StateValue { return item; }, value);
-    auto& stored = region == 0 ? properties_field_data_.global_values.at(property_name) : properties_field_data_.region_values.at(property_name).at(region);
+    auto& stored = properties_field_data_.global_values.at(property_name);
     const bool changed = stored != value_to_store;
     stored = std::move(value_to_store);
-    record_update(property_name, region, changed);
+    record_update(property_name, 0, changed);
 }
 
 PropertiesSystem::PropertyInfo& PropertiesSystem::property_info(const std::string& name) // 返回该 name 对应属性的 PropertyInfo

@@ -17,12 +17,12 @@ class InputCardsExamine:
     def examine(cls, geometry_mesh: GeometryMeshCard, material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None, postprocess: PostprocessCard | None, radioactivity: RadioactivityCard | None = None, mechanics: MechanicsCard | None = None) -> None:
         """检查各已启用物理卡的几何引用, 以及后处理配置与几何维数的一致性"""
         cls.check_material_assignments(geometry_mesh, material)
-        cls.check_properties_references(geometry_mesh, properties)
+        cls.check_properties_references(geometry_mesh, material, properties)
         cls.check_bacon_anisotropy_factor_dependencies(material, properties)
         cls.check_mechanics_material_dependencies(material, properties, thermal)
         cls.check_fission_gas_diffusion_dependencies(material, properties, thermal)
         cls.check_fission_gas_release_dependencies(material, properties)
-        cls.check_co_release_dependencies(properties, thermal)
+        cls.check_co_release_dependencies(material, properties, thermal)
         cls.check_internal_gas_pressure_dependencies(material, properties, thermal)
         if mechanics is not None:
             cls.check_mechanics_sources(geometry_mesh, mechanics)
@@ -100,9 +100,9 @@ class InputCardsExamine:
             item.property_name == "material.general.bacon_anisotropy_factor" and item.model == "pyc.bison_2021"
             for mat in material.mat if mat.name in assigned for item in mat.properties
         )
-        if uses_bison and not any(item.name == "derived.fast_neutron_fluence" and item.global_ is not None
-                                  for item in properties.derived_property):
-            raise ValueError("pyc.bison_2021 BAF 模型需要全局 derived.fast_neutron_fluence")
+        if uses_bison and not any(item.name == "assembly.fast_neutron_fluence" and item.global_ is not None
+                                  for item in properties.assembly_property):
+            raise ValueError("pyc.bison_2021 BAF 模型需要全局 assembly.fast_neutron_fluence")
 
     @staticmethod
     def check_mechanics_material_dependencies(material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None) -> None:
@@ -112,10 +112,10 @@ class InputCardsExamine:
                     for name in MaterialCardExamine.BISON_MODELS.get(item.property_name, {}).get(item.model, ())}
         if "temperature" in required and thermal is None:
             raise ValueError("BISON 力学物性模型依赖温度场，必须提供 thermal 输入卡")
-        if "derived.fast_neutron_fluence" in required and not any(
-            item.name == "derived.fast_neutron_fluence" and item.global_ is not None for item in properties.derived_property
+        if "assembly.fast_neutron_fluence" in required and not any(
+            item.name == "assembly.fast_neutron_fluence" and item.global_ is not None for item in properties.assembly_property
         ):
-            raise ValueError("BISON 力学物性模型需要全局 derived.fast_neutron_fluence")
+            raise ValueError("BISON 力学物性模型需要全局 assembly.fast_neutron_fluence")
         if "external.fast_neutron_flux" in required and not any(
             item.name == "external.fast_neutron_flux" and item.global_ is not None for item in properties.external_property
         ):
@@ -152,10 +152,11 @@ class InputCardsExamine:
                     raise ValueError(f"储气区域 {gas_region}: 需要正孔隙体积，请配置 material.general.porosity")
 
     @staticmethod
-    def check_co_release_dependencies(properties: PropertiesCard, thermal: ThermalCard | None) -> None:
+    def check_co_release_dependencies(material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None) -> None:
         """累计 CO 释放量依赖温度、初始重金属盘存和区域 FIMA"""
-        inventory_regions = {region.name for item in properties.external_property if item.name == "external.initial_heavy_metal_inventory" for region in item.region}
-        burnup_regions = {region.name for item in properties.derived_property if item.name == "derived.burnup_fima_fraction" for region in item.region}
+        inventory_materials = {mat.name for mat in material.mat if any(item.property_name == "material.general.initial_heavy_metal_inventory" for item in mat.properties)}
+        inventory_regions = {region.name for region in material.assign.region if region.mat in inventory_materials}
+        burnup_regions = {region.name for item in properties.assembly_property if item.name == "assembly.burnup_fima_fraction" for region in item.region}
         for item in properties.assembly_property:
             if item.name != "assembly.cumulative_co_release":
                 continue
@@ -163,9 +164,9 @@ class InputCardsExamine:
                 raise ValueError("累计 CO 释放量的 PANAMA 模型需要 temperature 场和 thermal 输入卡")
             for region in item.region:
                 if region.name not in inventory_regions:
-                    raise ValueError(f"区域 {region.name}: 累计 CO 释放量缺少 external.initial_heavy_metal_inventory")
+                    raise ValueError(f"区域 {region.name}: 累计 CO 释放量缺少 material.general.initial_heavy_metal_inventory")
                 if region.name not in burnup_regions:
-                    raise ValueError(f"区域 {region.name}: 累计 CO 释放量缺少 derived.burnup_fima_fraction")
+                    raise ValueError(f"区域 {region.name}: 累计 CO 释放量缺少 assembly.burnup_fima_fraction")
 
     @staticmethod
     def check_fission_gas_release_dependencies(material: MaterialCard, properties: PropertiesCard) -> None:
@@ -188,7 +189,7 @@ class InputCardsExamine:
     def check_fission_gas_diffusion_dependencies(material: MaterialCard, properties: PropertiesCard, thermal: ThermalCard | None) -> None:
         """检查裂变气体扩散系数所需的温度、区域燃耗与裂变率、全局辐照时间"""
         materials = {item.name: item for item in material.mat}
-        derived = {item.name: item for item in properties.derived_property}
+        configured = {item.name: item for item in properties.derived_property + properties.assembly_property}
         for assignment in material.assign.region:
             for item in materials[assignment.mat].properties:
                 if item.property_name != "material.radioactivity.fission_gas_diffusion_coef":
@@ -197,11 +198,11 @@ class InputCardsExamine:
                     raise ValueError(f"区域 {assignment.name}: 裂变气体扩散模型需要 temperature 场和 thermal 输入卡")
                 if item.model != "kernel.bison_2021":
                     continue
-                for name in ("derived.burnup_fima_fraction", "derived.average_volumetric_fission_rate"):
-                    if name not in derived or assignment.name not in {region.name for region in derived[name].region}:
+                for name in ("assembly.burnup_fima_fraction", "derived.average_volumetric_fission_rate"):
+                    if name not in configured or assignment.name not in {region.name for region in configured[name].region}:
                         raise ValueError(f"区域 {assignment.name}: kernel.bison_2021 缺少 {name}")
-                if "derived.irradiation_time" not in derived or derived["derived.irradiation_time"].global_ is None:
-                    raise ValueError("kernel.bison_2021 裂变气体扩散模型需要全局 derived.irradiation_time")
+                if "assembly.irradiation_time" not in configured or configured["assembly.irradiation_time"].global_ is None:
+                    raise ValueError("kernel.bison_2021 裂变气体扩散模型需要全局 assembly.irradiation_time")
 
     @staticmethod
     def check_radioactivity_dependencies(material: MaterialCard, properties: PropertiesCard, radioactivity: RadioactivityCard, thermal: ThermalCard | None) -> None:
@@ -214,8 +215,8 @@ class InputCardsExamine:
             if thermal is None and (diffusion.model == "common.arrhenius" or diffusion.model in MaterialCardExamine.TECDOC978_MODELS):
                 raise ValueError(f"区域 {assignment.name}: {diffusion.model} 依赖温度场, 必须提供 thermal 输入卡")
             if diffusion.model == "sic.tecdoc978_frg" and not any(
-                item.name == "derived.fast_neutron_fluence" and item.global_ is not None
-                for item in properties.derived_property
+                item.name == "assembly.fast_neutron_fluence" and item.global_ is not None
+                for item in properties.assembly_property
             ):
                 raise ValueError(f"区域 {assignment.name}: sic.tecdoc978_frg 缺少全局 fast_neutron_fluence")
 
@@ -249,7 +250,7 @@ class InputCardsExamine:
         return {zone.name for zone in zones.zone} | {zones.residual_zone}
 
     @staticmethod
-    def check_properties_references(geometry_mesh: GeometryMeshCard, properties: PropertiesCard) -> None:
+    def check_properties_references(geometry_mesh: GeometryMeshCard, material: MaterialCard, properties: PropertiesCard) -> None:
         """核对属性区域及当前体积功率模型对外部功率的依赖"""
         geometry = getattr(geometry_mesh.geometry, geometry_mesh.geometry.source)
         region_names = {region.name for region in geometry.regions.region}
@@ -265,13 +266,21 @@ class InputCardsExamine:
                     if geometry_mesh.model.dimension != dimension:
                         raise ValueError(f"{location}: 局部界面属性角度参数与 2D/3D 几何维数不一致")
         fission_rate_regions = {region.name for property_config in properties.derived_property if property_config.name == "derived.average_volumetric_fission_rate" for region in property_config.region}
-        inventory_regions = {region.name for property_config in properties.external_property if property_config.name == "external.initial_heavy_metal_inventory" for region in property_config.region}
+        inventory_materials = {mat.name for mat in material.mat if any(item.property_name == "material.general.initial_heavy_metal_inventory" for item in mat.properties)}
+        inventory_regions = {region.name for region in material.assign.region if region.mat in inventory_materials}
         volume_regions = {region.name for property_config in properties.derived_property if property_config.name == "derived.region_volume" for region in property_config.region}
         power_regions = {region.name for property_config in properties.external_property if property_config.name == "external.power" for region in property_config.region}
         energy_per_fission = next((item for item in properties.external_property if item.name == "external.energy_per_fission"), None)
         birth_rate = next((item for item in properties.external_property if item.name == "external.nuclide_birth_rate"), None)
         fast_neutron_flux = next((item for item in properties.external_property if item.name == "external.fast_neutron_flux"), None)
         fraction_regions = {region.name for item in properties.external_property if item.name == "external.uranium_fraction" for region in item.region}
+        materials = {mat.name: mat for mat in material.mat}
+        assignments = {region.name: region.mat for region in material.assign.region}
+        fima_regions = {region.name for item in properties.assembly_property if item.name == "assembly.burnup_fima_fraction" for region in item.region}
+        burnup_regions = {region.name for item in properties.assembly_property if item.name == "assembly.burnup" for region in item.region}
+        for region, material_name in assignments.items():
+            if any(item.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling") for item in materials[material_name].properties) and region not in burnup_regions:
+                raise ValueError(f"区域 {region}: 裂变肿胀缺少 assembly.burnup")
         for property_config in properties.external_property + properties.derived_property + properties.assembly_property:
             configured_regions = {region.name for region in property_config.region}
             unknown = configured_regions - region_names
@@ -299,7 +308,15 @@ class InputCardsExamine:
                 missing = bison_regions - volume_regions
                 if missing:
                     raise ValueError(f"裂变气体产生率区域缺少 region_volume: {', '.join(sorted(missing))}")
-            if property_config.name == "derived.burnup_fima_fraction":
+            if property_config.name == "assembly.burnup":
+                for region in property_config.region:
+                    if region.model != "common.from_fima":
+                        continue
+                    if region.name not in fima_regions or energy_per_fission is None or energy_per_fission.global_ is None:
+                        raise ValueError(f"区域 {region.name}: 燃耗换算需要 FIMA 和全局单次裂变释能")
+                    if not any(item.property_name == "material.general.heavy_metal_molar_mass" for item in materials[assignments[region.name]].properties):
+                        raise ValueError(f"区域 {region.name}: 燃耗换算缺少 material.general.heavy_metal_molar_mass")
+            if property_config.name == "assembly.burnup_fima_fraction":
                 accumulated_regions = {region.name for region in property_config.region if region.model == "common.accumulate_from_fission_rate"}
                 missing = accumulated_regions - fission_rate_regions
                 if missing:
@@ -326,7 +343,7 @@ class InputCardsExamine:
                 missing = uniform_regions - fraction_regions
                 if missing:
                     raise ValueError(f"体积核素产生率区域缺少 uranium_fraction: {', '.join(sorted(missing))}")
-            if (property_config.name in ("derived.fast_neutron_fluence", "derived.irradiation_time")
+            if (property_config.name in ("assembly.fast_neutron_fluence", "assembly.irradiation_time")
                     and property_config.global_.model == "common.accumulate_from_fast_neutron_flux"
                     and (fast_neutron_flux is None or fast_neutron_flux.global_ is None)):
                 raise ValueError("accumulate_from_fast_neutron_flux 缺少全局 fast_neutron_flux")

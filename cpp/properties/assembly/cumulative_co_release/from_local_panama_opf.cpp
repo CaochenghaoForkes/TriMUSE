@@ -20,7 +20,7 @@ double FromLocalPanamaOpf::evaluate(const PropertiesStatePoint& point) const
         volume += weight;
     }
     const double opf = integral / volume; // 初始重金属在区域内均匀分布，使用 OPF 的体积平均值
-    return point.scalar("external.initial_heavy_metal_inventory") * point.scalar("derived.burnup_fima_fraction") * opf; // mol，进入颗粒内部自由空间的 CO 累计量
+    return point.scalar("material.general.initial_heavy_metal_inventory") * point.scalar("assembly.burnup_fima_fraction") * opf; // mol，进入颗粒内部自由空间的 CO 累计量
 }
 
 }

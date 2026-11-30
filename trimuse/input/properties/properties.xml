@@ -2,24 +2,11 @@
 <!-- 按 global、材料 region 或外表面 zone 配置属性；zone 名称来自 geometry_mesh 的 zones -->
 <!-- XML 的属性 name 保留短名; 程序内组成 external.xxx / derived.xxx。属性模型统一使用 common.xxx。 -->
 <properties>
-    <!-- 两个区域预计算属性按下标对应，质量份额针对完整材料组成；不选择模型，以下份额仅为格式示例 -->
-    <precomputed_property name="initial_nuclide_symbols">
-        <region name="[str]" value="U235 U238 O16"/>
-    </precomputed_property>
-    <precomputed_property name="initial_nuclide_mass_fractions">
-        <region name="[str]" value="0.15 0.73 0.12"/>
-    </precomputed_property>
     <!-- 单次裂变释热能量，200 MeV 约为 3.20435e-11 J，仅支持 common.constant -->
     <external_property name="energy_per_fission">
         <global model="common.constant">
             <parameter name="constant_value" value="3.20435e-11" unit="[J]" si_unit="[J]"/>
         </global>
-    </external_property>
-    <!-- 各区域的初始重金属物质的量，固定不随燃耗减少，仅支持 common.constant -->
-    <external_property name="initial_heavy_metal_inventory">
-        <region name="[str]" model="common.constant">
-            <parameter name="constant_value" value="[float]" unit="[mol]" si_unit="[mol]"/>
-        </region>
     </external_property>
     <external_property name="power">
         <region name="[str]" model="common.time_series">
@@ -96,7 +83,7 @@
         <region name="[str]" model="common.undeformed"/>
     </derived_property>
     <!-- burnup_fima_fraction 使用 0 到 1 的 FIMA 份额, 例如 0.2 表示 20% FIMA -->
-    <derived_property name="burnup_fima_fraction">
+    <assembly_property name="burnup_fima_fraction">
         <!-- 按区域平均体积裂变率、当前体积和初始重金属盘存累积 FIMA，initial_value 为初始份额 -->
         <region name="[str]" model="common.accumulate_from_fission_rate">
             <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
@@ -110,7 +97,7 @@
             <parameter name="values" value="[float] [float]" unit="[1]" si_unit="[1]"/>
         </region>
         -->
-    </derived_property>
+    </assembly_property>
     <derived_property name="average_volumetric_fission_rate">
         <!-- 区域总裂变释热功率 / 当前区域体积 / 全局单次裂变释热能量 -->
         <region name="[str]" model="common.from_power"/>
@@ -151,7 +138,7 @@
         </region>
         -->
     </derived_property>
-    <derived_property name="heat_transfer_coef">
+    <assembly_property name="heat_transfer_coef">
         <zone name="[str]" model="common.constant">
             <parameter name="constant_value" value="[float]" unit="[str]" si_unit="[W]/[m]^2[K]"/>
         </zone>
@@ -161,7 +148,7 @@
             <parameter name="values" value="[float] [float]" unit="[W]/[m]^2[K]" si_unit="[W]/[m]^2[K]"/>
         </zone>
         -->
-    </derived_property>
+    </assembly_property>
     <external_property name="fast_neutron_flux">
         <global model="common.constant">
             <parameter name="constant_value" value="[float]" unit="[1]/[m]^2[s]" si_unit="[1]/[m]^2[s]"/>
@@ -173,13 +160,13 @@
         </global>
         -->
     </external_property>
-    <derived_property name="irradiation_time">
+    <assembly_property name="irradiation_time">
         <!-- 通量大于零时累积；若需无条件累积，将 model 改为 common.accumulate -->
         <global model="common.accumulate_from_fast_neutron_flux">
             <parameter name="initial_value" value="0" unit="[s]" si_unit="[s]"/>
         </global>
-    </derived_property>
-    <derived_property name="fast_neutron_fluence">
+    </assembly_property>
+    <assembly_property name="fast_neutron_fluence">
         <!-- 从 initial_value 开始按时间步累加当前时刻的快中子通量，单位 1/m² -->
         <global model="common.accumulate_from_fast_neutron_flux">
             <parameter name="initial_value" value="0" unit="[1]/[m]^2" si_unit="[1]/[m]^2"/>
@@ -193,7 +180,7 @@
             <parameter name="values" value="[float] [float]" unit="[1]/[m]^2" si_unit="[1]/[m]^2"/>
         </global>
         -->
-    </derived_property>
+    </assembly_property>
     <external_property name="nuclide_birth_rate">
         <global model="common.constant">
             <parameter name="constant_value" value="[float]" unit="[mol]/[s]" si_unit="[mol]/[s]"/>
@@ -232,7 +219,7 @@
          mass_transfer_coef 为 Robin 传质系数；表面浓度单位 mol/m³。
          constant 只需 constant_value；time_series 只需 times 和 values。
          时间表在点间线性插值，超出表格范围取最近端点值。 -->
-    <derived_property name="mass_transfer_coef">
+    <assembly_property name="mass_transfer_coef">
         <zone name="[str]" model="common.constant">
             <parameter name="constant_value" value="[float]" unit="[m]/[s]" si_unit="[m]/[s]"/>
         </zone>
@@ -242,7 +229,7 @@
             <parameter name="values" value="[float] [float]" unit="[m]/[s]" si_unit="[m]/[s]"/>
         </zone>
         -->
-    </derived_property>
+    </assembly_property>
     <derived_property name="volumetric_nuclide_birth_rate">
         <!-- 此模型无构造参数：全局 nuclide_birth_rate × 本区域 uranium_fraction / region_volume -->
         <region name="[str]" model="common.uniform_from_birth_rate"/>
@@ -372,4 +359,18 @@
         </region>
     </assembly_property>
     -->
+    <!-- 累计燃耗，内部单位 J/kgHM；1 GWd/tHM = 8.64e10 J/kgHM
+         common.from_fima 依赖 assembly.burnup_fima_fraction、external.energy_per_fission、material.general.heavy_metal_molar_mass -->
+    <assembly_property name="burnup">
+        <region name="[str]" model="common.from_fima"/>
+        <!-- 也可用 common.constant 或 common.time_series 替换上面的 region
+        <region name="[str]" model="common.constant">
+            <parameter name="constant_value" value="[float]" unit="[J]/[kg]" si_unit="[J]/[kg]"/>
+        </region>
+        <region name="[str]" model="common.time_series">
+            <parameter name="times" value="[float] [float]" unit="[s]" si_unit="[s]"/>
+            <parameter name="values" value="[float] [float]" unit="[J]/[kg]" si_unit="[J]/[kg]"/>
+        </region>
+        -->
+    </assembly_property>
 </properties>

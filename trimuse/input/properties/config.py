@@ -43,17 +43,6 @@ class PropertiesCard:
         global_: PropertiesCard.Global | None = None
         interface: list[PropertiesCard.Interface] = field(default_factory=list)
 
-    @dataclass
-    class PrecomputedRegion:
-        name: str
-        value: list[str] | list[float]
-
-    @dataclass
-    class PrecomputedProperty:
-        name: str
-        region: list[PropertiesCard.PrecomputedRegion] = field(default_factory=list)
-
-    precomputed_property: list[PrecomputedProperty] = field(default_factory=list)
     external_property: list[Property] = field(default_factory=list)
     derived_property: list[Property] = field(default_factory=list)
     assembly_property: list[Property] = field(default_factory=list)
@@ -67,21 +56,10 @@ class PropertiesCardLoader:
             print(f"属性模板输入卡已生成: {template_path}")
             sys.exit()
         root = XmlUtils.get_root(path, "properties")
-        precomputed_property = [cls.read_precomputed_property(element) for element in XmlUtils.read_children(root, "precomputed_property")]
         external_property = [cls.read_property(element) for element in XmlUtils.read_children(root, "external_property")]
         derived_property = [cls.read_property(element) for element in XmlUtils.read_children(root, "derived_property")]
         assembly_property = [cls.read_property(element) for element in XmlUtils.read_children(root, "assembly_property")]
-        return PropertiesCard(precomputed_property=precomputed_property, external_property=external_property, derived_property=derived_property, assembly_property=assembly_property)
-
-    @staticmethod
-    def read_precomputed_property(element: ET.Element) -> PropertiesCard.PrecomputedProperty:
-        name = "precomputed." + XmlUtils.read_attribute(element, "name", required=True)
-        convert = {"precomputed.initial_nuclide_symbols": str, "precomputed.initial_nuclide_mass_fractions": float}[name]
-        regions = []
-        for region in XmlUtils.read_children(element, "region"):
-            values = [convert(value) for value in XmlUtils.read_attribute(region, "value", required=True).split()]
-            regions.append(PropertiesCard.PrecomputedRegion(XmlUtils.read_attribute(region, "name", required=True), values))
-        return PropertiesCard.PrecomputedProperty(name, regions)
+        return PropertiesCard(external_property=external_property, derived_property=derived_property, assembly_property=assembly_property)
 
     @classmethod
     def read_property(cls, element: ET.Element) -> PropertiesCard.Property:

@@ -12,7 +12,7 @@ VectorValue Bison2021BufferYoungModulus::evaluate(const PropertiesStatePoint& st
 {
     const double temperature_celsius = state_point.scalar("temperature") - 273.15;
     const double density = state_point.scalar("material.general.mass_density");
-    const double fluence = state_point.scalar("derived.fast_neutron_fluence") / 1e25;
+    const double fluence = state_point.scalar("assembly.fast_neutron_fluence") / 1e25;
     const double modulus = 25.5e9 * (0.384 + 0.324e-3 * density) * (1.0 + 0.23 * fluence) * (1.0 + 1.5e-4 * (temperature_celsius - 20.0));
     return {modulus, modulus};
 }

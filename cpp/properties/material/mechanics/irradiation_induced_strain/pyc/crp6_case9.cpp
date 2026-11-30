@@ -15,12 +15,12 @@ Crp6Case9PycIrradiationInducedStrain::Crp6Case9PycIrradiationInducedStrain(const
 VectorValue Crp6Case9PycIrradiationInducedStrain::evaluate(const PropertiesStatePoint& point) const
 {
     VectorValue strain = point.previous_value ? std::get<VectorValue>(*point.previous_value) : VectorValue{initial_value_, initial_value_};
-    const auto& previous_fluence = point.previous_values.at("derived.fast_neutron_fluence");
+    const auto& previous_fluence = point.previous_values.at("assembly.fast_neutron_fluence");
     if (!previous_fluence)
     {
         return strain; // 初始化只填写初始线应变，不补算已有注量对应的历史
     }
-    const double fluence = point.scalar("derived.fast_neutron_fluence") / 1e25;
+    const double fluence = point.scalar("assembly.fast_neutron_fluence") / 1e25;
     const double old_fluence = std::get<double>(*previous_fluence) / 1e25;
     constexpr double transition = 6.08;
     const double polynomial_end = std::min(fluence, transition);

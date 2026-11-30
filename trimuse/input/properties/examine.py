@@ -12,9 +12,9 @@ class PropertiesCardExamine:
         "assembly.interface_thermal_resistance": {"common.uniform_from_constant_value", "common.local_from_constant_value"},
         "external.power": COMMON_MODELS,
         "external.energy_per_fission": {"common.constant"},
-        "derived.burnup_fima_fraction": COMMON_MODELS | {"common.accumulate_from_fission_rate"},
+        "assembly.burnup": COMMON_MODELS | {"common.from_fima"},
+        "assembly.burnup_fima_fraction": COMMON_MODELS | {"common.accumulate_from_fission_rate"},
         "external.uranium_fraction": COMMON_MODELS,
-        "external.initial_heavy_metal_inventory": {"common.constant"},
         "external.nuclide_birth_rate": COMMON_MODELS,
         "external.fast_neutron_flux": COMMON_MODELS,
         "external.environment_temperature": COMMON_MODELS,
@@ -26,15 +26,15 @@ class PropertiesCardExamine:
         "external.environment_nuclide_concentration": COMMON_MODELS,
         "external.surface_nuclide_concentration": COMMON_MODELS,
         "external.nuclide_flux": COMMON_MODELS,
-        "derived.heat_transfer_coef": COMMON_MODELS,
-        "derived.mass_transfer_coef": COMMON_MODELS,
+        "assembly.heat_transfer_coef": COMMON_MODELS,
+        "assembly.mass_transfer_coef": COMMON_MODELS,
         "derived.region_volume": {"common.undeformed"},
         "derived.fission_gas_production_rate": COMMON_MODELS | {"kernel.bison_2021"},
         "derived.average_volumetric_fission_rate": COMMON_MODELS | {"common.from_power"},
         "derived.volumetric_power": COMMON_MODELS | {"common.uniform_from_power"},
         "derived.volumetric_nuclide_birth_rate": COMMON_MODELS | {"common.uniform_from_birth_rate"},
-        "derived.irradiation_time": {"common.accumulate", "common.accumulate_from_fast_neutron_flux"},
-        "derived.fast_neutron_fluence": COMMON_MODELS | {"common.accumulate_from_fast_neutron_flux"},
+        "assembly.irradiation_time": {"common.accumulate", "common.accumulate_from_fast_neutron_flux"},
+        "assembly.fast_neutron_fluence": COMMON_MODELS | {"common.accumulate_from_fast_neutron_flux"},
     }
 
     MECHANICS_PROPERTIES = {"external.surface_traction", "external.surface_displacement", "external.surface_pressure"}
@@ -46,12 +46,12 @@ class PropertiesCardExamine:
         "external.environment_nuclide_concentration": ("external_property", "zone"),
         "external.surface_nuclide_concentration": ("external_property", "zone"),
         "external.nuclide_flux": ("external_property", "zone"),
-        "derived.mass_transfer_coef": ("derived_property", "zone"),
+        "assembly.mass_transfer_coef": ("assembly_property", "zone"),
         "derived.volumetric_nuclide_birth_rate": ("derived_property", "region"),
         "derived.average_volumetric_fission_rate": ("derived_property", "region"),
         "derived.fission_gas_production_rate": ("derived_property", "region"),
-        "derived.irradiation_time": ("derived_property", "global"),
-        "derived.fast_neutron_fluence": ("derived_property", "global"),
+        "assembly.irradiation_time": ("assembly_property", "global"),
+        "assembly.fast_neutron_fluence": ("assembly_property", "global"),
     }
 
     @classmethod
@@ -86,7 +86,7 @@ class PropertiesCardExamine:
                 raise ValueError(f"{location}: 不支持的模型 {config.model}, 可选 {', '.join(sorted(cls.MODELS[location]))}")
         if not property_config.region and not property_config.zone and property_config.global_ is None:
             raise ValueError(f"{location}: 至少需要一个 region、zone 或 global")
-        if property_config.name in ("external.environment_temperature", "external.surface_temperature", "external.heat_flux", "derived.heat_transfer_coef") and (property_config.region or property_config.global_ is not None):
+        if property_config.name in ("external.environment_temperature", "external.surface_temperature", "external.heat_flux", "assembly.heat_transfer_coef") and (property_config.region or property_config.global_ is not None):
             raise ValueError(f"{location}: 请按 zone 配置边界属性")
         region_names = [region.name for region in property_config.region]
         if len(region_names) != len(set(region_names)):
@@ -119,7 +119,7 @@ class PropertiesCardExamine:
                 if not isinstance(grain_radius, float) or not math.isfinite(grain_radius) or grain_radius <= 0:
                     raise ValueError(f"{location}.{region.name}: grain_radius 必须为有限正标量，单位为 m")
             return
-        if location == "derived.burnup_fima_fraction":
+        if location == "assembly.burnup_fima_fraction":
             if not property_config.region or property_config.zone or property_config.global_ is not None:
                 raise ValueError(f"{location}: 请按 region 配置 FIMA 份额")
             for region in property_config.region:
@@ -132,13 +132,18 @@ class PropertiesCardExamine:
                 if region.parameters:
                     raise ValueError(f"{location}.{region.name}: common.undeformed 不需要模型参数")
             return
-        if location == "external.initial_heavy_metal_inventory":
+        if location == "assembly.burnup":
             if not property_config.region or property_config.zone or property_config.global_ is not None:
-                raise ValueError(f"{location}: 请按 region 配置初始重金属盘存")
+                raise ValueError(f"{location}: 请按 region 配置燃耗")
             for region in property_config.region:
-                cls.check_time_model(region, f"{location}.{region.name}")
-                if region.parameters["constant_value"] <= 0.0:
-                    raise ValueError(f"{location}.{region.name}: 初始重金属物质的量必须为正数")
+                if region.model == "common.from_fima":
+                    if region.parameters:
+                        raise ValueError(f"{location}.{region.name}: common.from_fima 不需要构造参数")
+                else:
+                    cls.check_time_model(region, f"{location}.{region.name}")
+                    values = [region.parameters["constant_value"]] if region.model == "common.constant" else region.parameters["values"]
+                    if any(value < 0 for value in values):
+                        raise ValueError(f"{location}.{region.name}: 燃耗必须为非负值")
             return
         if location == "external.energy_per_fission":
             if property_config.global_ is None or property_config.region or property_config.zone:
@@ -161,7 +166,7 @@ class PropertiesCardExamine:
             return
         for zone in property_config.zone:
             zone_location = f"{location}.{zone.name}"
-            if (category, property_config.name) not in (("external_property", "external.environment_temperature"), ("external_property", "external.surface_temperature"), ("external_property", "external.heat_flux"), ("derived_property", "derived.heat_transfer_coef")):
+            if (category, property_config.name) not in (("external_property", "external.environment_temperature"), ("external_property", "external.surface_temperature"), ("external_property", "external.heat_flux"), ("assembly_property", "assembly.heat_transfer_coef")):
                 raise ValueError(f"{zone_location}: 当前属性不支持 zone 配置")
             cls.check_time_model(zone, zone_location)
         if property_config.global_ is not None:
@@ -249,7 +254,7 @@ class PropertiesCardExamine:
                 if config.parameters:
                     raise ValueError(f"{item_location}: uniform_from_birth_rate 不需要模型参数")
                 continue
-            if name == "derived.irradiation_time" or (name == "derived.fast_neutron_fluence" and config.model == "common.accumulate_from_fast_neutron_flux"):
+            if name == "assembly.irradiation_time" or (name == "assembly.fast_neutron_fluence" and config.model == "common.accumulate_from_fast_neutron_flux"):
                 initial_value = config.parameters.get("initial_value")
                 if set(config.parameters) != {"initial_value"} or not isinstance(initial_value, float) or not math.isfinite(initial_value) or initial_value < 0.0:
                     raise ValueError(f"{item_location}: 必须指定有限非负标量 initial_value")

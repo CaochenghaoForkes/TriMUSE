@@ -12,7 +12,7 @@ IsotropyLinearFromFluence::IsotropyLinearFromFluence(const ModelParameterMap& pa
 
 VectorValue IsotropyLinearFromFluence::evaluate(const PropertiesStatePoint& point) const
 {
-    const double strain = initial_value_ + strain_per_fluence_ * point.scalar("derived.fast_neutron_fluence");
+    const double strain = initial_value_ + strain_per_fluence_ * point.scalar("assembly.fast_neutron_fluence");
     return {strain, strain}; // 径向与切向累计线应变
 }
 

@@ -20,7 +20,7 @@ Bison2021BaconAnisotropyFactor::Bison2021BaconAnisotropyFactor(const ModelParame
 double Bison2021BaconAnisotropyFactor::evaluate(const PropertiesStatePoint& point) const
 {
     const double initial_baf = point.scalar("material.general.initial_bacon_anisotropy_factor");
-    const double fluence = point.scalar("derived.fast_neutron_fluence") / 1e25; // 表中注量以 10^25 n/m² 为单位，超过表上限时保持最后一个比值
+    const double fluence = point.scalar("assembly.fast_neutron_fluence") / 1e25; // 表中注量以 10^25 n/m² 为单位，超过表上限时保持最后一个比值
     return initial_baf * LinearInterpolator::evaluate(fluences, ratios, fluence);
 }
 

@@ -22,6 +22,6 @@
     <output>
         <write_interval value="0.1" unit="[s]" />
         <domain_properties value="radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_average interface_maximum interface_minimum"/>
-        <scalar_properties value="derived.fast_neutron_fluence" />
+        <scalar_properties value="assembly.fast_neutron_fluence" />
     </output>
 </simulation>

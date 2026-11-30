@@ -10,7 +10,7 @@ RadioactivityBoundaryManager::RadioactivityBoundaryManager(const std::vector<Rad
 {
     registry_.register_model<RadioactivityDirichletBoundary>("dirichlet", {"external.surface_nuclide_concentration"});
     registry_.register_model<RadioactivityNeumannBoundary>("neumann", {"external.nuclide_flux"});
-    registry_.register_model<RadioactivityRobinBoundary>("robin", {"derived.mass_transfer_coef", "external.environment_nuclide_concentration"});
+    registry_.register_model<RadioactivityRobinBoundary>("robin", {"assembly.mass_transfer_coef", "external.environment_nuclide_concentration"});
     for (const auto& config : configs)
     {
         const auto& entry = registry_.registration(config.model_name);

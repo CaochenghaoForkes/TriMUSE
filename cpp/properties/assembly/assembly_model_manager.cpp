@@ -12,6 +12,12 @@ AssemblyModelManager::AssemblyModelManager()
 
 void AssemblyModelManager::register_models()
 {
+    burnup_model_manager_.register_models();
+    mass_transfer_coef_model_manager_.register_models();
+    heat_transfer_coef_model_manager_.register_models();
+    irradiation_time_model_manager_.register_models();
+    fast_neutron_fluence_model_manager_.register_models();
+    burnup_fima_fraction_model_manager_.register_models();
     internal_gas_pressure_model_manager_.register_models();
     cumulative_co_release_model_manager_.register_models();
     local_panama_opf_model_manager_.register_models();
@@ -24,6 +30,36 @@ void AssemblyModelManager::register_models()
 
 void AssemblyModelManager::assign(const std::string& name, int attribute, const std::string& model_name, const ModelParameterMap& parameters)
 {
+    if (name == "assembly.burnup")
+    {
+        burnup_model_manager_.assign(attribute, model_name, parameters);
+        return;
+    }
+    if (name == "assembly.mass_transfer_coef")
+    {
+        mass_transfer_coef_model_manager_.assign(attribute, model_name, parameters);
+        return;
+    }
+    if (name == "assembly.heat_transfer_coef")
+    {
+        heat_transfer_coef_model_manager_.assign(attribute, model_name, parameters);
+        return;
+    }
+    if (name == "assembly.irradiation_time")
+    {
+        irradiation_time_model_manager_.assign(model_name, parameters);
+        return;
+    }
+    if (name == "assembly.fast_neutron_fluence")
+    {
+        fast_neutron_fluence_model_manager_.assign(model_name, parameters);
+        return;
+    }
+    if (name == "assembly.burnup_fima_fraction")
+    {
+        burnup_fima_fraction_model_manager_.assign(attribute, model_name, parameters);
+        return;
+    }
     if (name == "assembly.internal_gas_pressure")
     {
         internal_gas_pressure_model_manager_.assign(attribute, model_name, parameters);
@@ -69,6 +105,30 @@ void AssemblyModelManager::assign(const std::string& name, int attribute, const 
 
 std::optional<StateValue> AssemblyModelManager::evaluate(const std::string& name, const PropertiesStatePoint& point) const
 {
+    if (name == "assembly.burnup")
+    {
+        return burnup_model_manager_.evaluate(point);
+    }
+    if (name == "assembly.mass_transfer_coef")
+    {
+        return mass_transfer_coef_model_manager_.evaluate(point);
+    }
+    if (name == "assembly.heat_transfer_coef")
+    {
+        return heat_transfer_coef_model_manager_.evaluate(point);
+    }
+    if (name == "assembly.irradiation_time")
+    {
+        return irradiation_time_model_manager_.evaluate(point);
+    }
+    if (name == "assembly.fast_neutron_fluence")
+    {
+        return fast_neutron_fluence_model_manager_.evaluate(point);
+    }
+    if (name == "assembly.burnup_fima_fraction")
+    {
+        return burnup_fima_fraction_model_manager_.evaluate(point);
+    }
     if (name == "assembly.internal_gas_pressure")
     {
         return internal_gas_pressure_model_manager_.evaluate(point);
@@ -106,6 +166,30 @@ std::optional<StateValue> AssemblyModelManager::evaluate(const std::string& name
 
 const std::vector<RequiredState>& AssemblyModelManager::required_states(const std::string& name, const std::string& model_name) const
 {
+    if (name == "assembly.burnup")
+    {
+        return burnup_model_manager_.required_states(model_name);
+    }
+    if (name == "assembly.mass_transfer_coef")
+    {
+        return mass_transfer_coef_model_manager_.required_states(model_name);
+    }
+    if (name == "assembly.heat_transfer_coef")
+    {
+        return heat_transfer_coef_model_manager_.required_states(model_name);
+    }
+    if (name == "assembly.irradiation_time")
+    {
+        return irradiation_time_model_manager_.required_states(model_name);
+    }
+    if (name == "assembly.fast_neutron_fluence")
+    {
+        return fast_neutron_fluence_model_manager_.required_states(model_name);
+    }
+    if (name == "assembly.burnup_fima_fraction")
+    {
+        return burnup_fima_fraction_model_manager_.required_states(model_name);
+    }
     if (name == "assembly.internal_gas_pressure")
     {
         return internal_gas_pressure_model_manager_.required_states(model_name);

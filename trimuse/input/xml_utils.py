@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 from .units import Units
 
-ProblemParameters = dict[str, str | float | list[float]]
+ProblemParameters = dict[str, str | float | list[float] | list[str]]
 
 class XmlUtils:
     """无实例状态的 XML 工具集合，直接通过类名调用"""
@@ -84,22 +84,10 @@ class XmlUtils:
         return value
 
     @staticmethod
-    def read_model(element: ET.Element, *, context: str | None = None) -> dict[str, str | dict[str, float | list[float]]]:
-        """读取模型参数并换算单位, 单个数值存为标量, 空白分隔的多个数值存为列表"""
+    def read_model(element: ET.Element, *, context: str | None = None) -> dict[str, str | ProblemParameters]:
+        """读取模型名称和参数，数值按单位换算，文本数组使用 [none]"""
         model = XmlUtils.read_attribute(element, "model", required=True, context=context)
-        location = XmlUtils._location(element, context)
-        parameters = {}
-        for parameter_element in XmlUtils.read_children(element, "parameter"):
-            name = XmlUtils.read_attribute(parameter_element, "name", required=True, context=context)
-            values = XmlUtils.read_attribute(parameter_element, "value", list[float], required=True, context=context)
-            value = values[0] if len(values) == 1 else values
-            unit = XmlUtils.read_attribute(parameter_element, "unit", required=True, context=context)
-            si_unit = XmlUtils.read_attribute(parameter_element, "si_unit", required=True, context=context)
-            if name in parameters:
-                raise ValueError(f"{location}: 参数名重复: {name}")
-            parameters[name] = Units.convert(value, unit, si_unit, context=context)
-        model_config = {"model": model, "parameters": parameters}
-        return model_config
+        return {"model": model, "parameters": XmlUtils.read_parameters(element, XmlUtils._location(element, context))}
 
     @staticmethod
     def read_problem_parameters(root: ET.Element) -> ProblemParameters:
@@ -124,6 +112,9 @@ class XmlUtils:
             raw_value = XmlUtils.read_attribute(element, "value", required=True, context=location)
             unit = XmlUtils.read_attribute(element, "unit", required=True, context=location)
             si_unit = XmlUtils.read_attribute(element, "si_unit", required=True, context=location)
+            if (unit, si_unit) == ("[none]", "[none]"):
+                parameters[name] = raw_value.split()
+                continue
             try:
                 numbers = [float(part) for part in raw_value.split()]
             except ValueError:

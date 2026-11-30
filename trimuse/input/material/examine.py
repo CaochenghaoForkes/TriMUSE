@@ -36,9 +36,9 @@ class MaterialCardExamine:
         "material.mechanics.young_modulus": {
             "sic.bison_2021": ("temperature",),
             "kernel.bison_2021_uo2": ("temperature", "material.general.mass_density"),
-            "buffer.bison_2021": ("temperature", "material.general.mass_density", "derived.fast_neutron_fluence"),
+            "buffer.bison_2021": ("temperature", "material.general.mass_density", "assembly.fast_neutron_fluence"),
             "pyc.bison_2021": ("temperature", "material.general.mass_density", "material.general.initial_bacon_anisotropy_factor",
-                               "material.general.crystallite_diameter", "derived.fast_neutron_fluence"),
+                               "material.general.crystallite_diameter", "assembly.fast_neutron_fluence"),
         },
         "material.mechanics.poisson_ratio": {
             "kernel.bison_2021_uo2": ("material.general.mass_density",),
@@ -57,7 +57,9 @@ class MaterialCardExamine:
         "material.general.porosity": COMMON_MODELS | {"buffer.default", "pyc.default"},
         "material.general.mass_density": COMMON_MODELS | {"kernel.default_uo2", "buffer.default", "pyc.default", "sic.default"},
         "material.general.heavy_metal_molar_mass": {"common.constant"},
-        "material.general.burnup": COMMON_MODELS | {"common.from_fima"},
+        "material.general.initial_nuclide_symbols": {"common.constant"},
+        "material.general.initial_nuclide_mass_fractions": {"common.constant"},
+        "material.general.initial_heavy_metal_inventory": {"common.constant"},
         "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
@@ -106,10 +108,6 @@ class MaterialCardExamine:
         for property_config in mat.properties:
             cls.check_property(property_config, mat.name)
             required = cls.BISON_MODELS.get(property_config.property_name, {}).get(property_config.model, ())
-            if property_config.property_name == "material.general.burnup" and property_config.model == "common.from_fima":
-                required = ("material.general.heavy_metal_molar_mass",)
-            if property_config.property_name in ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling"):
-                required = ("material.general.burnup",)
             if property_config.property_name == "material.mechanics.fission_swelling":
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             if property_config.property_name == "material.mechanics.irradiation_creep_strain":
@@ -142,6 +140,8 @@ class MaterialCardExamine:
         allowed = MaterialCardExamine.MODELS.get(property_config.property_name, set())
         if property_config.model not in allowed:
             raise ValueError(f"{location}: 不支持的模型 {property_config.model}, 可选 {', '.join(sorted(allowed))}")
+        if property_config.property_name == "material.general.initial_nuclide_symbols":
+            return
         for value in values:
             numbers = value if isinstance(value, list) else [value]
             if not all(math.isfinite(number) for number in numbers):
@@ -150,21 +150,10 @@ class MaterialCardExamine:
             if property_config.parameters:
                 raise ValueError(f"{location}: {property_config.model} 不需要构造参数")
             return
-        if property_config.property_name == "material.general.burnup":
-            parameters = property_config.parameters
-            if property_config.model == "common.from_fima":
-                if parameters:
-                    raise ValueError(f"{location}: common.from_fima 不需要构造参数")
-            elif property_config.model == "common.constant":
-                value = parameters.get("constant_value")
-                if not isinstance(value, float) or value < 0:
-                    raise ValueError(f"{location}: constant_value 必须为非负标量，单位为 J/kgHM")
-            else:
-                times, samples = parameters.get("times"), parameters.get("values")
-                if not isinstance(times, list) or not isinstance(samples, list) or len(times) < 2 or len(times) != len(samples) or any(right <= left for left, right in zip(times, times[1:])):
-                    raise ValueError(f"{location}: times 和 values 必须为等长列表，times 至少有两个严格递增的值")
-                if any(value < 0 for value in samples):
-                    raise ValueError(f"{location}: 燃耗必须为非负值")
+        if property_config.property_name == "material.general.initial_heavy_metal_inventory":
+            value = property_config.parameters.get("constant_value")
+            if not isinstance(value, float) or value <= 0:
+                raise ValueError(f"{location}: 初始重金属物质的量必须为正标量，单位为 mol")
         elif property_config.property_name == "material.general.crystallite_diameter" and property_config.model == "common.constant":
             value = property_config.parameters.get("constant_value")
             if not isinstance(value, float) or value <= 0:

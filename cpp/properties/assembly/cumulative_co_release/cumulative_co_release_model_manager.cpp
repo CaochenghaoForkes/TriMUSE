@@ -9,8 +9,8 @@ CumulativeCoReleaseModel::~CumulativeCoReleaseModel() = default;
 
 void CumulativeCoReleaseModelManager::register_models()
 {
-    registry_.register_model<FromHomogenizedPanamaOpf>("common.from_homogenized_panama_opf", {"assembly.homogenized_panama_opf", "external.initial_heavy_metal_inventory", "derived.burnup_fima_fraction"});
-    registry_.register_model<FromLocalPanamaOpf>("common.from_local_panama_opf", {{"assembly.local_panama_opf", true}, {"precomputed.initial_domain_quadrature_weight", true}, "external.initial_heavy_metal_inventory", "derived.burnup_fima_fraction"});
+    registry_.register_model<FromHomogenizedPanamaOpf>("common.from_homogenized_panama_opf", {"assembly.homogenized_panama_opf", "material.general.initial_heavy_metal_inventory", "assembly.burnup_fima_fraction"});
+    registry_.register_model<FromLocalPanamaOpf>("common.from_local_panama_opf", {{"assembly.local_panama_opf", true}, {"precomputed.initial_domain_quadrature_weight", true}, "material.general.initial_heavy_metal_inventory", "assembly.burnup_fima_fraction"});
 }
 
 void CumulativeCoReleaseModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

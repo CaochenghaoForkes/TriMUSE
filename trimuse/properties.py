@@ -8,13 +8,14 @@ if TYPE_CHECKING:
     from .geometry.topology import MeshInfo
     from .input.xml_loader import InputCards
     from .input.material.config import MaterialCard
+    from .input.xml_utils import ProblemParameters
     from .input.properties.config import PropertiesCard
 
 class PropertyModelExpander:
     """将上层属性模型展开为实际配置的属性模型组合"""
 
     @staticmethod
-    def expand(name: str, model: str, parameters: dict[str, float | list[float]]) -> list[tuple[str, dict[str, float | list[float]]]]:
+    def expand(name: str, model: str, parameters: ProblemParameters) -> list[tuple[str, ProblemParameters]]:
         if name == "assembly.cumulative_co_release":
             return PropertyModelExpander.expand_panama_co_release(model, parameters)
         if name == "assembly.cumulative_fission_gas_release":
@@ -22,7 +23,7 @@ class PropertyModelExpander:
         return [(f"{name}.{model}", parameters)]
 
     @staticmethod
-    def expand_booth_fission_gas_release(model: str, parameters: dict[str, float | list[float]]) -> list[tuple[str, dict[str, float | list[float]]]]:
+    def expand_booth_fission_gas_release(model: str, parameters: ProblemParameters) -> list[tuple[str, ProblemParameters]]:
         """Booth 参数交给状态模型，累计释放量模型只汇总状态"""
         states = {
             "common.from_local_booth_fission_gas_release": "assembly.local_booth_fission_gas_release_state",
@@ -31,7 +32,7 @@ class PropertyModelExpander:
         return [(f"{states[model]}.common.booth", parameters), (f"assembly.cumulative_fission_gas_release.{model}", {})]
 
     @staticmethod
-    def expand_panama_co_release(model: str, parameters: dict[str, float | list[float]]) -> list[tuple[str, dict[str, float | list[float]]]]:
+    def expand_panama_co_release(model: str, parameters: ProblemParameters) -> list[tuple[str, ProblemParameters]]:
         """停堆时刻交给 OPF 模型，累计 CO 量模型负责盘存换算"""
         states = {
             "common.from_local_panama_opf": "assembly.local_panama_opf",
@@ -64,9 +65,6 @@ class PropertiesManager:
         """展开绑定模型并分配属性卡中的各类属性"""
         region_attributes = mesh_info.region_attributes
         zone_attributes = mesh_info.boundary_attributes
-        for property_config in properties.precomputed_property:
-            for region in property_config.region:
-                self.properties_system.set_precomputed(property_config.name.removeprefix("precomputed."), region.value, region_attributes[region.name])
         for configs in (properties.external_property, properties.derived_property, properties.assembly_property):
             for property_config in configs:
                 for region in property_config.region:
@@ -81,14 +79,14 @@ class PropertiesManager:
                     self.assign_property(0, property_config.name, global_config.model, global_config.parameters)
 
     @staticmethod
-    def fill_region_parameters(name: str, region: PropertiesCard.Region, region_attributes: dict[str, int]) -> dict[str, float | list[float]]:
+    def fill_region_parameters(name: str, region: PropertiesCard.Region, region_attributes: dict[str, int]) -> ProblemParameters:
         """统一处理区域属性模型需要的参数转换，保留原始输入"""
         parameters = dict(region.parameters)
         if name == "assembly.internal_gas_pressure" and region.model in {"common.ideal_gas_from_co_fission_gas_release", "common.rk_from_co_fission_gas_release"}:
             parameters["source_region"] = float(region_attributes[parameters["source_region"]])
         return parameters
 
-    def assign_property(self, attribute: int, name: str, model: str, parameters: dict[str, float | list[float]]) -> None:
+    def assign_property(self, attribute: int, name: str, model: str, parameters: ProblemParameters) -> None:
         """将上层模型及其绑定的下层模型分配给同一位置"""
         for model_name, model_parameters in PropertyModelExpander.expand(name, model, parameters):
             self.properties_system.assign(attribute, model_name, model_parameters)

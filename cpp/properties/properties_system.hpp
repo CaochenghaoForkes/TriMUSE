@@ -24,7 +24,7 @@ public:
     using FieldDataSource = std::variant<FieldView, const std::vector<double>*, const std::vector<VectorValue>*>; // 有限元场视图、标量数组或六分量数组
 
     explicit PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names = {}, const ModelParameterMap& precomputed_parameters = {}); // 初始化属性存储并填入物理卡参数及几何缓存
-    void set_precomputed(const std::string& name, const ModelParameterValue& value, int region = 0); // 填写预计算属性，region 为 0 时保存全局值和公共构造参数，否则保存指定区域的值
+    void set_precomputed(const std::string& name, const ModelParameterValue& value); // 填写全局预计算值，并以 name 作为公共构造参数键
     void assign(int attribute, const std::string& model_name, const ModelParameterMap& parameters); // 为某个属性在指定 体积域/边界域 上配置一个计算模型 并把该位置已有的“计算完成”标记清掉
     void sample_required_fields(const std::string& field_name = ""); // 采样指定求解场所属的数据，名称为空时同步全部登记数据
     const std::string& unit(const std::string& name) const; // 返回属性的计算单位，无量纲为 [1]，无统一单位为 [none]

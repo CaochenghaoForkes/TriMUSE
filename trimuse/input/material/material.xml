@@ -125,7 +125,7 @@
             <!-- BISON 2021 经验模型：用下方节点替换对应的同名物性节点，均不接收构造参数
                  UO2 的 E、nu 读取 mass_density，理论密度在模型内固定为 10960 kg/m³
                  SiC 的 E 读取温度，按 25/940/1215/1600 ℃ 对应 428/375/340/198 GPa 线性插值，表外保持端点值
-                 Buffer 的 E 读取 mass_density、全局 derived.fast_neutron_fluence 和 temperature
+                 Buffer 的 E 读取 mass_density、全局 assembly.fast_neutron_fluence 和 temperature
                  PyC 的 E 读取 mass_density、initial_bacon_anisotropy_factor、区域 crystallite_diameter、注量和温度
                  PyC 的 E 返回 [Er,Et]，必须另外指定 Grt；微晶直径输入单位为 m
                  Buffer 的热膨胀系数读取温度，PyC 的热膨胀系数读取温度和当前 bacon_anisotropy_factor
@@ -154,21 +154,21 @@
             <fission_swelling model="common.from_solid_gaseous_fp"/>
             -->
             <!-- Buffer 辐照致应变：温度、密度采用当前与上一已接受值的算术平均，按注量差累积线应变
-                 依赖 temperature、general.mass_density、derived.fast_neutron_fluence（E > 0.18 MeV）
+                 依赖 temperature、general.mass_density、assembly.fast_neutron_fluence（E > 0.18 MeV）
                  温度、密度表内线性插值，表外按端部两点线性外推；不采用高注量延拓
             <irradiation_induced_strain model="buffer.bison_2021">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
             <!-- PyC 辐照致应变：按步中温度、密度和当前 BAF 累积径向、切向线应变
-                 依赖 temperature、general.mass_density、general.bacon_anisotropy_factor、derived.fast_neutron_fluence
+                 依赖 temperature、general.mass_density、general.bacon_anisotropy_factor、assembly.fast_neutron_fluence
                  温度与 BAF 双线性插值，温度、密度可外推，BAF 表外取端点值
             <irradiation_induced_strain model="pyc.bison_2021">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
             -->
             <!-- CRP-6 Case 4d：表 9.8 关联式 (a)，对本步注量区间解析积分，返回径向、切向累计线应变
-                 仅依赖 derived.fast_neutron_fluence 及其上一已接受值，不依赖温度、密度或 BAF
+                 仅依赖 assembly.fast_neutron_fluence 及其上一已接受值，不依赖温度、密度或 BAF
             <irradiation_induced_strain model="pyc.crp6_case4d">
                 <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]"/>
             </irradiation_induced_strain>
@@ -221,21 +221,21 @@
         </mechanics>
         <!-- 不需要通用物性时可删除 general 节点 -->
         <general>
+            <!-- 材料初始组成，符号与质量份额按下标对应；份额针对完整材料，以下仅为格式示例 -->
+            <initial_nuclide_symbols model="common.constant">
+                <parameter name="constant_value" value="U235 U238 O16" unit="[none]" si_unit="[none]"/>
+            </initial_nuclide_symbols>
+            <initial_nuclide_mass_fractions model="common.constant">
+                <parameter name="constant_value" value="0.15 0.73 0.12" unit="[1]" si_unit="[1]"/>
+            </initial_nuclide_mass_fractions>
+            <!-- 初始重金属物质的量，固定不随燃耗减少，目前使用 common.constant -->
+            <initial_heavy_metal_inventory model="common.constant">
+                <parameter name="constant_value" value="[float]" unit="[mol]" si_unit="[mol]"/>
+            </initial_heavy_metal_inventory>
             <!-- 初始重金属平均摩尔质量，仅 common.constant；不含氧和碳，按核芯同位素组成填写 -->
             <heavy_metal_molar_mass model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[g]/[mol]" si_unit="[kg]/[mol]"/>
             </heavy_metal_molar_mass>
-            <!-- 累计燃耗，内部单位 J/kgHM；1 GWd/tHM = 8.64e10 J/kgHM
-                 common.from_fima 无构造参数，依赖 derived.burnup_fima_fraction、external.energy_per_fission 和本材料的 heavy_metal_molar_mass
-            <burnup model="common.from_fima"/>
-            <burnup model="common.constant">
-                <parameter name="constant_value" value="[float]" unit="[J]/[kg]" si_unit="[J]/[kg]"/>
-            </burnup>
-            <burnup model="common.time_series">
-                <parameter name="times" value="[float] [float]" unit="[s]" si_unit="[s]"/>
-                <parameter name="values" value="[float] [float]" unit="[J]/[kg]" si_unit="[J]/[kg]"/>
-            </burnup>
-            -->
             <!-- 固定孔隙率默认值，无构造参数，以无孔隙 PyC 密度 2200 kg/m³ 计算总孔隙率份额
                  buffer.default：1 - 1000/2200，约 54.5%；pyc.default：1 - 1900/2200，约 13.6%
                  按材料选择一个节点替换下面的 porosity
@@ -277,7 +277,7 @@
             <initial_bacon_anisotropy_factor model="common.constant">
                 <parameter name="constant_value" value="1.0" unit="[1]" si_unit="[1]"/>
             </initial_bacon_anisotropy_factor>
-            <!-- 根据初始 BAF 和全局 derived.fast_neutron_fluence 插值，注量单位为 1/m² -->
+            <!-- 根据初始 BAF 和全局 assembly.fast_neutron_fluence 插值，注量单位为 1/m² -->
             <bacon_anisotropy_factor model="pyc.bison_2021"/>
             <!-- 如需直接指定当前 BAF，用以下任一节点替换上面的 bacon_anisotropy_factor 节点
             <bacon_anisotropy_factor model="common.constant">

@@ -15,9 +15,9 @@
             <parameter name="constant_value" value="1e25" unit="[1]/[m]^2[s]" si_unit="[1]/[m]^2[s]" />
         </global>
     </external_property>
-    <derived_property name="fast_neutron_fluence">
+    <assembly_property name="fast_neutron_fluence">
         <global model="common.accumulate_from_fast_neutron_flux">
             <parameter name="initial_value" value="0" unit="[1]/[m]^2" si_unit="[1]/[m]^2" />
         </global>
-    </derived_property>
+    </assembly_property>
 </properties>

@@ -36,6 +36,6 @@ struct ElasticityTensorValue // 六分量弹性矩阵，顺序为 [11,22,33,23,1
 };
 
 // variant: 一个有明确候选清单、并记得当前内容类型的容器
-using StateValue = std::variant<double, VectorValue, Tensor2DValue, Tensor3DValue, ElasticityTensorValue, std::string, std::vector<std::string>>; // 单个时空点的值: 数值或预计算的文本信息
+using StateValue = std::variant<double, VectorValue, Tensor2DValue, Tensor3DValue, ElasticityTensorValue, std::string, std::vector<std::string>>; // 单个时空点的值: 数值或文本信息
 
 }
