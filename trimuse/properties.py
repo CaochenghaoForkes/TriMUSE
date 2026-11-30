@@ -64,6 +64,9 @@ class PropertiesManager:
         """展开绑定模型并分配属性卡中的各类属性"""
         region_attributes = mesh_info.region_attributes
         zone_attributes = mesh_info.boundary_attributes
+        for property_config in properties.precomputed_property:
+            for region in property_config.region:
+                self.properties_system.set_precomputed(property_config.name.removeprefix("precomputed."), region.value, region_attributes[region.name])
         for configs in (properties.external_property, properties.derived_property, properties.assembly_property):
             for property_config in configs:
                 for region in property_config.region:

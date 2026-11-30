@@ -46,15 +46,18 @@ PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vecto
     PrecomputedManager::initialize_precomputed(*this, fem_system_, field_names, precomputed_parameters);
 }
 
-void PropertiesSystem::set_precomputed(const std::string& name, const ModelParameterValue& value) // 为已声明的全局预计算属性填写值，并把它保存为所有模型共用的构造参数
+void PropertiesSystem::set_precomputed(const std::string& name, const ModelParameterValue& value, int region) // 写入初始化时给定的全局或区域预计算值
 {
     const std::string property_name = "precomputed." + name;
-    build_parameters_[name] = value;
-    PropertiesFieldData::CachedValue value_to_store = std::visit([](const auto& item) -> StateValue { return item; }, value); // 取出 value 内部实际保存的数据，将它转为属性系统使用的 StateValue，再装入 CachedValue
-    auto& stored = properties_field_data_.global_values.at(property_name); // 取得这项全局属性的存储位置，`stored` 是引用，修改它就是修改属性表
-    const bool changed = stored != value_to_store; // 在覆盖之前比较新旧值，判断是否发生变化
-    stored = std::move(value_to_store); // 将新值移动到属性表中，避免不必要的复制
-    record_update(property_name, 0, changed);
+    if (region == 0)
+    {
+        build_parameters_[name] = value;
+    }
+    PropertiesFieldData::CachedValue value_to_store = std::visit([](const auto& item) -> StateValue { return item; }, value);
+    auto& stored = region == 0 ? properties_field_data_.global_values.at(property_name) : properties_field_data_.region_values.at(property_name).at(region);
+    const bool changed = stored != value_to_store;
+    stored = std::move(value_to_store);
+    record_update(property_name, region, changed);
 }
 
 PropertiesSystem::PropertyInfo& PropertiesSystem::property_info(const std::string& name) // 返回该 name 对应属性的 PropertyInfo

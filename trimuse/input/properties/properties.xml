@@ -2,6 +2,13 @@
 <!-- 按 global、材料 region 或外表面 zone 配置属性；zone 名称来自 geometry_mesh 的 zones -->
 <!-- XML 的属性 name 保留短名; 程序内组成 external.xxx / derived.xxx。属性模型统一使用 common.xxx。 -->
 <properties>
+    <!-- 两个区域预计算属性按下标对应，质量份额针对完整材料组成；不选择模型，以下份额仅为格式示例 -->
+    <precomputed_property name="initial_nuclide_symbols">
+        <region name="[str]" value="U235 U238 O16"/>
+    </precomputed_property>
+    <precomputed_property name="initial_nuclide_mass_fractions">
+        <region name="[str]" value="0.15 0.73 0.12"/>
+    </precomputed_property>
     <!-- 单次裂变释热能量，200 MeV 约为 3.20435e-11 J，仅支持 common.constant -->
     <external_property name="energy_per_fission">
         <global model="common.constant">

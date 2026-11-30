@@ -64,7 +64,7 @@ StateValue LinearInterpolator::interpolate(const StateValue& left, const StateVa
             }
             return result;
         }
-        else if constexpr (std::is_same_v<ValueType, std::string>)
+        else if constexpr (std::is_same_v<ValueType, std::string> || std::is_same_v<ValueType, std::vector<std::string>>)
         {
             throw std::invalid_argument("文本属性不能线性插值");
         }
