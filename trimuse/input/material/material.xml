@@ -228,10 +228,13 @@
             <initial_nuclide_mass_fractions model="common.constant">
                 <parameter name="constant_value" value="0.15 0.73 0.12" unit="[1]" si_unit="[1]"/>
             </initial_nuclide_mass_fractions>
-            <!-- 初始重金属物质的量，固定不随燃耗减少，目前使用 common.constant -->
+            <!-- 初始盘存由密度、初始积分权重及完整核素组成计算，首次结果被接受后保持不变；无构造参数 -->
+            <initial_heavy_metal_inventory model="common.from_density_composition"/>
+            <!-- 也可直接指定，使用下面的常数模型替换上面的节点
             <initial_heavy_metal_inventory model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[mol]" si_unit="[mol]"/>
             </initial_heavy_metal_inventory>
+            -->
             <!-- 初始重金属平均摩尔质量，不含氧和碳；由初始核素组成与 NIST 核素质量计算，无构造参数 -->
             <heavy_metal_molar_mass model="common.from_nuclide_symbols"/>
             <!-- 也可直接指定，使用下面的常数模型替换上面的节点

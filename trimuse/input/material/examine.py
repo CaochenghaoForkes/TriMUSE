@@ -59,7 +59,7 @@ class MaterialCardExamine:
         "material.general.heavy_metal_molar_mass": {"common.constant", "common.from_nuclide_symbols"},
         "material.general.initial_nuclide_symbols": {"common.constant"},
         "material.general.initial_nuclide_mass_fractions": {"common.constant"},
-        "material.general.initial_heavy_metal_inventory": {"common.constant"},
+        "material.general.initial_heavy_metal_inventory": {"common.constant", "common.from_density_composition"},
         "material.general.crystallite_diameter": {"common.constant", "pyc.bison_2021"},
         "material.general.initial_bacon_anisotropy_factor": {"common.constant"},
         "material.general.bacon_anisotropy_factor": COMMON_MODELS | {"pyc.bison_2021"},
@@ -110,6 +110,8 @@ class MaterialCardExamine:
             required = cls.BISON_MODELS.get(property_config.property_name, {}).get(property_config.model, ())
             if property_config.property_name == "material.general.heavy_metal_molar_mass" and property_config.model == "common.from_nuclide_symbols":
                 required = ("material.general.initial_nuclide_symbols", "material.general.initial_nuclide_mass_fractions")
+            if property_config.property_name == "material.general.initial_heavy_metal_inventory" and property_config.model == "common.from_density_composition":
+                required = ("material.general.mass_density", "material.general.initial_nuclide_symbols", "material.general.initial_nuclide_mass_fractions")
             if property_config.property_name == "material.mechanics.fission_swelling":
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             if property_config.property_name == "material.mechanics.irradiation_creep_strain":
@@ -154,7 +156,7 @@ class MaterialCardExamine:
             if property_config.parameters:
                 raise ValueError(f"{location}: {property_config.model} 不需要构造参数")
             return
-        if property_config.property_name == "material.general.initial_heavy_metal_inventory":
+        if property_config.property_name == "material.general.initial_heavy_metal_inventory" and property_config.model == "common.constant":
             value = property_config.parameters.get("constant_value")
             if not isinstance(value, float) or value <= 0:
                 raise ValueError(f"{location}: 初始重金属物质的量必须为正标量，单位为 mol")
