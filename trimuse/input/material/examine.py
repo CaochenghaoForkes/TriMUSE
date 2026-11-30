@@ -56,7 +56,7 @@ class MaterialCardExamine:
     MODELS = {
         "material.general.porosity": COMMON_MODELS | {"buffer.default", "pyc.default"},
         "material.general.mass_density": COMMON_MODELS | {"kernel.default_uo2", "buffer.default", "pyc.default", "sic.default"},
-        "material.general.heavy_metal_molar_mass": {"common.constant"},
+        "material.general.heavy_metal_molar_mass": {"common.constant", "common.from_nuclide_symbols"},
         "material.general.initial_nuclide_symbols": {"common.constant"},
         "material.general.initial_nuclide_mass_fractions": {"common.constant"},
         "material.general.initial_heavy_metal_inventory": {"common.constant"},
@@ -108,6 +108,8 @@ class MaterialCardExamine:
         for property_config in mat.properties:
             cls.check_property(property_config, mat.name)
             required = cls.BISON_MODELS.get(property_config.property_name, {}).get(property_config.model, ())
+            if property_config.property_name == "material.general.heavy_metal_molar_mass" and property_config.model == "common.from_nuclide_symbols":
+                required = ("material.general.initial_nuclide_symbols", "material.general.initial_nuclide_mass_fractions")
             if property_config.property_name == "material.mechanics.fission_swelling":
                 required = ("material.mechanics.solid_fission_swelling", "material.mechanics.gaseous_fission_swelling")
             if property_config.property_name == "material.mechanics.irradiation_creep_strain":
@@ -140,6 +142,8 @@ class MaterialCardExamine:
         allowed = MaterialCardExamine.MODELS.get(property_config.property_name, set())
         if property_config.model not in allowed:
             raise ValueError(f"{location}: 不支持的模型 {property_config.model}, 可选 {', '.join(sorted(allowed))}")
+        if property_config.property_name == "material.general.heavy_metal_molar_mass" and property_config.model == "common.from_nuclide_symbols":
+            return
         if property_config.property_name == "material.general.initial_nuclide_symbols":
             return
         for value in values:

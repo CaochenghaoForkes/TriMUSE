@@ -1,5 +1,6 @@
 #include "properties/material/general/heavy_metal_molar_mass/heavy_metal_molar_mass_model_manager.hpp"
 #include "properties/material/general/heavy_metal_molar_mass/common/constant_heavy_metal_molar_mass.hpp"
+#include "properties/material/general/heavy_metal_molar_mass/common/from_nuclide_symbols.hpp"
 
 namespace trimuse
 {
@@ -9,6 +10,7 @@ HeavyMetalMolarMassModel::~HeavyMetalMolarMassModel() = default;
 void HeavyMetalMolarMassModelManager::register_models()
 {
     registry_.register_model<ConstantHeavyMetalMolarMass>("common.constant");
+    registry_.register_model<HeavyMetalMolarMassFromNuclideSymbols>("common.from_nuclide_symbols", {"material.general.initial_nuclide_symbols", "material.general.initial_nuclide_mass_fractions"});
 }
 
 void HeavyMetalMolarMassModelManager::assign(int region_attribute, const std::string& model_name, const ModelParameterMap& parameters)

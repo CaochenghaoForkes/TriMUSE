@@ -232,10 +232,13 @@
             <initial_heavy_metal_inventory model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[mol]" si_unit="[mol]"/>
             </initial_heavy_metal_inventory>
-            <!-- 初始重金属平均摩尔质量，仅 common.constant；不含氧和碳，按核芯同位素组成填写 -->
+            <!-- 初始重金属平均摩尔质量，不含氧和碳；由初始核素组成与 NIST 核素质量计算，无构造参数 -->
+            <heavy_metal_molar_mass model="common.from_nuclide_symbols"/>
+            <!-- 也可直接指定，使用下面的常数模型替换上面的节点
             <heavy_metal_molar_mass model="common.constant">
                 <parameter name="constant_value" value="[float]" unit="[g]/[mol]" si_unit="[kg]/[mol]"/>
             </heavy_metal_molar_mass>
+            -->
             <!-- 固定孔隙率默认值，无构造参数，以无孔隙 PyC 密度 2200 kg/m³ 计算总孔隙率份额
                  buffer.default：1 - 1000/2200，约 54.5%；pyc.default：1 - 1900/2200，约 13.6%
                  按材料选择一个节点替换下面的 porosity
