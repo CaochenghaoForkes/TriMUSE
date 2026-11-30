@@ -9,6 +9,89 @@
 namespace trimuse
 {
 
+const std::vector<PropertiesSystem::PropertyInfo> PropertiesSystem::properties_raw_ = {
+    {"temperature", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[K]"}, // K，温度场的域积分点采样
+    {"concentration", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[mol]/[m]^3"}, // mol/m³，浓度场的域积分点采样
+    {"stress", PropertyType::Field, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa，试探应力六分量 [11,22,33,23,13,12]
+    {"precomputed.initial_region_volume", PropertyType::Precomputed, PropertyScope::Region, "[m]^3"},
+    {"precomputed.initial_domain_quadrature_weight", PropertyType::Precomputed, PropertyScope::DomainIntegrationPoint, "[m]^3"}, // m³，域内求积点初始物理体积权重
+    {"precomputed.initial_face_quadrature_weight", PropertyType::Precomputed, PropertyScope::FaceIntegrationPoint, "[m]^2"}, // m²，初始面求积点物理面积权重
+    {"precomputed.geometry_center", PropertyType::Precomputed, PropertyScope::Global, "[m]"}, // m，颗粒中心坐标
+    {"precomputed.thermal_expansion_reference_temperature", PropertyType::Precomputed, PropertyScope::Global, "[K]"}, // K, 来自力学卡的固定热膨胀参考温度
+    {"precomputed.tensor_transform", PropertyType::Precomputed, PropertyScope::DomainIntegrationPoint, "[1]"}, // 六分量张量 local -> global 的 T
+    {"precomputed.tensor_transform_inverse", PropertyType::Precomputed, PropertyScope::DomainIntegrationPoint, "[1]"}, // 六分量张量 global -> local 的 T^{-1}
+    {"precomputed.gravity_acceleration", PropertyType::Precomputed, PropertyScope::Global, "[m]/[s]^2"}, // m/s²
+    {"precomputed.nuclide_name", PropertyType::Precomputed, PropertyScope::Global, "[none]"}, // 核素名称, 如 Cs137
+    {"precomputed.nuclide_symbol", PropertyType::Precomputed, PropertyScope::Global, "[none]"}, // 元素符号, 如 Cs
+    {"precomputed.half_life", PropertyType::Precomputed, PropertyScope::Global, "[s]"}, // s, 核素半衰期
+    {"precomputed.decay_constant", PropertyType::Precomputed, PropertyScope::Global, "[1]/[s]"}, // s^-1，ln(2)/half_life
+    {"precomputed.initial_nuclide_symbols", PropertyType::Precomputed, PropertyScope::Region, "[none]"}, // 区域初始核素符号数组，顺序与质量份额对应
+    {"precomputed.initial_nuclide_mass_fractions", PropertyType::Precomputed, PropertyScope::Region, "[1]"}, // 区域完整初始组成的核素质量份额数组
+    {"external.time", PropertyType::External, PropertyScope::Global, "[s]"},
+    {"external.time_step", PropertyType::External, PropertyScope::Global, "[s]"}, // s, 本次推进的时间增量
+    {"external.environment_temperature", PropertyType::External, PropertyScope::Zone, "[K]"},
+    {"external.environment_nuclide_concentration", PropertyType::External, PropertyScope::Zone, "[mol]/[m]^3"}, // mol/m³
+    {"external.surface_nuclide_concentration", PropertyType::External, PropertyScope::Zone, "[mol]/[m]^3"}, // mol/m³, 指定表面浓度
+    {"external.nuclide_flux", PropertyType::External, PropertyScope::Zone, "[mol]/[m]^2[s]"}, // mol/(m²·s), 外流为正、流入为负
+    {"external.surface_temperature", PropertyType::External, PropertyScope::Zone, "[K]"}, // K, 指定表面温度
+    {"external.surface_traction", PropertyType::External, PropertyScope::Zone, "[Pa]"}, // Pa, 求解坐标系中的面力分量
+    {"external.surface_displacement", PropertyType::External, PropertyScope::Zone, "[m]"}, // m, 求解坐标系中的位移分量
+    {"external.surface_pressure", PropertyType::External, PropertyScope::Zone, "[Pa]"}, // Pa, 正值沿表面内法向加载
+    {"external.heat_flux", PropertyType::External, PropertyScope::Zone, "[W]/[m]^2"}, // W/m², 外流为正、流入为负
+    {"external.power", PropertyType::External, PropertyScope::Region, "[W]"},
+    {"external.energy_per_fission", PropertyType::External, PropertyScope::Global, "[J]"}, // J，每次裂变的释热能量
+    {"external.nuclide_birth_rate", PropertyType::External, PropertyScope::Global, "[mol]/[s]"}, // mol/s, 全局核素产生率
+    {"external.fast_neutron_flux", PropertyType::External, PropertyScope::Global, "[1]/[m]^2[s]"}, // 1/(m²·s), 全局快中子通量
+    {"external.initial_heavy_metal_inventory", PropertyType::External, PropertyScope::Region, "[mol]"}, // mol，区域初始重金属物质的量
+    {"external.uranium_fraction", PropertyType::External, PropertyScope::Region, "[1]"}, // 各区域占全局产生率的份额
+    {"von_mises_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，von Mises 等效应力
+    {"max_principal_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，第一主应力
+    {"radial_stress", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料局部厚度方向应力，球形颗粒中为径向应力
+    {"tangential_stress_1", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第一切向应力
+    {"tangential_stress_2", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_stress"}, // Pa，材料第二切向应力
+    {"derived.region_volume", PropertyType::Derived, PropertyScope::Region, "[m]^3"}, // m³，当前区域体积
+    {"derived.heat_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[W]/[m]^2[K]"},
+    {"derived.mass_transfer_coef", PropertyType::Derived, PropertyScope::Zone, "[m]/[s]"}, // m/s
+    {"derived.average_volumetric_fission_rate", PropertyType::Derived, PropertyScope::Region, "[1]/[m]^3[s]"}, // 1/(m³·s)，区域平均体积裂变率
+    {"derived.fission_gas_production_rate", PropertyType::Derived, PropertyScope::Region, "[mol]/[s]"}, // mol/s，区域裂变气体总产生率
+    {"derived.burnup_fima_fraction", PropertyType::Derived, PropertyScope::Region, "[1]"}, // 0～1 的 FIMA 份额
+    {"derived.volumetric_power", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[W]/[m]^3"},
+    {"derived.volumetric_nuclide_birth_rate", PropertyType::Derived, PropertyScope::DomainIntegrationPoint, "[mol]/[m]^3[s]"}, // mol/(m³·s)
+    {"derived.irradiation_time", PropertyType::Derived, PropertyScope::Global, "[s]"}, // s，累计辐照时间
+    {"derived.fast_neutron_fluence", PropertyType::Derived, PropertyScope::Global, "[1]/[m]^2"}, // 1/m², 累积快中子注量
+    {"material.general.porosity", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"},
+    {"material.general.mass_density", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[kg]/[m]^3"},
+    {"material.general.heavy_metal_molar_mass", PropertyType::Material, PropertyScope::Region, "[kg]/[mol]"}, // kg/mol，初始重金属平均摩尔质量，不含氧和碳
+    {"material.general.burnup", PropertyType::Material, PropertyScope::Region, "[J]/[kg]"}, // J/kgHM，单位初始重金属质量的累计释能；1 GWd/tHM = 8.64e10 J/kgHM
+    {"material.general.crystallite_diameter", PropertyType::Material, PropertyScope::Region, "[m]"}, // m，各区域的微晶直径 Lc
+    {"material.general.initial_bacon_anisotropy_factor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，初始 BAF
+    {"material.general.bacon_anisotropy_factor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，当前 BAF
+    {"material.thermal.conductivity", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[W]/[m][K]"},
+    {"material.thermal.specific_heat", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[J]/[kg][K]"},
+    {"material.mechanics.young_modulus", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa, [Er, Et]，径向、切向杨氏模量
+    {"material.mechanics.poisson_ratio", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲, [nu_rt, nu_tt]，径向受力的切向泊松比、切向之间的泊松比
+    {"material.mechanics.shear_modulus", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[Pa]"}, // Pa, 标量 Grt；由用户在材料卡中指定模型
+    {"material.mechanics.elasticity_tensor", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[Pa]", "common.from_engineering_constants"}, // Pa
+    {"material.mechanics.thermal_expansion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]/[K]"}, // K^-1, [alpha_r, alpha_t]，径向、切向热膨胀系数
+    {"material.mechanics.solid_fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计固体裂变产物体积肿胀应变
+    {"material.mechanics.gaseous_fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计气体裂变产物体积肿胀应变
+    {"material.mechanics.fission_swelling", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计固体与气体裂变产物总体积肿胀应变
+    {"material.mechanics.creep_poisson_ratio", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，蠕变泊松比，与弹性泊松比分开
+    {"material.mechanics.irradiation_creep_rate", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]/[s]"}, // s⁻¹，六分量张量蠕变应变率 [11,22,33,23,13,12]
+    {"material.mechanics.irradiation_creep_strain", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计蠕变应变六分量 [11,22,33,23,13,12]
+    {"material.mechanics.irradiation_induced_strain", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[1]"}, // 无量纲，累计径向、切向辐照线应变 [epsilon_r, epsilon_t]
+    {"material.radioactivity.fission_gas_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s，晶粒尺度裂变气体扩散系数
+    {"material.radioactivity.nuclide_diffusion_coef", PropertyType::Material, PropertyScope::DomainIntegrationPoint, "[m]^2/[s]"}, // m²/s
+    {"assembly.homogenized_panama_opf", PropertyType::Assembly, PropertyScope::Region, "[none]"}, // 向量：[OPF, H, J, 辐照时长, 上一步平均温度]，基于区域体积平均温度
+    {"assembly.local_panama_opf", PropertyType::Assembly, PropertyScope::DomainIntegrationPoint, "[none]"}, // 向量：[OPF, H, J, 辐照时长, 上一步温度]，UO₂ 的 PANAMA CO 模型
+    {"assembly.cumulative_co_release", PropertyType::Assembly, PropertyScope::Region, "[mol]"}, // mol，累计释放到颗粒内部自由空间的 CO 量
+    {"assembly.local_booth_fission_gas_release_state", PropertyType::Assembly, PropertyScope::DomainIntegrationPoint, "[none]"}, // 向量：[累计释放量密度, 累计产生量密度, 释放份额, z₁, …, zM]
+    {"assembly.homogenized_booth_fission_gas_release_state", PropertyType::Assembly, PropertyScope::Region, "[none]"}, // 区域均匀化状态：[累计释放量密度, 累计产生量密度, 释放份额, z₁, …, zM]
+    {"assembly.cumulative_fission_gas_release", PropertyType::Assembly, PropertyScope::Region, "[mol]"}, // mol，区域内累计释放的裂变气体总量
+    {"assembly.internal_gas_pressure", PropertyType::Assembly, PropertyScope::Region, "[Pa]"}, // Pa，储气区域的内部气体压力
+    {"assembly.interface_thermal_resistance", PropertyType::Assembly, PropertyScope::FaceIntegrationPoint, "[m]^2[K]/[W]"} // m²·K/W，面积分点热阻
+};
+
 PropertiesSystem::PropertiesSystem(const FemSystem& fem_system, const std::vector<std::string>& field_names, const ModelParameterMap& precomputed_parameters)
     :
     fem_system_(fem_system)
@@ -200,7 +283,63 @@ void PropertiesSystem::require_property(const std::string& name, std::optional<F
     }
 }
 
-void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区域依赖的场有哪些
+void PropertiesSystem::sort_properties() // 建立上游到下游的有向图，并按拓扑顺序重排运行表
+{
+    std::vector<std::vector<std::size_t>> downstream(properties_.size()); // 创建一个与属性数量相同的列表，记录每个属性有哪些下游属性，里面保存的是属性下标 downstream[2] = {4, 6}; 表示属性 4、6 都依赖属性 2
+    std::vector<std::size_t> indegrees(properties_.size(), 0); // 创建入度数组，全部初始化为 0 表示属性 i 还有多少条上游依赖没有处理完
+    for (std::size_t index = 0; index < properties_.size(); ++index) // 遍历所有属性，index 是当前属性的下标
+    {
+        const auto& property = properties_[index]; // 取得当前属性的说明记录
+        const auto assigned = assigned_models_.find(property.name); // 查找这个属性实际配置了哪些模型
+        if (assigned == assigned_models_.end()) // 如果没有配置模型，就不需要为它查询模型依赖，直接处理下一个属性
+        {
+            continue; // 但这个属性仍然保留在排序节点中，例如预计算属性虽然没有模型，也可能是其他属性的上游
+        }
+        for (const auto& [location, model] : assigned->second) // 不同区域可能使用不同模型，因此要把它们需要的依赖都纳入排序
+        {
+            for (const auto& dependency : model_required_states(property, model)) // 取得当前模型的依赖声明，并逐项遍历
+            {
+                if (dependency.previous || dependency.name == property.name) // 如果依赖的是上一时间步某属性或要读取自己的历史值，都不需要等待当前步计算，因此不建立当前值依赖边
+                {
+                    continue; // 显式旧值和自身历史值不构成当前值依赖
+                }
+                downstream[property_index(dependency.name)].push_back(index); // 先取得依赖属性的下标，再将当前属性加入它的下游列表 [上游索引] -> [依赖该上游的下游的属性索引列表]
+                ++indegrees[index]; // 当前属性新增一条上游依赖，因此入度加 1
+            }
+        }
+    }
+    std::vector<std::size_t> order; // 创建排序结果数组，保存排好顺序的属性下标。它同时也是待处理队列
+    for (std::size_t index = 0; index < properties_.size(); ++index) // 再次遍历全部属性
+    {
+        if (indegrees[index] == 0) // 把没有上游依赖的属性首先加入 order 它们不需要等待其他属性，可以最先处理
+        {
+            order.push_back(index);
+        }
+    }
+    for (std::size_t next = 0; next < order.size(); ++next) // 依次处理已经进入 order 的属性 注意这里每轮都会重新读取 order.size()，所以循环过程中追加进去的新属性，也会继续被处理
+    {
+        for (std::size_t index : downstream[order[next]]) // order[next] 是当前处理的上游属性下标，遍历它的所有下游属性的索引
+        {
+            if (--indegrees[index] == 0) // 当前上游已经排好，相当于下游少等待了一项依赖，所以先将下游入度减 1，再判断是否变为 0
+            {
+                order.push_back(index); // 如果入度变为 0，说明这个下游的全部上游都已排好，可以把它加入更新顺序
+            }
+        }
+    }
+    if (order.size() != properties_.size()) // 检查是否所有属性都成功进入排序结果
+    {
+        throw std::logic_error("属性当前值依赖存在环"); // 如果存在 A → B → C → A 它们会相互等待，没有任何一个能降到入度 0，因此无法全部进入 order，这里就报错
+    }
+    std::vector<PropertyInfo> sorted; // 创建一个临时属性表，用来按新顺序接收原来的记录
+    sorted.reserve(properties_.size()); // 提前分配足够容量，避免后续不断扩容
+    for (std::size_t index : order) // 按刚得到的拓扑顺序，遍历属性下标
+    {
+        sorted.push_back(std::move(properties_[index])); // 把原来的整条 PropertyInfo 移入新表
+    }
+    properties_ = std::move(sorted); // 用排好顺序的新表替换运行表。之后原有代码继续遍历 properties_，就会按照上游先、下游后的顺序工作
+}
+
+void PropertiesSystem::prepare_dependencies() // 补齐固定属性，按拓扑顺序排列运行表并传播场依赖
 {
     std::unordered_set<std::string> required_properties;
     for (const auto& [name, locations] : assigned_models_)
@@ -221,14 +360,14 @@ void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区�
     {
         require_property(name);
     }
+    sort_properties();
     for (PropertyInfo& property : properties_)
     {
         property.field_regions.clear(); // 清空旧依赖标记
         property.coupled_regions.clear(); // 清空旧耦合标记
     }
-    for (std::size_t index = 0; index < properties_.size(); ++index) // 按照属性表顺序逐项分析
+    for (PropertyInfo& property : properties_) // 按拓扑顺序逐项传播场依赖
     {
-        PropertyInfo& property = properties_[index];
         const auto assigned = assigned_models_.find(property.name); // 模型分配表 属性名->区域编号->模型名
         if (assigned == assigned_models_.end())
         {
@@ -240,9 +379,9 @@ void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区�
             for (const auto& dependency : model_required_states(property, model_name)) // 遍历模型所需状态量
             {
                 const std::string& required_name = dependency.name;
-                if (required_name == property.name)
+                if (dependency.previous || required_name == property.name)
                 {
-                    continue; // 任意类型的属性依赖自身时，读取已接受的旧值，不构成当前时刻的依赖环
+                    continue; // 旧时间步的值不依赖当前试探场
                 }
                 if (field_state_owners_.count(required_name) != 0) // 检查依赖是否为求解场或由求解场恢复的状态量
                 {
@@ -254,12 +393,7 @@ void PropertiesSystem::prepare_dependencies() // 标记各个属性在各个区�
                     property.field_regions[field_state_owners_.at(required_name)].insert(location); // 按所属求解场登记依赖，应力状态随 displacement 更新
                     continue;
                 }
-                const std::size_t upstream_index = property_index(required_name); // 如果依赖的是其他属性 还要检查该属性(称之为上游属性) 首先查询该上游属性在 properties_ 中的下标
-                const PropertyInfo& upstream = properties_[upstream_index]; // 取得上游属性的说明记录
-                if (upstream.type > property.type || (upstream.type == property.type && upstream_index >= index)) // 检查依赖方向是否合法 上游类型必须先于下游类型；同类属性的上游必须排在当前属性之前
-                {
-                    throw std::logic_error("属性依赖必须遵守 external → derived → material → assembly 及类内先后顺序: " + property.name);
-                }
+                const PropertyInfo& upstream = property_info(required_name); // 上游属性已经排在当前属性之前，其场依赖标记已准备好
                 if (dependency.reference) // 当前依赖声明为完整属性引用
                 {
                     for (const auto& [field_name, regions] : upstream.field_regions) // upstream.field_regions [场名:上游属性中依赖这个场的位置编号集合]
@@ -321,7 +455,7 @@ void PropertiesSystem::mark_coupled(const std::string& field_name, const std::ve
             for (const auto& dependency : model_required_states(*property, model_name)) // 取得当前模型的依赖列表，逐项检查
             {
                 const std::string& required_name = dependency.name;
-                if (required_name == property->name) // 历史值不参与当前时刻的耦合依赖传播
+                if (dependency.previous || required_name == property->name) // 历史值不参与当前时刻的耦合依赖传播
                 {
                     continue;
                 }
@@ -382,7 +516,7 @@ void PropertiesSystem::update_field_independent_properties(double time, double t
         stored = StateValue{value};
         record_update(name, 0, changed);
     }
-    for (const PropertyInfo& property : properties_) // 按属性表顺序更新 External、Derived、Material、Assembly
+    for (const PropertyInfo& property : properties_) // 按拓扑顺序更新不依赖场的属性
     {
         if (property.type == PropertyType::Field || property.type == PropertyType::Precomputed)
         {
@@ -719,7 +853,7 @@ void PropertiesSystem::sample_required_fields(const std::string& field_name)
 void PropertiesSystem::update_field_dependent_properties(const std::string& field_name, bool coupled_only)
 {
     sample_required_fields(field_name);
-    for (const PropertyInfo& property : properties_) // 按属性表顺序更新 Derived、Material、Assembly
+    for (const PropertyInfo& property : properties_) // 按拓扑顺序更新依赖当前场的属性
     {
         if (property.type != PropertyType::Derived && property.type != PropertyType::Material && property.type != PropertyType::Assembly)
         {
