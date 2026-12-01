@@ -21,7 +21,7 @@
     </derived_property>
     <derived_property name="average_volumetric_fission_rate">
         <region model="common.constant" name="kernel">
-            <parameter name="constant_value" value="1.506499481535128e+20" unit="[1]/[m]^3[s]" si_unit="[1]/[m]^3[s]" />
+            <parameter name="constant_value" value="1.5065450853542471e+20" unit="[1]/[m]^3[s]" si_unit="[1]/[m]^3[s]" />
         </region>
     </derived_property>
     <assembly_property name="burnup_fima_fraction">

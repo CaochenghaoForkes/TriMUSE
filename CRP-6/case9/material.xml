@@ -3,12 +3,17 @@
     <!-- 均值颗粒、恒定均匀温度；表 9.12 密度、表 9.6 弹性和表 9.14 蠕变参数 -->
     <mat name="kernel">
         <general>
-            <initial_heavy_metal_inventory model="common.constant">
-                <parameter name="constant_value" value="3.385179025060581e-06" unit="[mol]" si_unit="[mol]" />
-            </initial_heavy_metal_inventory>
+            <initial_nuclide_symbols model="common.constant">
+                <parameter name="constant_value" value="U235 U238 O16" unit="[none]" si_unit="[none]" />
+            </initial_nuclide_symbols>
+            <initial_nuclide_mass_fractions model="common.constant">
+                <parameter name="constant_value" value="0.03587634192537268 0.84560626066363676 0.11851739741099067" unit="[1]" si_unit="[1]" />
+            </initial_nuclide_mass_fractions>
             <mass_density model="common.constant">
                 <parameter name="constant_value" value="10840" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
             </mass_density>
+            <heavy_metal_molar_mass model="common.from_nuclide_symbols" />
+            <initial_heavy_metal_inventory model="common.from_density_composition" />
         </general>
         <thermal>
             <conductivity model="common.constant">
