@@ -1,0 +1,1563 @@
+case,quantity,institution,burnup_percent_fima,value_MPa,figure,pdf_page,method
+12,total_gas_pressure,USA/INL,4e-08,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,0.81872261,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,0.81872225,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,1.63744473,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,1.63744446,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,1.961711,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,2.44005439,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,2.4400539,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,3.90730953,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,4.23157586,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,5.5447544,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,5.86902099,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,7.16709404,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,7.98581648,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,8.80453892,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,9.62326161,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,10.44198405,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,11.245601,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,11.90923966,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,12.71285661,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,13.53157905,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,14.35030149,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,15.16902418,1.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,15.97163391,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,16.7903566,1.806846,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,17.60907904,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,18.42780173,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,19.07734161,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,19.89606405,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,20.69867404,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,21.51739647,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,22.33611917,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,23.15484161,3.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,23.9735643,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,24.77718125,3.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,25.59590369,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,26.41462612,4.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,27.0631593,4.300826,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,27.88188173,4.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,28.70060417,4.723082,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,29.50422112,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,30.32294381,5.144479,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,31.14166625,5.422256,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,31.96038869,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,32.77911138,5.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,33.58172111,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,34.24636674,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,35.04998369,6.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,35.86870638,6.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,36.68642185,7.083763,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,37.50615125,7.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,38.30876124,7.50602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,39.12748368,7.782938,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,39.94620637,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,40.76492881,8.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,41.56854576,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,42.23218442,8.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,43.03580137,9.023048,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,43.85452381,9.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,45.49196894,9.722222,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,46.31069137,10.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,47.11430832,10.140421,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,47.93303102,10.409562,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,48.75175345,10.679538,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,49.40028637,10.948679,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,50.21900881,11.076563,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,51.0377315,11.345703,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,51.84134845,11.614844,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,52.66007089,11.756101,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,54.29751602,12.294383,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,55.11523149,12.43564,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,55.91884844,12.704781,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,56.58349407,12.973921,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,57.38711102,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,58.20583346,13.371782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,59.02354893,13.513039,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,59.84227162,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,60.64588857,14.05132,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,61.46461101,14.179204,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,62.28333345,14.461718,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,63.10205614,14.589602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,63.90567309,14.858742,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,64.56931149,15.132439,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,65.37292844,15.276917,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,66.19165114,15.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,67.01037358,15.686274,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,68.64781871,16.24011,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,69.45143566,16.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,70.26915113,16.662366,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,71.08888079,16.807705,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,71.7374137,17.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,72.55613614,17.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,73.37485858,17.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,74.17746856,17.770038,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,74.99619126,17.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,75.81592066,18.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,76.63363613,18.324733,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,77.45235883,18.601651,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/INL,78.25597578,18.878569,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,4e-08,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,1.79152211,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,1.79152114,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,3.58304316,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,4.57195511,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,5.37557206,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,7.01301719,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,7.83173963,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,8.80453914,1.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,10.44198427,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,12.06432365,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,12.88304635,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,13.70176878,2.783798,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,15.1690244,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,15.97264135,3.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,16.79136378,3.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,18.25861939,3.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,18.90715231,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,19.72587475,4.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,22.66038571,4.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,24.12864829,4.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,25.44182683,5.145339,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,26.73889293,5.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,27.38742584,5.553836,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,28.20614828,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,29.50422134,5.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,30.81739988,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,31.96038891,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,33.257455,6.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,34.40145099,6.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,35.71362257,7.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,36.84150584,7.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,37.98449487,7.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,39.12849111,7.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,40.27148014,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,41.24427964,8.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,41.73873549,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,42.38726867,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,43.37618063,8.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,43.85452402,8.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,44.50406416,8.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,45.49196915,9.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,46.46577562,9.300825,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,47.43857513,9.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,48.42748708,9.722222,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,49.24620978,9.867561,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,50.21900903,10.140421,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,51.19180853,10.269141,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,52.01053122,10.409562,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,52.83026063,10.538281,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,53.30860402,10.679538,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,53.80306013,10.807422,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,54.62178283,10.948679,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,55.44050526,11.076563,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,56.24311525,11.21782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,57.06183768,11.345704,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,57.88156734,11.614844,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,58.53010026,11.756101,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,59.3488227,11.884821,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,59.99735561,12.025242,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,60.81607831,12.166499,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,61.46461123,12.294383,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,62.28333366,12.43564,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,62.9328738,12.56436,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,63.58140672,12.704781,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,64.24504538,12.8335,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,64.89458526,12.973921,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,65.54311818,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,66.19165135,13.243898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,66.84018427,13.371782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,67.65890671,13.371782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,67.98418026,13.513039,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,68.4776294,13.640922,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,68.80290295,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,69.12716928,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,69.62061843,13.910063,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,69.94589198,14.05132,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,70.76360745,14.05132,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,71.24295781,14.179204,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,71.58333685,14.320461,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,71.90760344,14.320461,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,72.38594684,14.461718,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,72.88040295,14.461718,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,73.3748588,14.589602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,73.85420941,14.730859,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,74.3476583,14.730859,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,74.84211441,14.858743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,75.16638099,15.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,75.64573136,15.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,76.14018746,15.132439,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,76.63464357,15.276917,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,77.11298697,15.276917,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,77.45336601,15.409356,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,77.77763259,15.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,78.25597599,15.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,78.42616551,15.686274,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,USA/GA,79.07469843,15.686274,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,4e-08,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.16918247,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.16918245,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.49344895,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.64853298,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.8187225,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,0.8187225,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,1.46725542,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,1.46725542,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,2.11578834,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,2.28597786,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,2.44005493,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,2.61024445,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,3.10470055,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,3.10470055,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,3.75323347,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,3.75323347,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,4.40176639,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,4.40176639,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,4.72603298,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,4.8962225,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,5.37557286,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,5.37557286,1.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,6.03921152,1.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,6.03921152,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,6.51856188,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,6.68774444,1.806846,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,7.01301799,1.806846,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,7.16709506,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,7.66155091,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,7.66155091,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,8.15600701,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,8.31008408,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,8.80453993,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,8.97472945,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,9.29899604,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,9.4530731,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,9.77733943,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,9.77733943,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,10.44198506,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,10.59606213,2.783798,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,11.09051798,2.783798,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,11.24560201,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,11.5698686,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,11.73905115,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,12.06432445,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,12.06432445,3.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,12.71285762,3.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,12.71285762,3.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,13.37649603,3.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,13.53158006,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,13.70176958,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,13.70176958,3.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,14.3503025,3.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,14.3503025,3.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,14.99883567,3.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,14.99883567,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,15.323102,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,15.49329152,4.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,15.97264214,4.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,15.97264214,4.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,16.63628054,4.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,16.63628054,4.300826,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,17.11563116,4.300826,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,17.28481372,4.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,17.60908005,4.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,17.77926957,4.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,18.25862019,4.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,18.25862019,4.723082,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,18.75307604,4.723082,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,18.90715311,4.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,19.40160921,4.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,19.57179873,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,19.72587554,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,19.72587554,5.144479,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,20.37440846,5.144479,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,20.37440846,5.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,21.03905409,5.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,21.03905409,5.422256,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,21.36332067,5.422256,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,21.51739748,5.553836,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,22.01185359,5.553836,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,22.01185359,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,22.66038651,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,22.66038651,5.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,23.15484262,5.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,23.30992665,5.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,23.63419323,5.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,23.80438275,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,24.2988386,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,24.2988386,6.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,24.77718226,6.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,24.94737178,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,25.44182763,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,25.5959047,6.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,25.76609422,6.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,25.76609422,6.661507,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,26.41462713,6.661507,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,26.41462713,6.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,27.06316031,6.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,27.23334983,6.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,27.38742664,6.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,27.55761616,7.083763,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,28.03595955,7.083763,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,28.03595955,7.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,28.70060518,7.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,28.70060518,7.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,29.1799558,7.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,29.35014532,7.50602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,29.67441165,7.50602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,29.84359421,7.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,30.16786079,7.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,30.16786079,7.782938,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,30.81740067,7.782938,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,30.97147774,7.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,31.46593385,7.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,31.63612337,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,31.79020018,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,31.79020018,8.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,32.4387331,8.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,32.4387331,8.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,32.77911239,8.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,32.9331892,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,33.42764531,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,33.58272934,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,34.07617823,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,34.07617823,8.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,34.57063434,8.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,34.72571837,8.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,35.0499847,8.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,35.21916725,9.023048,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,35.5444408,9.023048,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,35.5444408,9.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,36.19297372,9.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,36.19297372,9.299965,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,36.84150664,9.299965,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,37.01169642,9.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,37.18087871,9.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,37.33596275,9.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,37.83041885,9.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,37.83041885,9.722222,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,38.30876225,9.722222,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,38.47895177,9.867561,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,38.80321836,9.867561,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,38.97340788,10.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,39.45175127,10.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,39.62194079,10.140421,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,39.94620738,10.140421,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,39.94620738,10.269141,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,40.59574726,10.269141,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,40.76492982,10.409562,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,40.92001385,10.409562,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,40.92001385,10.538281,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,41.56854677,10.538281,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,41.56854677,10.679538,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,41.73873629,10.679538,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,41.73871869,10.679539,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,42.0629852,10.679539,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,42.23216776,10.807422,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,42.55744131,10.807422,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,42.71151812,10.948679,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,43.20597423,10.948679,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,43.20597423,11.076563,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,43.70043034,11.076563,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,43.85450715,11.21782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,44.34896325,11.21782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,44.50404729,11.345704,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,44.67322958,11.345704,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,44.67322958,11.486961,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,45.32276972,11.486961,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,45.32276972,11.614844,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,45.81621861,11.614844,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,45.97130264,11.756102,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,46.31067472,11.756102,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,46.46575875,11.884821,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,46.95920763,11.884821,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,46.95920763,12.025242,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,47.43855825,12.025242,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,47.60874777,12.166499,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,48.10320388,12.166499,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,48.25728069,12.294383,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,48.42747021,12.294383,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,48.42747021,12.43564,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,49.07600338,12.43564,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,49.07600338,12.56436,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,49.40026971,12.56436,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,49.57045923,12.704781,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,50.04880263,12.704781,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,50.21899215,12.8335,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,50.54325874,12.8335,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,50.54325874,12.973922,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,51.19179165,12.973922,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,51.36198117,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,51.51706521,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,51.51706521,13.243898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,52.18070387,13.243898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,52.18070387,13.371782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,52.83024375,13.371782,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,52.83024375,13.513039,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,53.15451034,13.513039,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,53.30858715,13.640923,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,53.80304325,13.640923,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,53.97323277,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,54.29749936,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,54.29749936,13.910063,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,54.94603228,13.910063,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,55.1162218,14.051321,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,55.27029887,14.051321,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,55.27029887,14.179204,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,55.91883178,14.179204,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,55.91883178,14.320461,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,56.41328789,14.320461,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,56.58347741,14.461718,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,56.907744,14.461718,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,57.06182081,14.589602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,57.38709436,14.589602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,57.38709436,14.730859,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,58.05073277,14.730859,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,58.2058168,14.858743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,58.37499935,14.858743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,58.53008338,15.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,59.02453949,15.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,59.02453949,15.132439,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,59.51798838,15.132439,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,59.67307241,15.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,59.99733874,15.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,60.16752852,15.409357,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,60.49179485,15.409357,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,60.49179485,15.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,61.14032776,15.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,61.14032776,15.686274,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,61.46459435,15.686274,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,61.63478387,15.831613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,62.11413449,15.831613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,62.28331679,15.963192,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,62.60758337,15.963192,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,62.60758337,16.108531,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,63.25712351,16.108531,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,63.42630581,16.24011,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,63.58138984,16.24011,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,63.58138984,16.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,64.24502851,16.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,64.24502851,16.517028,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,64.72437887,16.517028,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,64.89456839,16.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,65.21883497,16.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,65.37291178,16.807705,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,65.71228386,16.807705,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,65.71228386,16.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,66.361824,16.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,66.51590081,17.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,66.68609033,17.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,66.8401674,17.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,67.3346235,17.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,67.3346235,17.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,67.82907935,17.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,67.98416338,17.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,68.47761253,17.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,68.64780205,17.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,68.80187886,17.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,68.80187886,17.770898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,69.451419,17.770898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,69.451419,17.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,69.77568533,17.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,69.9458751,18.047815,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,70.43932399,18.047815,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,70.59440802,18.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,70.91867435,18.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,70.91867435,18.324733,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,71.58331998,18.324733,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,71.73739705,18.470072,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,71.90758657,18.470072,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,71.90758657,18.601651,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,72.55611948,18.601651,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,72.55611948,18.74699,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,73.05057559,18.74699,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,73.2046524,18.878569,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,73.52891899,18.878569,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,73.69910851,19.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,74.02337509,19.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,74.02337509,19.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,74.67190801,19.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,74.84209753,19.300825,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,74.99718156,19.300825,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,75.16636412,19.446164,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,75.49063045,19.446164,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,75.49063045,19.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,76.14017059,19.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,76.31036011,19.723082,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,76.46443692,19.723082,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,76.63462669,19.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,77.11297009,19.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,77.11297009,20.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,77.60742594,20.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,77.77761572,20.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,78.10188205,20.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,78.25595912,20.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,78.58022545,20.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,78.58022545,20.409357,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Russian Federation,79.07468155,20.409357,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,4e-08,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.16918247,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.16918245,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.49344895,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.49344883,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.64853288,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.6485328,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.8187224,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.81872225,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.9727991,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,0.97279893,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.29706543,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.2970653,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.46725484,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.46725475,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.63643729,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.63744446,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.79152148,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,1.79152114,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,2.11578754,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,2.11578752,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,3.10469965,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,3.75323257,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,4.23157597,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,4.23157525,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,6.1942939,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,8.31008243,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,10.44198341,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,12.55777194,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,14.50437791,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,16.63627889,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,18.75307439,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,20.86886291,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,21.84166242,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,22.83057463,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,24.94737013,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,25.92016963,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,27.06315866,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,29.17995415,3.337633,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,31.14166561,3.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,33.25745414,4.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,35.37424963,4.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,37.50615061,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,39.45174962,5.422256,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,40.44066184,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,41.56854511,5.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,43.70044635,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,45.81623463,6.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,47.77794634,7.50602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,49.89474184,7.915377,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,50.86754134,8.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,52.01053037,8.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,54.12732586,8.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,55.11623782,9.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,56.08903732,9.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,58.20583281,9.867561,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,60.32162134,10.409562,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,62.45352258,10.948679,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,64.40012855,11.486961,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,66.51591683,12.025242,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,68.64781807,12.564359,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,70.76360659,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,72.71021257,13.640922,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,74.84211355,14.179204,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,76.95890904,14.730859,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Republic of Korea,79.07469757,15.409356,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,4e-08,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.16918247,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.16918245,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.3242664,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.32426642,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.49344895,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.49344883,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.81771543,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,0.81872225,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,1.29706569,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,1.2970653,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,2.61024386,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,2.61024335,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,3.58304284,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,4.72603186,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,4.72603108,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,6.03920966,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,7.33728271,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,9.94752709,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,11.24560015,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,12.71285576,2.783798,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,15.32310014,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,18.10353429,4.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,20.69968015,4.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,23.47910734,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,24.77718039,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,26.09035894,6.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,27.55761429,6.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,29.02587687,7.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,30.32294296,7.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,31.46593199,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,32.77911053,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,34.24636588,9.023048,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,36.84150477,9.867561,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,39.62193893,10.807422,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,40.92001199,11.345704,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,42.23319053,11.756101,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,43.37617956,12.166499,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,44.34897906,12.56436,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,44.67324539,12.704781,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,45.1677015,12.8335,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,45.49196808,13.102641,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,45.97131845,13.243898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,46.63495711,13.513039,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,47.60876358,13.78218,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,49.24620871,14.320461,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,51.8413476,15.409356,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,54.45159198,16.517027,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,57.23202613,17.770898,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,59.84327773,19.023907,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,62.60860614,20.276917,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,65.21885078,21.662366,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,67.98417919,23.047815,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,70.59442383,24.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,73.37485773,25.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,74.84211334,26.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,75.49064625,27.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,75.98510236,27.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,76.46445272,27.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,76.78871931,28.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,77.45336494,28.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,France,79.07469736,29.722222,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4e-08,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.16918247,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.16918245,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.49344895,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.49344883,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.64853288,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.6485328,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.8187224,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.81872225,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.9727991,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,0.97279893,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.29706543,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.2970653,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.46725484,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.46725475,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.63643729,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.63744446,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.79152148,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,1.79152114,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.11578754,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.11578752,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.28597696,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.44005392,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.4400539,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.7643205,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.76432028,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.93450992,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,2.93450973,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.10469933,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.10469917,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.25877604,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.25877611,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.58304262,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.58304249,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.75323203,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.75323194,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.907309,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,3.90730887,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.23157532,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.23157525,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.40176474,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.4017647,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.57195415,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.57195414,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.72603111,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,4.72603108,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.05130466,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.05130424,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.22048685,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.22048691,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.37557078,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.37557062,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.54475307,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.54475329,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.86901981,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,5.87002645,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.03920897,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.03920912,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.19429315,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.19429283,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.51855922,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.51855921,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.68774167,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.68874866,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.8428256,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,6.84282559,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.01301512,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.01301504,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.3372816,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.33728142,0.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.50646405,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,7.50646383,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,15.32309881,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,15.49328833,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,21.68758407,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,21.84166088,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,27.23334664,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,27.23334664,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,31.96038651,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,32.11446358,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,36.51723712,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,36.68742664,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,40.76492663,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,40.76492663,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,44.67324406,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,44.67324406,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,48.42748469,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,48.42748469,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,49.07601786,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,49.07600007,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,52.18070068,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,52.18070068,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,55.44048519,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,55.594562,1.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,58.85434652,1.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,58.85434652,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,62.1141313,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,62.2833136,1.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,65.04864226,1.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,65.04864226,1.939285,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,68.15334275,1.939285,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,68.30842678,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,71.08886094,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,71.08886094,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,73.85318238,2.216202,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,74.0233719,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,76.46443373,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,76.6346235,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Japan,79.07467836,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,4e-08,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,0.97279942,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,0.97279893,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,6.19429508,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,6.68875118,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,8.31008361,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,8.80453946,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,10.44198459,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,10.92133495,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,13.53157958,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,14.50437909,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,14.9988352,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,15.64736811,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,16.63628007,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,18.10353568,0.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,18.75307556,1.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,19.72587507,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,20.86886409,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,21.8416636,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,22.83057581,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,24.9473713,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,27.06315983,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,29.17995533,2.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,31.14166679,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,33.25745532,2.638459,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,35.37425081,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,36.51723983,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,37.50615179,3.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,38.4789513,3.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,39.45275776,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,41.56854629,3.74613,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,43.70044753,4.023908,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,45.8162358,4.300826,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,47.77895449,4.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,48.75175399,4.854661,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,49.89474302,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,52.01053154,5.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,53.15452753,5.553836,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,54.12732704,5.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,56.0890385,5.976092,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,58.20583399,6.384589,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,60.32162252,6.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,62.45352376,7.083763,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,63.42632301,7.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,64.40012973,7.50602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,66.515918,7.782938,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,68.64781924,8.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,70.76360777,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,72.71021375,9.023048,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,73.6991257,9.299965,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,74.84211473,9.577743,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,United Kingdom,76.95891022,10.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,7.83173725,0.699174,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,11.90923738,1.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,15.81755481,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,19.72587224,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,23.63418994,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,27.55761286,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,31.63612007,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,39.45275494,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,43.37617812,10.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,47.43857262,11.486961,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,51.36199555,12.974757,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,55.27031324,14.589602,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,59.17863067,16.385449,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,63.25713789,18.193154,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,67.18056081,20.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,71.0888785,22.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,74.99719594,24.168386,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Turkey,79.07469593,26.384588,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,3.90730887,0.131579,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,7.83173888,0.276918,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,9.77733789,0.422257,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,11.90923913,0.553835,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,15.81755656,0.830753,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,19.725874,1.25301,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,23.63419169,1.662367,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,25.59590315,1.939284,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,27.71169168,2.084623,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,31.63612183,2.49312,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,35.54443926,2.915376,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,37.50615072,3.192294,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,39.45275669,3.469212,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,43.37617987,3.891469,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,45.32177888,4.168387,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,47.43857438,4.445304,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,51.3619973,5.0,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,59.17863243,6.107671,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,61.14034389,6.529928,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,63.25713964,6.806845,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,67.18056256,7.361541,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,71.08888025,8.060715,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,74.99619072,8.614551,9.20,540,PDF_vector_digitization
+12,total_gas_pressure,Germany,79.07469768,9.299965,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,0.32299398,-42.869603,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,0.81550967,-80.820697,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,0.81550989,-80.820718,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,1.15355032,-118.747325,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,1.64606601,-150.987049,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,2.13858169,-179.306884,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,2.46157576,-202.400188,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,3.12361306,-249.012869,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,3.93912281,-286.053059,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,4.76967874,-319.205545,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,5.09267281,-333.493356,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,5.90818256,-357.15118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,6.40069825,-366.521193,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,7.23125442,-385.726803,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,8.04676418,-399.985518,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,8.70880148,-414.273329,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,9.52431123,-423.643342,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,10.35486741,-433.478947,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,11.17037691,-437.931154,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,11.98588667,-442.84896,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,12.81744584,-447.766758,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,14.61698397,-447.766758,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,15.10949965,-452.218965,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,15.92500941,-452.218965,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,16.26405289,-447.766758,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,18.40263426,-447.766758,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,19.21814401,-442.84896,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,19.88018157,-437.931154,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,20.69569132,-437.931154,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,21.51120108,-433.478947,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,22.341757,-428.561148,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,23.15726675,-423.643342,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,23.97277651,-419.191135,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,24.80333243,-414.273329,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,25.46536999,-409.384628,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,26.28087974,-404.903324,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,27.09638949,-399.985518,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,27.92694542,-395.096816,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,28.74245517,-385.726803,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,29.55796493,-380.809005,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,30.3895241,-376.327694,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,31.03551198,-371.438992,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,31.86606816,-362.039882,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,32.68157791,-357.15118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,33.51313683,-347.781167,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,35.14415634,-337.945571,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,35.97471252,-328.575558,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,36.79022227,-323.657759,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,37.45225957,-314.287746,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,38.26776933,-309.36994,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,39.08327908,-299.999936,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,39.913835,-295.227888,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,40.72934476,-286.053059,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,41.56090393,-281.28101,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,42.37641368,-272.134583,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,43.03744799,-267.334126,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,43.85295775,-258.187706,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,44.6684675,-253.387248,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,45.50002667,-244.240828,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,46.31553643,-239.44037,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,47.14609235,-230.293943,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,47.9616021,-225.493493,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,48.62363966,-216.347066,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,49.43914941,-211.546615,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,50.25465917,-207.200639,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,51.08521509,-197.599738,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,51.90072485,-193.253761,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,52.7162346,-188.453311,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,53.54679052,-179.306884,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,54.19378165,-174.506433,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,55.02433783,-169.734385,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,55.83984759,-164.933934,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,56.67040351,-160.559555,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,57.48591326,-150.987049,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,58.30142302,-146.64108,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,59.13298219,-141.84063,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,59.77897007,-137.040172,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,60.60952625,-132.694203,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,61.42503601,-127.893745,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,62.25659492,-127.893745,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,63.07210468,-123.093294,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,63.88761443,-118.747325,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,64.71817061,-113.946867,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,65.36415849,-113.946867,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,66.19571766,-109.146417,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,67.01122742,-104.800447,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,68.6572931,-104.800447,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,68.98028717,-99.999989,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,70.95035016,-99.999989,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,71.2883904,-95.110584,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,75.55050721,-95.110584,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,75.87450427,-99.999989,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,77.36709775,-99.999989,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/INL,78.18260751,-104.800447,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,0.98402829,-52.240964,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,1.96905992,-99.999969,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,1.96906033,-100.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,2.79961638,-137.040181,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,3.78464775,-174.506442,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,4.76967912,-207.200648,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,5.75471075,-235.09441,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,6.73873913,-258.187715,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,7.55424888,-281.281019,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,9.37083942,-319.205554,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,11.00185867,-352.233391,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,12.81744622,-376.327703,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,14.44846573,-395.096825,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,16.09453141,-409.384637,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,16.92508759,-419.191144,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,17.74059734,-423.643352,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,18.5561071,-428.561157,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,19.38766627,-428.561157,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,20.86421033,-433.478956,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,22.34175738,-437.931163,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,23.15726714,-442.848969,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,26.77339581,-442.848969,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,27.58890556,-437.931163,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,30.22000261,-437.931163,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,31.03551237,-433.478956,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,32.35858423,-428.561157,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,33.66660967,-423.643352,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,34.82116291,-419.191144,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,36.12918835,-414.273339,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,37.45225996,-409.384637,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,38.59076378,-404.903333,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,39.74531677,-395.096825,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,40.89886701,-390.615514,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,42.05241701,-380.809014,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,43.19192382,-371.439001,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,44.34547382,-366.521203,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,45.33050544,-357.15119,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,45.82302113,-352.233391,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,46.48405543,-347.781177,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,47.4690868,-342.863378,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,48.45411817,-333.493365,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,49.4391498,-323.657768,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,50.42317792,-314.287755,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,51.40820955,-309.369949,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,52.39324092,-299.999945,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,53.20875067,-290.853518,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,54.19378204,-281.281019,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,55.02433822,-272.134592,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,55.5168539,-267.334134,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,56.00936959,-262.959763,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,56.82487934,-258.187715,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,57.65543526,-249.012878,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,58.47094502,-239.440379,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,59.28645477,-230.293952,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,59.94849233,-225.493502,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,60.76400208,-216.347075,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,61.59455801,-207.200648,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,62.25659531,-197.599747,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,63.07210506,-193.25377,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,63.73313937,-183.681271,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,64.3801305,-179.306893,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,65.21068668,-169.734394,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,65.85667456,-164.933943,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,66.51871212,-155.787516,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,67.18074942,-150.987058,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,67.67226211,-146.641089,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,68.31925324,-137.040181,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,68.98028755,-132.694212,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,69.64232511,-127.893754,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,70.13484079,-123.093303,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,70.45783486,-118.747334,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,70.7958751,-118.747334,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,71.28839078,-113.946876,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,71.61138485,-109.146425,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,71.93538192,-109.146425,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,72.42689461,-104.800456,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,72.91941029,-104.800456,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,73.08893191,-100.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,73.90444166,-100.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,74.07396353,-95.110593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,77.69009195,-95.110593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,78.18260789,-100.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,78.67412033,-104.800456,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,USA/GA,78.99811765,-104.800456,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.0,-4.918508,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.16851854,-4.918508,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.1685186,-4.918508,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.1685186,-14.289869,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.32299397,-28.579736,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.49151259,-37.951096,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.49151259,-47.759007,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.6610342,-47.759007,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.6610342,-42.869602,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.6610342,-52.240963,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.81550965,-62.048874,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,0.98402827,-80.820697,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,1.30702234,-99.999968,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,1.81558745,-141.840609,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.13858152,-155.787487,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.30810313,-169.734364,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.46157559,-179.306863,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.46157559,-183.681242,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.6310972,-193.253741,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,2.95409127,-202.400168,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,3.12361289,-211.546595,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,3.29213151,-221.147503,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,3.61512558,-230.293923,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,3.78464719,-239.44035,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,3.93912264,-249.012849,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,4.10764126,-258.187686,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,4.43063533,-262.959734,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,4.60015695,-272.134563,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,4.76967856,-276.906611,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,4.92315102,-286.053038,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,5.2621945,-290.853489,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,5.4156667,-295.227868,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,5.58518832,-304.917712,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,5.75471019,-309.369919,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,6.07770426,-314.287725,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,6.40069807,-323.657738,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,6.73873857,-328.575537,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,6.89321376,-328.575537,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,7.06273563,-333.493335,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,7.23125425,-337.94555,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,7.55424832,-342.863348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,7.72376994,-342.863348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,7.87824538,-347.781147,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,8.046764,-352.233361,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,8.53927969,-352.233361,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,8.53927969,-357.15116,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,8.7088013,-357.15116,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,8.86227376,-362.039861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,9.37083886,-362.039861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,9.37083886,-366.521173,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,9.52431106,-366.521173,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,9.69383267,-371.438971,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,10.18634862,-371.438971,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,10.35486724,-376.327673,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,11.00185811,-376.327673,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,11.17037674,-380.808984,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,12.47840243,-380.808984,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,12.47840243,-385.726782,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,18.72562815,-385.726782,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,18.72562815,-380.808984,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,20.86420977,-380.808984,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,21.01868496,-376.327673,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,22.49522902,-376.327673,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,22.66475089,-371.438971,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,24.14229795,-371.438971,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,24.14229795,-366.521173,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,25.12732932,-366.521173,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,25.12732932,-362.039861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,26.60387338,-362.039861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,26.60387338,-357.15116,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,27.92694524,-357.15116,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,28.08142069,-352.233361,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,28.91197661,-352.233361,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,28.91197661,-347.781147,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,30.38952392,-347.781147,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,30.38952392,-342.863348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,31.52802749,-342.863348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,31.69754936,-337.94555,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,32.85109935,-337.94555,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,32.85109935,-333.493335,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,33.66660911,-333.493335,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,33.66660911,-328.575537,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,34.98968097,-328.575537,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,35.14415616,-323.657738,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,36.12918779,-323.657738,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,36.29770641,-319.205524,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,37.4522594,-319.205524,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,37.4522594,-314.287725,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,38.26776915,-314.287725,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,38.26776915,-309.369919,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,39.59084102,-309.369919,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,39.74531621,-304.917712,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,40.57587238,-304.917712,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,40.57587238,-299.999916,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,41.56090375,-299.999916,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,41.56090375,-295.227868,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,41.71437621,-295.227868,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,41.71438767,-295.227945,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,42.86894075,-295.227945,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,43.03745937,-290.853569,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,43.85296913,-290.853569,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,43.85296913,-286.053118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,45.16099457,-286.053118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,45.33051644,-281.28107,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,45.99255374,-281.28107,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,46.14602594,-276.906691,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,47.14610373,-276.906691,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,47.29957618,-272.134643,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,48.45412917,-272.134643,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,48.45412917,-267.334185,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,49.43916079,-267.334185,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,49.60767942,-262.959813,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,50.59271079,-262.959813,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,50.74718623,-258.187765,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,51.73121461,-258.187765,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,51.73121461,-253.387307,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,52.8857676,-253.387307,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,53.05528921,-249.012928,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,53.87079897,-249.012928,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,53.87079897,-244.240887,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,55.02434921,-244.240887,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,55.19387083,-239.44043,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,56.33237465,-239.44043,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,56.33237465,-235.09446,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,57.65544626,-235.09446,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,57.80992171,-230.294003,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,58.47095601,-230.294003,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,58.64047789,-225.493552,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,59.62550926,-225.493552,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,59.77898145,-221.147583,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,61.10205332,-221.147583,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,61.10205332,-216.347125,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,62.41007876,-216.347125,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,62.57960037,-211.546674,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,63.39511013,-211.546674,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,63.39511013,-207.200698,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,64.71818199,-207.200698,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,64.87265744,-202.400247,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,66.19572904,-202.400247,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,66.3492015,-197.599797,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,67.18076041,-197.599797,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,67.18076041,-193.25382,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,68.65730448,-193.25382,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,68.81177992,-188.45337,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,70.13485179,-188.45337,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,70.3043734,-183.681322,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,71.44287723,-183.681322,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,71.61139585,-179.306943,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,72.76594883,-179.306943,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,72.76594883,-174.506492,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,74.39696834,-174.506492,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,74.39696834,-169.734444,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,76.04303428,-169.734444,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,76.21255589,-164.933993,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,78.01309702,-164.933993,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,78.18261889,-160.559615,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Russian Federation,78.99812864,-160.559615,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.16851854,-23.66123,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.1685186,-23.661232,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.49151259,-47.759012,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.6610342,-66.530835,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.81550965,-85.710107,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,0.98402827,-104.800432,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,1.30702234,-123.093279,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,1.64606583,-150.987034,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,1.64606583,-160.55954,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,1.81558745,-169.734369,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,1.9690599,-174.506418,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,2.13858152,-183.681247,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,2.30810313,-193.253746,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,2.46157559,-207.200623,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,2.95409127,-235.094386,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,3.61512558,-262.959739,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,4.10764126,-290.853494,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,5.09267263,-328.575542,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,6.24722587,-357.151165,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,7.3857297,-380.808989,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,8.36975782,-395.0968,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,9.37083886,-404.903308,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,10.35486724,-414.273314,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,12.47840243,-423.643327,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,16.58704679,-423.643327,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,17.57207816,-419.19112,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,18.72562815,-414.273314,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,20.86420977,-404.903308,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,22.83427251,-390.615489,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,24.97285413,-376.327678,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,27.09638932,-362.039866,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,28.08142069,-352.233366,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,29.06645206,-342.863353,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,31.20503368,-328.575542,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,32.35858367,-319.205529,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,33.34361504,-309.369925,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,35.31367804,-295.227873,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,37.4522594,-276.906616,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,39.59084102,-258.18769,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,41.56090375,-244.240813,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,42.54493213,-235.094386,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,43.68443895,-225.493477,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,45.65349869,-211.5466,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,47.79208031,-197.599722,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,48.9466333,-188.453295,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,49.93166492,-179.306868,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,51.90072467,-164.933919,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,54.03930603,-150.987034,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,56.17889064,-141.840614,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,57.16291902,-132.694187,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,58.14795039,-127.893729,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,60.27148558,-118.74731,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,62.4100672,-109.146401,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,64.38012994,-104.800432,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,66.51871156,-95.110569,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,68.65729292,-90.628613,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,74.88947247,-90.628613,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,76.85853248,-95.110569,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Republic of Korea,78.99811709,-99.999974,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.0,-4.918508,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.16851854,-9.371356,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.1685186,-9.371362,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.1685186,-19.208378,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.32299397,-33.498244,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.49151259,-52.240966,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.6610342,-66.530833,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.81550965,-80.8207,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,0.98402827,-104.80043,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,1.30702234,-132.694185,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,1.81558745,-169.734367,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,2.6310972,-211.546598,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,3.44660695,-258.187688,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,4.10764126,-281.280993,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,4.60015695,-304.917715,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,5.90818239,-342.863351,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,7.3857297,-376.327676,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,8.7088013,-395.096798,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,10.01682674,-409.38461,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,11.33989861,-414.273312,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,12.64792405,-419.191117,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,13.95594949,-423.643325,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,15.43249355,-423.643325,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,16.7565684,-419.191117,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,18.06459384,-414.273312,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,20.86420977,-399.9855,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,23.48026065,-385.726785,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,24.80333226,-376.327676,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,26.11135769,-366.521176,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,27.58890501,-352.233364,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,29.06645206,-342.863351,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,30.38952392,-333.493338,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,31.52802749,-323.657741,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,34.15912479,-299.999919,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,36.95974371,-276.906614,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,39.59084102,-253.387231,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,41.06838807,-239.440353,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,42.37641351,-230.293926,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,43.36044189,-221.147506,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,44.34547326,-211.546598,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,44.66846733,-207.200621,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,45.16098301,-202.400171,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,45.5000265,-197.59972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,45.99254218,-193.253744,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,46.63853032,-188.453293,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,47.46908624,-183.681245,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,48.284596,-179.306866,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,49.11615517,-174.506416,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,51.90072467,-150.987032,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,54.53182197,-132.694185,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,57.16291902,-113.94685,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,59.94849177,-99.999971,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,61.25651721,-90.628611,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,62.57958882,-80.8207,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,63.88761426,-76.338744,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,65.36415832,-71.420238,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,67.99625861,-62.048877,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,70.62735592,-52.240966,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,73.41192542,-47.75901,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,74.88947247,-42.869605,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,77.52056978,-42.869605,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,France,78.99811709,-47.75901,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,10.18635121,-476.342498,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,10.84738563,-476.342498,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,10.84738563,-471.424697,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,12.32493268,-471.424697,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,12.47840514,-466.506899,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,13.46343651,-466.506899,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,13.63295812,-462.054684,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,14.78650812,-462.054684,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,14.78650812,-457.136886,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,15.77153974,-457.136886,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,15.77153974,-452.21908,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,16.92508973,-452.21908,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,17.07956518,-447.766873,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,17.74059949,-447.766873,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,17.9101211,-442.849074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,18.55610924,-442.849074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,18.72563086,-437.931268,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,19.38766841,-437.931268,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,19.54114061,-433.479061,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,20.20317791,-433.479061,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,20.20317791,-428.561263,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,21.01868767,-428.561263,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,21.01868767,-423.643457,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,21.84924385,-423.643457,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,21.84924385,-419.19125,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,22.49523173,-419.19125,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,22.6647536,-414.273444,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,23.15726928,-414.273444,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,23.3267909,-409.384742,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,23.97277904,-409.384742,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,24.14230065,-404.903439,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,24.48034089,-404.903439,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,24.63481634,-399.985633,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,25.12733202,-399.985633,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,25.12733202,-395.096931,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,25.9578882,-395.096931,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,25.9578882,-390.61562,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,26.60387609,-390.61562,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,26.60387609,-385.726918,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,27.26591364,-385.726918,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,27.26591364,-380.809119,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,27.92694795,-380.809119,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,28.0814234,-376.327808,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,28.41946363,-376.327808,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,28.57393908,-371.439106,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,29.06645477,-371.439106,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,29.06645477,-366.521308,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,29.72748907,-366.521308,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,29.72748907,-362.039997,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,30.38952663,-362.039997,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,30.38952663,-357.151295,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,31.03551451,-357.151295,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,31.20503638,-352.233497,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,31.5280302,-352.233497,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,31.69755207,-347.781282,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,32.03559231,-347.781282,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,32.03559231,-342.863484,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,32.68158045,-342.863484,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,32.85110206,-337.945685,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,33.34361775,-337.945685,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,33.51313936,-333.493471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,33.83613343,-333.493471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,34.0056553,-328.575672,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,34.49817099,-328.575672,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,34.49817099,-323.657874,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,35.14415887,-323.657874,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,35.14415887,-319.205659,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,35.48219936,-319.205659,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,35.63667455,-314.287861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,36.1291905,-314.287861,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,36.29770912,-309.370055,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,36.7902248,-309.370055,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,36.7902248,-304.917848,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,37.4522621,-304.917848,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,37.4522621,-300.000049,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,38.09825024,-300.000049,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,38.26777186,-295.228,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,38.43729347,-295.228,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,38.43729347,-290.853621,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,39.08328161,-290.853621,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,39.08328161,-286.053171,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,39.74531891,-286.053171,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,39.74531891,-281.281122,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,40.40635348,-281.281122,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,40.57587509,-276.906744,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,40.89886916,-276.906744,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,41.06839078,-272.134695,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,41.56090646,-272.134695,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,41.56090646,-267.334237,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,42.2068946,-267.334237,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,42.2068946,-262.959866,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,42.8689319,-262.959866,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,43.03745052,-258.187818,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,43.52996621,-258.187818,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,43.68444165,-253.38736,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,44.02248189,-253.38736,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,44.17595435,-249.012981,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,44.66847003,-249.012981,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,44.66847003,-244.24094,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,45.33050759,-244.24094,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,45.33050759,-239.440482,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,45.99254489,-239.440482,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,46.14601709,-235.094513,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,46.63853303,-235.094513,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,46.80805464,-230.294055,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,47.14609488,-230.294055,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,47.29956733,-225.493605,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,47.79208302,-225.493605,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,47.79208302,-221.147636,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,48.62364219,-221.147636,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,48.62364219,-216.347178,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,49.26963007,-216.347178,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,49.26963007,-211.546727,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,49.93166763,-211.546727,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,49.93166763,-207.200751,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,50.74717738,-207.200751,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,50.74717738,-202.4003,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,51.40821169,-202.4003,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,51.57773331,-197.599849,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,51.73120576,-197.599849,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,51.7312172,-197.599774,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,52.223733,-197.599774,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,52.39325462,-193.253799,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,53.05529192,-193.253799,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,53.05529192,-188.453348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,53.87080167,-188.453348,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,53.87080167,-183.6813,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,54.70135785,-183.6813,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,54.70135785,-179.306921,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,55.68638922,-179.306921,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,55.83986167,-174.506471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,56.50189897,-174.506471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,56.6704176,-169.734422,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,57.65544897,-169.734422,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,57.80992441,-164.933972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,58.79395279,-164.933972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,58.96347441,-160.559593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,60.11802765,-160.559593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,60.11802765,-155.787545,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,61.59457171,-155.787545,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,61.74904716,-150.987087,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,63.5646347,-150.987087,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,63.73315307,-146.641118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,71.93539562,-146.641118,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,71.93539562,-150.987087,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,73.41193968,-150.987087,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,73.58146129,-155.787545,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,75.05900861,-155.787545,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,75.05900861,-160.559593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,75.87451836,-160.559593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,76.04303698,-164.933972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,76.70507428,-164.933972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,76.85854674,-169.734422,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,77.52058404,-169.734422,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,77.69010565,-174.506471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,78.35114022,-174.506471,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,78.50561541,-179.306921,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Japan,78.99813135,-179.306921,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,0.49151261,-47.759008,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,0.66103422,-71.420235,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,0.98402829,-95.110564,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,0.9840285,-95.110596,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,2.13858167,-160.559565,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,2.46157574,-183.681272,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,2.95409143,-207.200648,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,3.44660711,-235.094411,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,4.10764142,-258.187715,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,5.26219466,-290.853519,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,6.40069823,-323.657769,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,6.73873872,-337.94558,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.06273579,-342.863379,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.23125441,-337.94558,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.38572986,-323.657769,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.55424848,-299.999946,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.72377009,-272.134593,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.72377009,-239.44038,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,7.87824554,-211.546625,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,8.04676416,-183.681272,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,8.21628578,-160.559565,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,8.36975798,-141.840639,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,8.53927985,-137.040181,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,8.86227392,-132.694212,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,9.20131715,-137.040181,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,9.37083902,-137.040181,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,10.3548674,-132.694212,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,10.84738308,-127.893754,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,13.46343396,-127.893754,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,13.95594965,-123.093303,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,17.74059694,-123.093303,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,18.23311263,-118.747334,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,21.8492413,-118.747334,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,22.83427267,-113.946876,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,24.97285429,-109.146426,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,27.09638948,-104.800457,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,29.06645222,-104.800457,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,31.20503384,-99.999999,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,33.3436152,-95.110596,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,35.31367819,-90.628638,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,37.45225956,-85.710132,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,39.59084117,-80.820727,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,41.56090391,-76.338771,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,43.68443911,-71.420265,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,45.82302073,-66.53086,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,47.79208047,-62.048905,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,48.77711184,-57.159499,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,49.93166508,-57.159499,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,51.90072483,-52.240994,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,54.03930619,-47.759038,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,56.1788908,-42.869633,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,58.14795055,-37.951127,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,60.27148574,-33.498272,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,62.41006736,-33.498272,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,63.39509873,-28.579766,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,64.3801301,-19.208405,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,65.36415848,-9.371386,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,66.51871172,4.918481,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,68.65729308,33.469113,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,70.62735608,62.048847,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,72.76593744,85.710075,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,74.88947263,109.371302,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,76.85853263,128.579676,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,United Kingdom,78.99811725,152.677462,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,0.0,-0.0,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,2.13858153,-71.420235,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,2.13858202,-71.420253,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,3.12361343,-109.146414,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,3.61512612,-132.6942,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,4.10764181,-146.641078,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,5.09267318,-164.933932,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,6.24722642,-179.306881,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,7.38573024,-188.453308,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,8.36975836,-197.599735,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,9.37083941,-202.400186,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,10.35486778,-202.400186,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,11.33989915,-207.200636,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,13.63295596,-207.200636,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,14.61698434,-202.400186,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,16.58704733,-197.599735,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,18.7256287,-193.253759,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,20.86421031,-183.68126,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,22.83427305,-174.506431,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,24.97285467,-164.933932,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,27.09638986,-155.787505,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,29.0664526,-146.641078,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,31.20503422,-137.040169,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,32.35858421,-127.893742,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,33.34361558,-123.093292,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,35.31367858,-113.946865,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,37.45225994,-104.800445,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,39.59084156,-95.110582,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,40.57587293,-85.71012,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,41.5609043,-80.820715,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,42.54493268,-76.338759,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,43.68443949,-71.420253,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,44.66846787,-62.048892,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,45.65349924,-57.159487,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,47.79208086,-47.759026,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,49.93166547,-37.951115,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,51.90072521,-28.579754,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,54.03930658,-19.208393,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,56.17889119,-9.371374,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,58.14795093,-2e-05,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,60.27148613,9.37134,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,62.41006775,14.289846,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,64.38013049,23.661207,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,66.5187121,28.57972,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,68.65729347,33.469125,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,70.62735646,37.951074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,72.76593782,37.951074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,73.90444165,42.869587,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,75.87450464,42.869587,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,76.85853302,37.951074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,77.85861056,37.951074,9.20,540,PDF_vector_digitization
+12,sic_tangential_stress,Turkey,78.99811763,42.869587,9.20,540,PDF_vector_digitization

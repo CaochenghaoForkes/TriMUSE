@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<material>
+    <mat name="kernel">
+        <general>
+            <initial_nuclide_symbols model="common.constant">
+                <parameter name="constant_value" value="U235 U238 O16" unit="[none]" si_unit="[none]" />
+            </initial_nuclide_symbols>
+            <initial_nuclide_mass_fractions model="common.constant">
+                <parameter name="constant_value" value="0.086554049770919697 0.79485175237693884 0.11859419785214154" unit="[1]" si_unit="[1]" />
+            </initial_nuclide_mass_fractions>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="10810" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+            <heavy_metal_molar_mass model="common.from_nuclide_symbols" />
+            <initial_heavy_metal_inventory model="common.from_density_composition" />
+        </general>
+        <thermal>
+            <conductivity model="common.constant">
+                <parameter name="constant_value" value="1" unit="[W]/[m][K]" si_unit="[W]/[m][K]" />
+            </conductivity>
+        </thermal>
+        <radioactivity>
+            <fission_gas_diffusion_coef model="kernel.bison_2021" />
+        </radioactivity>
+    </mat>
+    <mat name="buffer">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="1000" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+            <porosity model="buffer.default" />
+        </general>
+        <thermal>
+            <conductivity model="common.constant">
+                <parameter name="constant_value" value="1" unit="[W]/[m][K]" si_unit="[W]/[m][K]" />
+            </conductivity>
+        </thermal>
+    </mat>
+    <mat name="pyc">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="1880" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+        </general>
+        <thermal>
+            <conductivity model="common.constant">
+                <parameter name="constant_value" value="1" unit="[W]/[m][K]" si_unit="[W]/[m][K]" />
+            </conductivity>
+        </thermal>
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="39600000000.0" unit="[Pa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.33" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+            <irradiation_induced_strain model="pyc.crp6_case9">
+                <parameter name="initial_value" value="0" unit="[1]" si_unit="[1]" />
+            </irradiation_induced_strain>
+            <creep_poisson_ratio model="common.constant">
+                <parameter name="constant_value" value="0.4" unit="[1]" si_unit="[1]" />
+            </creep_poisson_ratio>
+            <irradiation_creep_rate model="common.isotropy_from_constant_coefficient">
+                <parameter name="coefficient" value="4.93e-35" unit="[m]^2/[Pa]" si_unit="[m]^2/[Pa]" />
+            </irradiation_creep_rate>
+            <irradiation_creep_strain model="common.from_irradiation_creep_rate">
+                <parameter name="initial_value" value="0 0 0 0 0 0" unit="[1]" si_unit="[1]" />
+            </irradiation_creep_strain>
+        </mechanics>
+    </mat>
+    <mat name="sic">
+        <general>
+            <mass_density model="common.constant">
+                <parameter name="constant_value" value="3200" unit="[kg]/[m]^3" si_unit="[kg]/[m]^3" />
+            </mass_density>
+        </general>
+        <thermal>
+            <conductivity model="common.constant">
+                <parameter name="constant_value" value="1" unit="[W]/[m][K]" si_unit="[W]/[m][K]" />
+            </conductivity>
+        </thermal>
+        <mechanics>
+            <young_modulus model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="370000000000.0" unit="[Pa]" si_unit="[Pa]" />
+            </young_modulus>
+            <poisson_ratio model="common.isotropy_constant">
+                <parameter name="isotropy_constant_value" value="0.13" unit="[1]" si_unit="[1]" />
+            </poisson_ratio>
+            <shear_modulus model="common.isotropy" />
+        </mechanics>
+    </mat>
+    <assign>
+        <region name="kernel" mat="kernel" />
+        <region name="buffer" mat="buffer" />
+        <region name="ipyc" mat="pyc" />
+        <region name="sic" mat="sic" />
+        <region name="opyc" mat="pyc" />
+    </assign>
+</material>

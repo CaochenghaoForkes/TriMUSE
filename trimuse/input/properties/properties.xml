@@ -317,6 +317,11 @@
         </region>
     </assembly_property>
     -->
+    <!-- 忽略 CO 时，以此替换下面的 PANAMA 配置；无构造参数、无 OPF 状态依赖
+    <assembly_property name="cumulative_co_release">
+        <region name="[str]" model="common.disable"/>
+    </assembly_property>
+    -->
     <!-- UO₂ 的 PANAMA CO 累计释放量，单位 mol；程序自动配置局部 OPF 状态，accident_time 为停堆时刻 -->
     <assembly_property name="cumulative_co_release">
         <region name="[str]" model="common.from_local_panama_opf">

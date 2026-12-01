@@ -160,9 +160,11 @@ class InputCardsExamine:
         for item in properties.assembly_property:
             if item.name != "assembly.cumulative_co_release":
                 continue
-            if thermal is None:
-                raise ValueError("累计 CO 释放量的 PANAMA 模型需要 temperature 场和 thermal 输入卡")
             for region in item.region:
+                if region.model == "common.disable":
+                    continue
+                if thermal is None:
+                    raise ValueError("累计 CO 释放量的 PANAMA 模型需要 temperature 场和 thermal 输入卡")
                 if region.name not in inventory_regions:
                     raise ValueError(f"区域 {region.name}: 累计 CO 释放量缺少 material.general.initial_heavy_metal_inventory")
                 if region.name not in burnup_regions:

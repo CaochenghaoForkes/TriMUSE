@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<simulation>
+    <problem>
+        <time_span value="351" unit="[day]" />
+        <min_time_step value="1" unit="[day]" />
+        <field name="temperature" model="steady" />
+        <field name="displacement" model="steady" />
+    </problem>
+    <solver>
+        <quadrature domain_order="4" boundary_order="4" />
+        <field name="temperature">
+            <fem_space family="H1" order="1" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-10" max_iterations="5000" />
+        </field>
+        <field name="displacement">
+            <fem_space family="H1" order="2" regions="ipyc sic opyc" />
+            <linear_solver method="cg" preconditioner="symmetric_gauss_seidel" relative_tolerance="1e-10" max_iterations="5000" />
+            <nonlinear_solver method="picard" relative_tolerance="1e-8" max_iterations="100">
+                <absolute_tolerance value="1e-13" unit="[m]" />
+                <stress_absolute_tolerance value="1" unit="[Pa]" />
+            </nonlinear_solver>
+        </field>
+    </solver>
+    <coupling>
+        <step fields="temperature" method="single" />
+        <step fields="displacement" method="single" />
+    </coupling>
+    <output>
+        <write_interval value="1" unit="[day]" />
+        <domain_properties value="temperature radial_stress tangential_stress_1 tangential_stress_2" extra_process="interface_average" />
+        <scalar_properties value="assembly.fast_neutron_fluence assembly.burnup_fima_fraction assembly.irradiation_time external.surface_temperature assembly.cumulative_fission_gas_release assembly.cumulative_co_release assembly.internal_gas_pressure derived.average_volumetric_fission_rate derived.fission_gas_production_rate material.general.heavy_metal_molar_mass material.general.initial_heavy_metal_inventory" />
+    </output>
+</simulation>

@@ -16,7 +16,7 @@ class PropertyModelExpander:
 
     @staticmethod
     def expand(name: str, model: str, parameters: ProblemParameters) -> list[tuple[str, ProblemParameters]]:
-        if name == "assembly.cumulative_co_release":
+        if name == "assembly.cumulative_co_release" and model != "common.disable":
             return PropertyModelExpander.expand_panama_co_release(model, parameters)
         if name == "assembly.cumulative_fission_gas_release":
             return PropertyModelExpander.expand_booth_fission_gas_release(model, parameters)

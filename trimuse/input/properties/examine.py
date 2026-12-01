@@ -6,7 +6,7 @@ from ..thermal.examine import ThermalCardExamine
 class PropertiesCardExamine:
     COMMON_MODELS = {"common.constant", "common.time_series"}
     MODELS = {
-        "assembly.cumulative_co_release": {"common.from_local_panama_opf", "common.from_homogenized_panama_opf"},
+        "assembly.cumulative_co_release": {"common.disable", "common.from_local_panama_opf", "common.from_homogenized_panama_opf"},
         "assembly.cumulative_fission_gas_release": {"common.from_local_booth_fission_gas_release", "common.from_homogenized_booth_fission_gas_release"},
         "assembly.internal_gas_pressure": COMMON_MODELS | {"common.ideal_gas_from_co_fission_gas_release", "common.rk_from_co_fission_gas_release"},
         "assembly.interface_thermal_resistance": {"common.uniform_from_constant_value", "common.local_from_constant_value"},
@@ -101,6 +101,8 @@ class PropertiesCardExamine:
             if not property_config.region or property_config.zone or property_config.global_ is not None:
                 raise ValueError(f"{location}: 请按 region 配置累计 CO 释放量")
             for region in property_config.region:
+                if region.model == "common.disable":
+                    continue
                 accident_time = region.parameters.get("accident_time")
                 if set(region.parameters) != {"accident_time"} or not isinstance(accident_time, float) or not math.isfinite(accident_time) or accident_time < 0.0:
                     raise ValueError(f"{location}.{region.name}: 必须且仅需指定有限非负标量 accident_time，单位为 s")
